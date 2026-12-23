@@ -1,3 +1,4 @@
+from datetime import date
 from functools import lru_cache
 from pathlib import Path
 
@@ -23,6 +24,10 @@ class Settings(BaseSettings):
     llm_model: str = "qwen3.5:4b-q4_K_M"
     embedding_model: str = "qwen3-embedding:0.6b"
     embedding_on_cpu: bool = False
+
+    top_k: int = 10  # passages that the language model receives
+    # The fictional documents describe the company on this day, so it counts as "today".
+    reference_date: date = date(2026, 6, 30)
 
     @property
     def database_conninfo(self) -> str:

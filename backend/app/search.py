@@ -14,7 +14,7 @@ from psycopg.rows import class_row
 
 from app.access import ALLOWED_ACCESS, Role
 from app.embeddings import Embedder
-from app.settings import get_settings
+from app.settings import Settings, get_settings
 
 TOP_K = 5
 
@@ -33,6 +33,12 @@ class Passage:
     end_page: int
     content: str
     distance: float
+
+    @property
+    def pages(self) -> str:
+        if self.start_page == self.end_page:
+            return f"page {self.start_page}"
+        return f"pages {self.start_page}-{self.end_page}"
 
 
 def search(conninfo: str, question: list[float], role: Role, top_k: int = TOP_K) -> list[Passage]:
@@ -70,6 +76,11 @@ def indexed_model(conninfo: str) -> str:
     return row[0]
 
 
+def embedder_for_index(client: httpx.Client, settings: Settings) -> Embedder:
+    model = indexed_model(settings.database_conninfo)
+    return Embedder(client, settings.ollama_url, model, settings.embedding_on_cpu)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Search the documents.")
     parser.add_argument("question")
@@ -80,18 +91,12 @@ def main() -> None:
     settings = get_settings()
     conninfo = settings.database_conninfo
     with httpx.Client() as client:
-        embedder = Embedder(
-            client, settings.ollama_url, indexed_model(conninfo), settings.embedding_on_cpu
-        )
-        vector = embedder.question(arguments.question)
+        vector = embedder_for_index(client, settings).question(arguments.question)
 
     for number, passage in enumerate(search(conninfo, vector, arguments.role, arguments.top_k), 1):
-        pages = f"page {passage.start_page}"
-        if passage.end_page != passage.start_page:
-            pages = f"pages {passage.start_page}-{passage.end_page}"
         print(
             f"\n[{number}] similarity {1 - passage.distance:.2f} | {passage.title} "
-            f"({passage.document_id}, {passage.status}) | {passage.section} | {pages}"
+            f"({passage.document_id}, {passage.status}) | {passage.section} | {passage.pages}"
         )
         print(passage.content)
 

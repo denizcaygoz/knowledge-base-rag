@@ -49,3 +49,37 @@ CREATE TABLE IF NOT EXISTS index_runs (
     documents integer NOT NULL,
     chunks integer NOT NULL
 );
+
+-- The id is a secret random value in a cookie. The role never changes; another role means another
+-- conversation.
+CREATE TABLE IF NOT EXISTS conversations (
+    id text PRIMARY KEY,
+    role text NOT NULL CHECK (role IN ('employee', 'hr', 'engineer')),
+    created_at timestamptz NOT NULL DEFAULT now()
+);
+
+CREATE TABLE IF NOT EXISTS messages (
+    id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    conversation_id text NOT NULL REFERENCES conversations ON DELETE CASCADE,
+    sender text NOT NULL CHECK (sender IN ('user', 'assistant')),
+    content text NOT NULL,
+    -- Only for answers.
+    outcome text CHECK (outcome IN ('answered', 'not_found', 'unverified')),
+    citations jsonb NOT NULL DEFAULT '[]',
+    created_at timestamptz NOT NULL DEFAULT now()
+);
+
+-- How an answer came about. The passages are listed without their text, so that no copy of a
+-- restricted document stays here when its access level changes.
+CREATE TABLE IF NOT EXISTS traces (
+    id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    message_id bigint NOT NULL UNIQUE REFERENCES messages ON DELETE CASCADE,
+    allowed_access text[] NOT NULL,
+    passages jsonb NOT NULL,
+    invalid_markers jsonb NOT NULL,
+    embedding_model text NOT NULL,
+    llm_model text NOT NULL,
+    prompt_tokens integer NOT NULL,
+    answer_tokens integer NOT NULL,
+    seconds jsonb NOT NULL
+);
