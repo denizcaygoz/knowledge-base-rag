@@ -5,7 +5,11 @@ SHELL := bash
 # Use the Node.js version from .nvmrc when nvm is installed, otherwise the one on the PATH.
 NODE = if [ -s "$$HOME/.nvm/nvm.sh" ]; then . "$$HOME/.nvm/nvm.sh" --no-use; nvm use --silent; fi
 
-.PHONY: setup db schema pdfs backend frontend lint test
+# For `make search Q="..." ROLE=hr`. The roles are employee, hr and engineer.
+ROLE ?= employee
+Q ?= How many vacation days do I get?
+
+.PHONY: setup db schema pdfs index search measure-search backend frontend lint test
 
 setup:
 	cd backend && uv sync
@@ -19,6 +23,15 @@ schema:
 
 pdfs:
 	cd backend && uv run python -m tools.build_pdfs && uv run python -m tools.build_pdfs --security
+
+index:
+	cd backend && uv run python -m app.index
+
+search:
+	cd backend && uv run python -m app.search "$(Q)" --role $(ROLE)
+
+measure-search:
+	cd backend && uv run python -m tools.measure_search qwen3-embedding:0.6b nomic-embed-text:v1.5
 
 backend:
 	cd backend && uv run uvicorn app.main:app --host 127.0.0.1 --port 8010 --reload

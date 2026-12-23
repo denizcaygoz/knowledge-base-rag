@@ -21,6 +21,8 @@ class Settings(BaseSettings):
 
     ollama_url: str = "http://127.0.0.1:11434"
     llm_model: str = "qwen3.5:4b-q4_K_M"
+    embedding_model: str = "qwen3-embedding:0.6b"
+    embedding_on_cpu: bool = False
 
     @property
     def database_conninfo(self) -> str:

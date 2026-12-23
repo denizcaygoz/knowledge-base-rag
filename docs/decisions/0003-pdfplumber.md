@@ -24,8 +24,7 @@ Use pdfplumber.
 - [pdfplumber is MIT licensed](https://github.com/jsvine/pdfplumber) and provides word coordinates
   and table extraction.
 - It works best on machine-generated PDFs. Scanned documents would need an OCR step.
-- Tables need their own handling, because plain text extraction can mix up columns. Phase 5 tests
-  this on our own files.
-- If table quality is poor, Docling is the first alternative to try.
+- Tables need their own handling, because plain text extraction can mix up columns. On our
+  own files pdfplumber finds every table, and tests compare every cell with the source text.
 
 Sources checked on 2026-12-20.

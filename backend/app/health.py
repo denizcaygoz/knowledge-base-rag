@@ -35,6 +35,7 @@ def check_model(settings: Settings, client: httpx.Client) -> ServiceStatus:
         downloaded = {model["name"] for model in response.json()["models"]}
     except (httpx.HTTPError, ValueError, KeyError):
         return ServiceStatus(ok=False, detail="Cannot connect to Ollama")
-    if settings.llm_model not in downloaded:
-        return ServiceStatus(ok=False, detail=f"{settings.llm_model} is not downloaded")
-    return ServiceStatus(ok=True, detail=settings.llm_model)
+    needed = [settings.llm_model, settings.embedding_model]
+    if missing := [name for name in needed if name not in downloaded]:
+        return ServiceStatus(ok=False, detail=f"Not downloaded: {', '.join(missing)}")
+    return ServiceStatus(ok=True, detail=", ".join(needed))

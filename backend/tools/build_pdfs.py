@@ -7,13 +7,12 @@ eval/security/pdfs, which must never be part of the knowledge base.
 
 import argparse
 import tomllib
-from pathlib import Path
 
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
 from markupsafe import Markup
 
-ROOT = Path(__file__).resolve().parents[2]
-DATA = ROOT / "data"
+from app.documents import DATA, ROOT, load_documents
+
 SECURITY = ROOT / "eval" / "security"
 AUDIENCE = {
     "all": "All employees",
@@ -24,11 +23,6 @@ AUDIENCE = {
 
 def load_facts():
     return tomllib.loads((DATA / "facts.toml").read_text(encoding="utf-8"))
-
-
-def load_documents(folder=DATA):
-    records = tomllib.loads((folder / "documents.toml").read_text(encoding="utf-8"))
-    return {document_id: {"id": document_id, **record} for document_id, record in records.items()}
 
 
 def table(header, rows):

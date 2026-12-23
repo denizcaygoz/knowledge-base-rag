@@ -19,16 +19,16 @@ def refuse(request: httpx.Request) -> httpx.Response:
     raise httpx.ConnectError("connection refused", request=request)
 
 
-def test_model_is_ready_when_it_is_downloaded(settings):
-    status = check_model(settings, ollama_client(tags("other:1b", "test-model:1b")))
+def test_models_are_ready_when_both_are_downloaded(settings):
+    status = check_model(settings, ollama_client(tags("test-embedding:1b", "test-model:1b")))
     assert status.ok
-    assert status.detail == "test-model:1b"
+    assert status.detail == "test-model:1b, test-embedding:1b"
 
 
-def test_missing_model_is_reported_by_name(settings):
-    status = check_model(settings, ollama_client(tags("other:1b")))
+def test_missing_models_are_reported_by_name(settings):
+    status = check_model(settings, ollama_client(tags("test-model:1b", "other:1b")))
     assert not status.ok
-    assert status.detail == "test-model:1b is not downloaded"
+    assert status.detail == "Not downloaded: test-embedding:1b"
 
 
 @pytest.mark.parametrize(

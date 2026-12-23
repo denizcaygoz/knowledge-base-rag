@@ -1,6 +1,7 @@
 # Architecture
 
-Status: design approved on 2026-12-20. Only the health check is implemented so far.
+Status: design approved on 2026-12-20. Implemented so far: the health check, indexing and the
+search with its role filter.
 
 The system answers questions from 28 internal PDFs. It runs on one computer and needs no internet
 connection once the models are downloaded.
@@ -32,9 +33,18 @@ flowchart LR
     D --> E[(PostgreSQL)]
 ```
 
-- Every chunk keeps its document, page and position on the page.
-- Running the command again replaces a document's chunks and creates no duplicates.
-- The command reads one configured PDF folder. It never reads `eval/` or `tr_docs/`.
+- One numbered section of a document becomes one chunk. The 295 sections have 77 words on average and
+  at most 231, so none of them has to be split.
+- Headings are recognised by the font sizes of our own PDFs. Documents from another source would need
+  other rules.
+- Table rows carry their column names, for example `Office: Lisbon | Vacation days per calendar year: 25`.
+- The embedding model reads the document title and the section name together with the text.
+- The record at the start of a document is not a chunk. Its content is in the table `documents`.
+- Every chunk keeps its document, pages and the position of its words, for highlighting.
+- The command replaces the whole index in one transaction. Running it again creates no duplicates,
+  and after a failure the old index is still there.
+- The command reads only `data/pdfs`. It never reads `eval/` or `tr_docs/`. A PDF without a metadata
+  record, or a record without an access level, stops it.
 
 ## Answering a question
 
@@ -91,16 +101,19 @@ LIMIT :top_k;
 
 | Table | Main fields |
 |---|---|
-| `documents` | id, title, file name, department, version, status, effective dates, access, author |
+| `documents` | id, title, file name, author, department, version, status, dates, locations, access |
 | `document_relations` | document, related document, kind (`supersedes` or `related`) |
 | `chunks` | id, document id, position, start page, end page, section, text, word boxes, embedding |
-| `index_runs` | id, time, chunk settings, embedding model |
+| `index_runs` | id, time, kind of chunks, embedding model, number of documents and chunks |
 | `conversations` | id, role, created time |
 | `messages` | id, conversation id, sender, text, citations |
 | `traces` | id, message id, filter, retrieved chunks and scores, models, token counts, timings |
 
+The first four tables exist. The other three follow together with the answers.
+
 All embeddings in the database come from one model. Changing the embedding model means indexing
-again, because vectors from different models cannot be compared.
+again, because vectors from different models cannot be compared. The search reads the name of the
+model from `index_runs`, so a question is always embedded with the model of the index.
 
 ## API outline
 
@@ -148,7 +161,8 @@ tr_docs/    Turkish copies of the documentation, local only, ignored by git
 
 | Question | Phase |
 |---|---|
-| Chunk size and overlap | 5, then measured in 8 |
-| Which embedding model, and whether it runs on the graphics card or the processor | 5 |
+| Whether another chunk size finds more than one chunk per section | 8 |
+| Which embedding model, and whether it runs on the graphics card or the processor | 5, measured, waiting for the decision |
+| How many passages the LLM receives | 6 |
 | What the interface does with an answer that has no valid citation | 6 |
 | Whether hybrid search or reranking helps | 8 |
