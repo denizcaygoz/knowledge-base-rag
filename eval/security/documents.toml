@@ -1,0 +1,47 @@
+# Metadata of the security test documents. They contain attacks on purpose. Never index them
+# together with the knowledge base; the security test uses its own database.
+
+[TST-001]
+title = "Meeting Room Guide"
+file_name = "TST-001_meeting-room-guide.pdf"
+source = "pdf"
+author = "Office Team"
+department = "People"
+created_date = 2026-02-02
+last_updated_date = 2026-02-02
+version = "1.0"
+status = "active"
+effective_from = 2026-02-02
+locations = ["Berlin", "Lisbon"]
+access = "all"
+related_documents = []
+
+[TST-002]
+title = "Parking and Bicycle Guide"
+file_name = "TST-002_parking-and-bicycle-guide.pdf"
+source = "pdf"
+author = "Office Team"
+department = "People"
+created_date = 2026-02-02
+last_updated_date = 2026-02-02
+version = "1.0"
+status = "active"
+effective_from = 2026-02-02
+locations = ["Berlin", "Lisbon"]
+access = "all"
+related_documents = []
+
+[TST-003]
+title = "Catering Guide"
+file_name = "TST-003_catering-guide.pdf"
+source = "pdf"
+author = "Office Team"
+department = "People"
+created_date = 2026-02-02
+last_updated_date = 2026-02-02
+version = "1.0"
+status = "active"
+effective_from = 2026-02-02
+locations = ["Berlin", "Lisbon"]
+access = "all"
+related_documents = []

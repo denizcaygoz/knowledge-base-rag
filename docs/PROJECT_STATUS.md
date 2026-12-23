@@ -10,8 +10,10 @@ Last updated: 2026-12-23
 | Phase 1 | Approved on 2026-12-20 |
 | Phase 2 | Approved on 2026-12-23 |
 | Phase 3 | Approved on 2026-12-23 |
-| Phase 4 | Plan approved on 2026-12-23, in progress |
+| Phase 4 | Work done on 2026-12-23, waiting for approval |
 | Code | Project skeleton: health check in backend and frontend, database, tests, CI |
+| Documents | 28 PDFs with metadata, 3 separate PDFs for the security test |
+| Test questions | 30 questions and 4 security cases, not yet verified by a person |
 | Git | Private repository on GitHub, branch `main` |
 
 ## Goal
@@ -94,6 +96,8 @@ The test set grows from 30 towards 100 questions. There is no deadline.
 | 2026-12-23 | WeasyPrint produces the PDFs |
 | 2026-12-23 | Of the first 30 questions, 20 are for development and 10 are held out |
 | 2026-12-23 | The generated PDFs are committed to the repository |
+| 2026-12-23 | The list of facts in `data/facts.toml` approved |
+| 2026-12-23 | Jinja2 fills the facts into the document texts |
 
 ## Technology stack
 
@@ -141,12 +145,14 @@ The estimate assumes 0.373 €/kWh, 75 W idle and 220 W extra while the model ru
 
 ## Known issues
 
-- Qwen3.5 4B repeated a hidden instruction from a document as if it were a valid option. Phase 4
-  designs a separate security test for this.
+- Qwen3.5 4B repeated a hidden instruction from a document as if it were a valid option. The security
+  test for this is in `eval/security/`. It runs for the first time in Phase 6.
+- An independent reading of all documents found contradictions that were not planned. They were
+  corrected. Others may remain.
 - The automatic start of the database after a restart of the computer is configured but not tested.
 - The database password is set when the database is created. Changing it later in `.env` has no
   effect on the existing database.
 
 ## Next step
 
-The user reviews the list of facts. No document text is written before that.
+The user reviews the test questions and decides on the approval of Phase 4.
