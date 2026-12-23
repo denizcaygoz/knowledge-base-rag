@@ -2,3 +2,16 @@
 CLAUDE.local.md
 AI_Knowledge_Base_Master_Prompt_Full.md
 tr_docs/
+
+# Secrets and local settings
+.env
+
+# Python
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+
+# Frontend
+node_modules/
+dist/

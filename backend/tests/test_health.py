@@ -1,0 +1,68 @@
+import httpx2 as httpx
+import pytest
+from fastapi.testclient import TestClient
+
+from app.health import check_database, check_model
+from app.main import app, get_http_client
+from app.settings import get_settings
+
+
+def ollama_client(handler) -> httpx.Client:
+    return httpx.Client(transport=httpx.MockTransport(handler))
+
+
+def tags(*names: str):
+    return lambda request: httpx.Response(200, json={"models": [{"name": n} for n in names]})
+
+
+def refuse(request: httpx.Request) -> httpx.Response:
+    raise httpx.ConnectError("connection refused", request=request)
+
+
+def test_model_is_ready_when_it_is_downloaded(settings):
+    status = check_model(settings, ollama_client(tags("other:1b", "test-model:1b")))
+    assert status.ok
+    assert status.detail == "test-model:1b"
+
+
+def test_missing_model_is_reported_by_name(settings):
+    status = check_model(settings, ollama_client(tags("other:1b")))
+    assert not status.ok
+    assert status.detail == "test-model:1b is not downloaded"
+
+
+@pytest.mark.parametrize(
+    "handler",
+    [
+        refuse,
+        lambda request: httpx.Response(500),
+        lambda request: httpx.Response(200, text="not json"),
+        lambda request: httpx.Response(200, json={}),
+    ],
+    ids=["refused", "server error", "not json", "unexpected json"],
+)
+def test_broken_ollama_is_reported(settings, handler):
+    status = check_model(settings, ollama_client(handler))
+    assert not status.ok
+    assert status.detail == "Cannot connect to Ollama"
+
+
+def test_stopped_database_is_reported(settings):
+    status = check_database(settings)
+    assert not status.ok
+    assert status.detail == "Cannot connect to PostgreSQL"
+
+
+def test_endpoint_answers_even_when_both_services_are_down(settings):
+    app.dependency_overrides[get_settings] = lambda: settings
+    app.dependency_overrides[get_http_client] = lambda: ollama_client(refuse)
+    try:
+        response = TestClient(app).get("/api/health")
+    finally:
+        app.dependency_overrides.clear()
+    assert response.status_code == 200
+    assert response.json() == {
+        "database": {"ok": False, "detail": "Cannot connect to PostgreSQL"},
+        "model": {"ok": False, "detail": "Cannot connect to Ollama"},
+    }
+    assert "unused" not in response.text

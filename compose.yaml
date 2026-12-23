@@ -1,0 +1,24 @@
+# PostgreSQL with pgvector. Ollama, the backend and the frontend run directly on the computer.
+name: brackenlane-kb
+
+services:
+  db:
+    image: pgvector/pgvector:1.0.0-pg18-trixie
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: kb
+      POSTGRES_DB: kb
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Create .env first, see .env.example}
+    ports:
+      # Reachable from this computer only.
+      - "127.0.0.1:${POSTGRES_PORT:-5433}:5432"
+    volumes:
+      - db-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U kb -d kb"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  db-data:
