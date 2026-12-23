@@ -50,6 +50,12 @@ CREATE TABLE IF NOT EXISTS index_runs (
     chunks integer NOT NULL
 );
 
+-- Which paragraphs the language model found suspicious. Holds fingerprints and no text.
+CREATE TABLE IF NOT EXISTS paragraph_checks (
+    fingerprint text PRIMARY KEY,
+    is_suspicious boolean NOT NULL
+);
+
 -- The id is a secret random value in a cookie. The role never changes; another role means another
 -- conversation.
 CREATE TABLE IF NOT EXISTS conversations (

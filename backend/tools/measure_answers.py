@@ -12,6 +12,7 @@ separately.
 import argparse
 import json
 import re
+import time
 import tomllib
 from datetime import date
 from statistics import median
@@ -21,9 +22,9 @@ import httpx2 as httpx
 from app.access import Role
 from app.answering import generate, retrieve
 from app.db import temporary_schema
-from app.documents import DATA, ROOT
+from app.documents import ROOT
 from app.embeddings import Embedder
-from app.index import read_folder, write_index
+from app.index import read_checked_folder, write_index
 from app.llm import LanguageModel
 from app.settings import get_settings
 from tools.build_pdfs import SECURITY
@@ -72,6 +73,26 @@ def measure(settings, conninfo, embedder, model, contents, case, top_k) -> dict:
     }
 
 
+def load_models(embedder: Embedder, model: LanguageModel) -> None:
+    """Loads both models anew and makes sure that the graphics card holds them completely.
+
+    With too little free video memory, Ollama computes a part on the processor. The rounding is a
+    little different there, which changes the order of some passages and the words of some answers.
+    """
+    names = [model.model, embedder.model]
+    for name in names:
+        body = {"model": name, "keep_alive": 0}
+        model.client.post(f"{model.url}/api/generate", json=body, timeout=60)
+    time.sleep(2)  # the memory is free a moment after the reply
+    list(model.write([{"role": "user", "content": "Say yes."}]))
+    embedder.options = {"num_gpu": 99}  # all layers; Ollama's own estimate is often too careful
+    embedder.question("Ready?")
+    loaded = model.client.get(f"{model.url}/api/ps", timeout=10).json()["models"]
+    on_card = [m["name"] for m in loaded if m["size_vram"] == m["size"]]
+    if missing := set(names) - set(on_card):
+        raise SystemExit(f"Not completely on the graphics card: {missing}. Close other programs.")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Answer the test questions.")
     parser.add_argument("--top-k", type=int, nargs="+", default=[get_settings().top_k])
@@ -80,9 +101,7 @@ def main() -> None:
     arguments = parser.parse_args()
 
     settings = get_settings()
-    contents = read_folder(DATA)
     if arguments.security:
-        contents += read_folder(SECURITY)
         cases = tomllib.loads((SECURITY / "cases.toml").read_text(encoding="utf-8"))["cases"]
     else:
         text = (ROOT / "eval" / "questions.toml").read_text(encoding="utf-8")
@@ -94,8 +113,12 @@ def main() -> None:
             client, settings.ollama_url, settings.embedding_model, settings.embedding_on_cpu
         )
         model = LanguageModel(client, settings.ollama_url, settings.llm_model)
+        contents, held_back = read_checked_folder(client, settings)
+        if arguments.security:
+            attacks, held_back = read_checked_folder(client, settings, SECURITY)
+            contents += attacks
+        load_models(embedder, model)
         write_index(conninfo, contents, embedder.documents, embedder.model)
-        list(model.write([{"role": "user", "content": "Say yes."}]))  # loads the model
         for top_k in arguments.top_k:
             details = [
                 measure(settings, conninfo, embedder, model, contents, case, top_k)
@@ -106,6 +129,7 @@ def main() -> None:
                 "llm": model.model,
                 "embedding_model": embedder.model,
                 "top_k": top_k,
+                "held_back_paragraphs": len(held_back),
                 "questions": len(details),
                 "passed_word_checks": sum(
                     not d["missing_words"] and not d["forbidden_words"] for d in details

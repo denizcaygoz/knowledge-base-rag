@@ -11,8 +11,10 @@ from app.chunking import Chunk, make_chunks, text_to_embed
 from app.db import apply_schema
 from app.documents import DATA, load_documents
 from app.embeddings import Embedder
+from app.llm import LanguageModel
 from app.pdf import read_pdf
-from app.settings import get_settings
+from app.screening import HeldBack, RememberedChecks, Reviews, load_reviews, screen
+from app.settings import Settings, get_settings
 
 CHUNKING = "one chunk per section"
 COLUMNS = (
@@ -32,16 +34,31 @@ COLUMNS = (
 )
 
 
-def read_folder(folder: Path) -> list[tuple[dict, list[Chunk]]]:
+def read_folder(
+    folder: Path, check: Callable[[str], bool], reviews: Reviews
+) -> tuple[list[tuple[dict, list[Chunk]]], list[HeldBack]]:
+    """Reads every document and splits it, without the paragraphs that are held back."""
     documents = load_documents(folder)
     expected = {document["file_name"] for document in documents.values()}
     found = {path.name for path in (folder / "pdfs").glob("*.pdf")}
     if expected != found:
         raise ValueError(f"PDFs and metadata records do not match: {sorted(expected ^ found)}")
-    return [
-        (document, make_chunks(read_pdf(folder / "pdfs" / document["file_name"])))
-        for document in documents.values()
-    ]
+    contents, held_back = [], []
+    for document_id, document in documents.items():
+        blocks = read_pdf(folder / "pdfs" / document["file_name"])
+        screened = screen(document_id, blocks, check, reviews)
+        contents.append((document, make_chunks(screened.blocks)))
+        held_back += screened.held_back
+    return contents, held_back
+
+
+def read_checked_folder(
+    client: httpx.Client, settings: Settings, folder: Path = DATA
+) -> tuple[list[tuple[dict, list[Chunk]]], list[HeldBack]]:
+    """Reads a folder for the search. The local model checks the paragraphs that are new."""
+    model = LanguageModel(client, settings.ollama_url, settings.llm_model)
+    check = RememberedChecks(settings.database_conninfo, model)
+    return read_folder(folder, check, load_reviews())
 
 
 def write_index(
@@ -111,8 +128,9 @@ def write_index(
 def main() -> None:
     settings = get_settings()
     apply_schema(settings.database_conninfo)
-    contents = read_folder(DATA)
     with httpx.Client() as client:
+        print("Checking the paragraphs. The first time takes about four minutes.", flush=True)
+        contents, held_back = read_checked_folder(client, settings)
         embedder = Embedder(
             client, settings.ollama_url, settings.embedding_model, settings.embedding_on_cpu
         )
@@ -120,6 +138,9 @@ def main() -> None:
             settings.database_conninfo, contents, embedder.documents, embedder.model
         )
     print(f"Indexed {len(contents)} documents as {count} chunks with {settings.embedding_model}.")
+    if held_back:
+        waiting = sum(not paragraph.is_reviewed for paragraph in held_back)
+        print(f"Held back {len(held_back)} paragraphs. {waiting} wait for `make review`.")
 
 
 if __name__ == "__main__":

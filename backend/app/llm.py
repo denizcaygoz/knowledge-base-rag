@@ -8,6 +8,9 @@ import httpx2 as httpx
 
 CONTEXT_TOKENS = 8192
 MAX_ANSWER_TOKENS = 600
+# Without a fixed value, Ollama chooses it by the free video memory. The rounding differs a little
+# between the values, and that was enough to change some answers.
+BATCH_TOKENS = 512
 
 
 class ModelError(RuntimeError):
@@ -25,7 +28,9 @@ class LanguageModel:
     def __init__(self, client: httpx.Client, url: str, model: str):
         self.client, self.url, self.model = client, url, model
 
-    def write(self, messages: list[dict]) -> Iterator[str | Usage]:
+    def write(
+        self, messages: list[dict], max_tokens: int = MAX_ANSWER_TOKENS
+    ) -> Iterator[str | Usage]:
         """Yields the answer in pieces, and at the end how many tokens were used."""
         body = {
             "model": self.model,
@@ -35,7 +40,8 @@ class LanguageModel:
             "truncate": False,
             "options": {
                 "num_ctx": CONTEXT_TOKENS,
-                "num_predict": MAX_ANSWER_TOKENS,
+                "num_batch": BATCH_TOKENS,
+                "num_predict": max_tokens,
                 # Always the most likely word, so that a measurement can be repeated.
                 "temperature": 0,
                 "seed": 1,

@@ -26,6 +26,7 @@ def make_chunks(blocks: list[Block]) -> list[Chunk]:
 
     The title and the record at the start of a document are left out. The database has the same
     information in the table "documents", and as chunks they took the places of real answers.
+    A section without any text gives no chunk. Its number stays unused.
     """
     sections: list[tuple[str, list[Block], list[Word]]] = []
     for block in blocks:
@@ -37,6 +38,7 @@ def make_chunks(blocks: list[Block]) -> list[Chunk]:
     return [
         Chunk(position, section, "\n".join(block.text for block in content), words)
         for position, (section, content, words) in enumerate(sections, 1)
+        if content
     ]
 
 

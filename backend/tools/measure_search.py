@@ -19,9 +19,9 @@ import httpx2 as httpx
 from app.access import Role
 from app.chunking import Chunk
 from app.db import temporary_schema
-from app.documents import DATA, ROOT
+from app.documents import ROOT
 from app.embeddings import Embedder
-from app.index import CHUNKING, read_folder, write_index
+from app.index import CHUNKING, read_checked_folder, write_index
 from app.search import search
 from app.settings import get_settings
 from tools.metrics import first_rank, mean_reciprocal_rank, recall_at
@@ -139,12 +139,12 @@ def main() -> None:
     arguments = parser.parse_args()
 
     settings = get_settings()
-    contents = read_folder(DATA)
     text = (ROOT / "eval" / "questions.toml").read_text(encoding="utf-8")
     questions = [q for q in tomllib.loads(text)["questions"] if q["split"] == arguments.split]
     RESULTS.mkdir(parents=True, exist_ok=True)
 
     with httpx.Client() as client, temporary_schema(settings.database_conninfo) as conninfo:
+        contents, _ = read_checked_folder(client, settings)
         for model in arguments.models:
             for device in arguments.device:
                 embedder = Embedder(client, settings.ollama_url, model, on_cpu=device == "cpu")

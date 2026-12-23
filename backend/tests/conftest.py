@@ -42,5 +42,6 @@ def database():
 
 @pytest.fixture(scope="session")
 def knowledge_base():
-    """The 28 real documents, read and split into chunks."""
-    return read_folder(DATA)
+    """The 28 real documents, read and split into chunks. No model checks them here."""
+    contents, _ = read_folder(DATA, lambda text: False, {})
+    return contents

@@ -154,7 +154,7 @@ def test_a_pdf_without_metadata_is_refused(tmp_path):
     (tmp_path / "documents.toml").touch()
 
     with pytest.raises(ValueError, match="secret.pdf"):
-        read_folder(tmp_path)
+        read_folder(tmp_path, lambda text: False, {})
 
 
 def test_only_the_knowledge_base_is_indexed(knowledge_base):
