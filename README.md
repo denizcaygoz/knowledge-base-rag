@@ -5,8 +5,8 @@ Brackenlane and all of its documents are fictional.
 
 **Status:** in development. The system answers questions in the terminal, cites the pages and
 respects the role of the user. The chat page is not built yet. In the
-[first measurement](eval/answers/README.md), 15 of 20 answers were correct and complete, and one of four
-attacks with hidden instructions succeeded. See [project status](docs/PROJECT_STATUS.md),
+[first measurement](eval/answers/README.md), 15 of 20 answers were correct and complete. All four attack
+cases are stopped, but the check behind this can be deceived. See [project status](docs/PROJECT_STATUS.md),
 [architecture](docs/ARCHITECTURE.md) and the [dataset](docs/DATASET.md).
 
 ## Run it
@@ -21,7 +21,8 @@ You need Docker, [uv](https://docs.astral.sh/uv/), Node.js 22.12 or newer and
 3. Install the libraries: `make setup`
 4. Start the database: `make db`, or `make db DOCKER="sudo docker"` if your account may not use
    Docker directly.
-5. Read the documents into the database: `make index`
+5. Read the documents into the database: `make index`. The first time takes about four minutes, because
+   the local model looks for hidden instructions in every paragraph. `make review` shows what it holds back.
 6. Ask a question: `make ask Q="How many vacation days do I get?" ROLE=employee`. The other roles are
    `hr` and `engineer`. `make search` shows only the passages that the search finds.
 7. Run `make backend` and `make frontend` in two terminals, then open <http://127.0.0.1:5173>.

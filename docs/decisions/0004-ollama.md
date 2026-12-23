@@ -48,6 +48,9 @@ The three LLMs and Qwen3-Embedding are published under Apache 2.0.
   card and the processor, the change counts only when the model has been unloaded.
 - Ollama keeps processed prompts in main memory, up to 8 GB by default. On our computer with 15 GiB this
   led to an out-of-memory stop. `LLAMA_ARG_CACHE_RAM=0` switches it off.
+- Ollama adapts the batch size and the share on the graphics card to the free video memory. The rounding
+  then differs a little, and some answers change. The backend sets a fixed batch size. The measurement
+  starts only when both models are completely on the graphics card.
 - The backend calls Ollama through one small module, so the runtime can be replaced.
 
 Sources checked on 2026-12-20.

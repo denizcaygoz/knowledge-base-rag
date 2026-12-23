@@ -28,11 +28,16 @@ Runs when the documents change.
 flowchart LR
     A[PDF files] --> B[Extract text and word positions]
     M[Metadata records] --> E
-    B --> C[Split into chunks]
+    B --> H[Hold back text that speaks to an AI assistant]
+    H --> C[Split into chunks]
+    H --> W[Review by a person]
+    W --> H
     C --> D[Create embeddings]
     D --> E[(PostgreSQL)]
 ```
 
+- The local model checks every new text first. What looks like an instruction for an AI assistant stays
+  out of the index until a person releases it, see [0007](decisions/0007-hold-back-hidden-instructions.md).
 - One numbered section of a document becomes one chunk. The 295 sections have 77 words on average and
   at most 231, so none of them has to be split.
 - Headings are recognised by the font sizes of our own PDFs. Documents from another source would need
@@ -105,6 +110,7 @@ LIMIT :top_k;
 | `documents` | id, title, file name, author, department, version, status, dates, locations, access |
 | `document_relations` | document, related document, kind (`supersedes` or `related`) |
 | `chunks` | id, document id, position, start page, end page, section, text, word boxes, embedding |
+| `paragraph_checks` | fingerprint of a checked text, suspicious or not |
 | `index_runs` | id, time, kind of chunks, embedding model, number of documents and chunks |
 | `conversations` | id, role, created time |
 | `messages` | id, conversation id, sender, text, citations |
@@ -138,7 +144,7 @@ read. The chat sends one JSON object per line: pieces of the text first, then th
 | Nothing relevant found | The system says the available documents do not contain the answer |
 | Old and current version both found | The baseline passes both to the model with their status. Phase 8 compares this with filtering old versions out |
 | Two valid documents disagree | Both values and both sources are shown |
-| Instructions hidden in a PDF | The model has no tools and cannot change anything or open other documents. It can still repeat such an instruction to the reader. This is not solved, see [the measurement](../eval/answers/README.md) |
+| Instructions hidden in a PDF | The model has no tools and cannot change anything or open other documents. It could repeat such an instruction to the reader, so suspicious paragraphs are held back before indexing. The check can be deceived, see [0007](decisions/0007-hold-back-hidden-instructions.md) |
 | Ollama is not running | Chat is disabled with a clear message; documents stay available |
 
 ## Testing
@@ -166,5 +172,4 @@ tr_docs/    Turkish copies of the documentation, local only, ignored by git
 | Question | Phase |
 |---|---|
 | Whether another chunk size finds more than one chunk per section | 8 |
-| How to stop instructions that are hidden in documents | 6 |
 | Whether hybrid search or reranking helps | 8 |

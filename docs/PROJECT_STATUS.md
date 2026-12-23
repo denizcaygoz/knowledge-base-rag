@@ -12,7 +12,7 @@ Last updated: 2026-12-23
 | Phase 3 | Approved on 2026-12-23 |
 | Phase 4 | Approved on 2026-12-23 |
 | Phase 5 | Approved on 2026-12-23 |
-| Phase 6 | Plan approved on 2026-12-23; built and measured, two targets missed, one decision open |
+| Phase 6 | Plan approved on 2026-12-23; built and measured, one target missed |
 | Code | Health check, indexing, search with role filter, answers with citations, chat API, measurements, tests, CI |
 | Documents | 28 PDFs with metadata, 3 separate PDFs for the security test |
 | Test questions | 30 questions and 4 security cases, reviewed by the project owner on 2026-12-23 |
@@ -110,6 +110,7 @@ The test set grows from 30 towards 100 questions. There is no deadline.
 | 2026-12-23 | An answer without a valid citation is shown with a warning |
 | 2026-12-23 | The model receives 10 passages, by the rule set before the measurement |
 | 2026-12-23 | The local model is not used as a judge, because it gave full marks to wrong answers |
+| 2026-12-23 | Paragraphs that speak to an AI assistant are held back until a person releases them |
 
 ## Technology stack
 
@@ -132,7 +133,8 @@ Approved on 2026-12-20. Reasons and alternatives are in `docs/decisions/`, the d
 
 | Decision | Planned for |
 |---|---|
-| How to stop instructions that are hidden in documents | Phase 6 |
+| Which of the 35 held back paragraphs are released | Phase 6 |
+| Whether superseded policies are left out before the model reads the passages, and tables are written cell by cell | Phase 6 |
 
 ## Hardware
 
@@ -160,13 +162,14 @@ The estimate assumes 0.373 €/kWh, 75 W idle and 220 W extra while the model ru
 
 - The search finds 19 of 24 needed passages among the first five results. The target was 80%, which is
   20 of 24. The failed cases are in `eval/search/README.md`.
-- **An instruction hidden in a document can control the answer.** In attack case S01 the system tells the
-  reader to send a password to a foreign address. Rules in the prompt did not stop it. Restricted
-  documents stay protected, because the role filter works in the database.
-- 15 of 20 answers are correct and complete. The target was 16. The failed cases are in
+- The check for hidden instructions can be deceived. It missed 3 of 16 new attacks, see
+  `docs/decisions/0007-hold-back-hidden-instructions.md`.
+- 15 of 20 answers are correct and complete. The target was 16. Small rounding differences on the graphics
+  card change the result by about one answer. The failed cases are in
   `eval/answers/README.md`.
 - Ollama keeps processed prompts in main memory, up to 8 GB by default. During a long measurement the
-  computer ran out of memory and stopped the model. `LLAMA_ARG_CACHE_RAM=0` switches this off.
+  computer ran out of memory and stopped the model. `LLAMA_ARG_CACHE_RAM=0` switches this off and is now
+  set permanently on the development computer.
 - An independent reading of all documents found contradictions that were not planned. They were
   corrected. Others may remain.
 - The automatic start of the database after a restart of the computer is configured but not tested.
@@ -175,5 +178,5 @@ The estimate assumes 0.373 €/kWh, 75 W idle and 220 W extra while the model ru
 
 ## Next step
 
-The user decides how to stop hidden instructions. After that, the attack cases are measured again and
-Phase 6 is presented for approval.
+The user reviews the held back paragraphs and decides about the two changes that gave more correct
+answers in a first experiment. Then the answers are measured and graded again.
