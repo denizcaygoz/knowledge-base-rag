@@ -89,5 +89,7 @@ CREATE TABLE IF NOT EXISTS traces (
     answer_tokens integer NOT NULL,
     seconds jsonb NOT NULL
 );
+-- The answer reached the token limit.
+ALTER TABLE messages ADD COLUMN IF NOT EXISTS cut_off boolean NOT NULL DEFAULT false;
 -- The past time that the question names, as [start, end]. Without it, old documents are left out.
 ALTER TABLE traces ADD COLUMN IF NOT EXISTS period jsonb;

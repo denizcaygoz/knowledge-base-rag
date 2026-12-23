@@ -2,23 +2,48 @@
 
 import json
 from collections.abc import Iterator
+from dataclasses import dataclass
 from typing import Annotated
 
 import httpx2 as httpx
 import psycopg
-from fastapi import Cookie, Depends, FastAPI, HTTPException, Response
-from fastapi.responses import StreamingResponse
+from fastapi import Cookie, Depends, FastAPI, HTTPException, Request, Response
+from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
 from pydantic import BaseModel, StringConstraints
 
 from app.access import Role
 from app.answering import Answer, Retrieval, generate, retrieve
-from app.conversations import citation, role_of, save_answer, start_conversation
+from app.conversations import (
+    citation,
+    read_messages,
+    read_trace,
+    role_of,
+    save_answer,
+    start_conversation,
+)
+from app.documents import DATA
+from app.examples import examples_for
 from app.health import Health, check_database, check_model
 from app.llm import LanguageModel, ModelError
+from app.reading import file_name, list_documents, read_document, read_passage
 from app.search import embedder_for_index
 from app.settings import Settings, get_settings
 
 app = FastAPI(title="Brackenlane Knowledge Base")
+
+
+@app.middleware("http")
+async def keep_nothing_in_the_browser_cache(request: Request, call_next) -> Response:
+    """Otherwise a document of the previous role could be opened from the cache."""
+    response = await call_next(request)
+    response.headers["Cache-Control"] = "no-store"
+    response.headers["X-Content-Type-Options"] = "nosniff"
+    return response
+
+
+@app.exception_handler(psycopg.OperationalError)
+def report_a_stopped_database(request: Request, error: psycopg.OperationalError) -> JSONResponse:
+    return JSONResponse({"detail": "The database is not available"}, status_code=503)
 
 
 def get_http_client() -> Iterator[httpx.Client]:
@@ -28,6 +53,32 @@ def get_http_client() -> Iterator[httpx.Client]:
 
 SettingsNeeded = Annotated[Settings, Depends(get_settings)]
 ClientNeeded = Annotated[httpx.Client, Depends(get_http_client)]
+
+
+@dataclass(frozen=True)
+class Reader:
+    conversation: str
+    role: Role
+
+
+def get_reader(
+    settings: SettingsNeeded, conversation: Annotated[str | None, Cookie()] = None
+) -> Reader:
+    """The role comes from the stored conversation, never from the request."""
+    role = role_of(settings.database_conninfo, conversation) if conversation else None
+    if role is None:
+        raise HTTPException(401, "Choose a role first")
+    return Reader(conversation, role)
+
+
+ReaderNeeded = Annotated[Reader, Depends(get_reader)]
+
+
+def found[Item](item: Item | None) -> Item:
+    """A restricted item gives the same answer as one that does not exist."""
+    if item is None:
+        raise HTTPException(404, "Not found")
+    return item
 
 
 class Session(BaseModel):
@@ -48,15 +99,65 @@ def health(settings: SettingsNeeded, client: ClientNeeded) -> Health:
 @app.post("/api/session")
 def choose_role(session: Session, response: Response, settings: SettingsNeeded) -> Session:
     """Starts a conversation for a demo role. There is no login, because everything is local."""
-    try:
-        conversation_id = start_conversation(settings.database_conninfo, session.role)
-    except psycopg.OperationalError as error:
-        raise HTTPException(503, "The database is not available") from error
+    conversation_id = start_conversation(settings.database_conninfo, session.role)
     # Scripts in the browser cannot read the cookie, and other websites cannot send it.
     response.set_cookie(
         "conversation", conversation_id, path="/api", httponly=True, samesite="strict"
     )
     return session
+
+
+@app.get("/api/session")
+def current_session(settings: SettingsNeeded, reader: ReaderNeeded) -> dict:
+    messages = read_messages(settings.database_conninfo, reader.conversation, reader.role)
+    return {"role": reader.role, "today": settings.reference_date, "messages": messages}
+
+
+@app.get("/api/examples")
+def examples(reader: ReaderNeeded) -> list[dict]:
+    return [
+        {"id": e.id, "shows": e.shows, "question": e.question, "follow_up": e.follow_up}
+        for e in examples_for(reader.role)
+    ]
+
+
+@app.get("/api/examples/{example_id}/expected")
+def expected_answer(example_id: str, reader: ReaderNeeded) -> dict:
+    """Separate from the list, so that the page asks for it only after the system has answered."""
+    example = next((e for e in examples_for(reader.role) if e.id == example_id), None)
+    return {"expected": found(example).expected}
+
+
+@app.get("/api/documents")
+def documents(settings: SettingsNeeded, reader: ReaderNeeded) -> list[dict]:
+    return list_documents(settings.database_conninfo, reader.role)
+
+
+@app.get("/api/documents/{document_id}")
+def document(document_id: str, settings: SettingsNeeded, reader: ReaderNeeded) -> dict:
+    return found(read_document(settings.database_conninfo, reader.role, document_id))
+
+
+@app.get("/api/documents/{document_id}/file")
+def document_file(document_id: str, settings: SettingsNeeded, reader: ReaderNeeded) -> FileResponse:
+    path = DATA / "pdfs" / found(file_name(settings.database_conninfo, reader.role, document_id))
+    if not path.is_file():
+        raise HTTPException(404, "Not found")
+    return FileResponse(path, media_type="application/pdf")
+
+
+@app.get("/api/documents/{document_id}/passages/{position}")
+def passage(
+    document_id: str, position: int, settings: SettingsNeeded, reader: ReaderNeeded
+) -> dict:
+    return found(read_passage(settings.database_conninfo, reader.role, document_id, position))
+
+
+@app.get("/api/traces/{message_id}")
+def trace(message_id: int, settings: SettingsNeeded, reader: ReaderNeeded) -> dict:
+    return found(
+        read_trace(settings.database_conninfo, reader.conversation, reader.role, message_id)
+    )
 
 
 def as_line(event: dict) -> str:
@@ -79,19 +180,15 @@ def chat(
     body: Question,
     settings: SettingsNeeded,
     client: ClientNeeded,
-    conversation: Annotated[str | None, Cookie()] = None,
+    reader: ReaderNeeded,
 ) -> StreamingResponse:
     """Streams one JSON object per line: "piece" while the model writes, then "answer" with the
     checked text and its sources, or "error"."""
     conninfo = settings.database_conninfo
     try:
-        # The role comes from the stored conversation, never from the request.
-        role = role_of(conninfo, conversation) if conversation else None
-        if role is None:
-            raise HTTPException(401, "Choose a role first")
         embedder = embedder_for_index(client, settings)
         retrieval = retrieve(
-            conninfo, embedder, body.question, role, settings.top_k, settings.reference_date
+            conninfo, embedder, body.question, reader.role, settings.top_k, settings.reference_date
         )
     except (psycopg.OperationalError, httpx.HTTPError, LookupError) as error:
         raise HTTPException(503, "The search is not available") from error
@@ -106,8 +203,8 @@ def chat(
                     yield as_line({"type": "piece", "text": item})
             message_id = save_answer(
                 conninfo,
-                conversation,
-                role,
+                reader.conversation,
+                reader.role,
                 body.question,
                 retrieval,
                 answer,

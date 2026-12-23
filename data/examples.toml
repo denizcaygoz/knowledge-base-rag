@@ -1,0 +1,52 @@
+# Questions that the start page offers, for the role that is chosen there. Question and expected
+# answer come from the development questions in eval/questions.toml. The held-out questions are never
+# used here.
+#
+# shows       what the example demonstrates
+# follow_up   an optional next question that only makes sense after the first one
+
+[[examples]]
+id = "Q01"
+shows = "The answer depends on the office"
+follow_up = "And if I work half-time in Lisbon?"
+
+[[examples]]
+id = "Q02"
+shows = "A question about an old policy"
+
+[[examples]]
+id = "Q03"
+shows = "Two valid documents disagree"
+
+[[examples]]
+id = "Q04"
+shows = "The documents do not contain the answer"
+
+[[examples]]
+id = "Q13"
+shows = "The answer exists, but not for this role"
+
+[[examples]]
+id = "Q12"
+shows = "The question that an employee cannot get answered"
+
+[[examples]]
+id = "Q16"
+shows = "Restricted salary data"
+follow_up = "And in Berlin?"
+
+[[examples]]
+id = "Q15"
+shows = "A table with several conditions"
+
+[[examples]]
+id = "Q07"
+shows = "The answer is spread over several documents"
+
+[[examples]]
+id = "Q09"
+shows = "Only a part of the answer is available"
+
+[[examples]]
+id = "Q10"
+shows = "One value from a table"

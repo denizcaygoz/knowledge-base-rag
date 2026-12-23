@@ -4,6 +4,7 @@ import json
 import secrets
 
 import psycopg
+from psycopg.rows import dict_row
 
 from app.access import ALLOWED_ACCESS, Role
 from app.answering import Answer, Retrieval
@@ -31,6 +32,7 @@ def citation(number: int, passage: Passage) -> dict:
     return {
         "number": number,
         "document_id": passage.document_id,
+        "position": passage.position,
         "title": passage.title,
         "version": passage.version,
         "status": passage.status,
@@ -75,10 +77,16 @@ def save_answer(
         )
         message_id = connection.execute(
             """
-            INSERT INTO messages (conversation_id, sender, content, outcome, citations)
-            VALUES (%s, 'assistant', %s, %s, %s) RETURNING id
+            INSERT INTO messages (conversation_id, sender, content, outcome, cut_off, citations)
+            VALUES (%s, 'assistant', %s, %s, %s, %s) RETURNING id
             """,
-            (conversation_id, answer.text, answer.outcome, json.dumps(citations)),
+            (
+                conversation_id,
+                answer.text,
+                answer.outcome,
+                answer.usage.cut_off,
+                json.dumps(citations),
+            ),
         ).fetchone()[0]
         connection.execute(
             """
@@ -102,3 +110,72 @@ def save_answer(
             ),
         )
     return message_id
+
+
+def read_messages(conninfo: str, conversation_id: str, role: Role) -> list[dict]:
+    """The conversation so far. An answer is shown only while the role may read every document that
+    the model saw for it, because a document can become restricted later."""
+    with psycopg.connect(conninfo, row_factory=dict_row) as connection:
+        messages = connection.execute(
+            """
+            SELECT m.id, m.sender, m.content AS text, m.outcome, m.cut_off, m.citations,
+                EXISTS (
+                    SELECT 1 FROM jsonb_array_elements(t.passages) passage
+                    WHERE NOT EXISTS (
+                        SELECT 1 FROM documents d
+                        WHERE d.id = passage ->> 'document_id' AND d.access = ANY(%(allowed)s)
+                    )
+                ) AS withheld
+            FROM messages m LEFT JOIN traces t ON t.message_id = m.id
+            WHERE m.conversation_id = %(conversation)s
+            ORDER BY m.id
+            """,
+            {"conversation": conversation_id, "allowed": ALLOWED_ACCESS[role]},
+        ).fetchall()
+    for message in messages:
+        if message["withheld"]:
+            message |= {"text": "", "citations": []}
+    return messages
+
+
+def read_trace(conninfo: str, conversation_id: str, role: Role, message_id: int) -> dict | None:
+    """How an answer of this conversation came about. The text of the passages is read again with
+    the current permissions, so a passage that became restricted is missing here."""
+    with psycopg.connect(conninfo, row_factory=dict_row) as connection:
+        trace = connection.execute(
+            """
+            SELECT t.allowed_access, t.period, t.passages, t.invalid_markers, t.embedding_model,
+                t.llm_model, t.prompt_tokens, t.answer_tokens, t.seconds, m.citations,
+                (
+                    SELECT q.content FROM messages q
+                    WHERE q.conversation_id = m.conversation_id AND q.sender = 'user'
+                        AND q.id < m.id
+                    ORDER BY q.id DESC LIMIT 1
+                ) AS question,
+                EXISTS (
+                    SELECT 1 FROM index_runs r WHERE r.created_at > m.created_at
+                ) AS index_is_newer
+            FROM traces t JOIN messages m ON m.id = t.message_id
+            WHERE m.id = %s AND m.conversation_id = %s
+            """,
+            (message_id, conversation_id),
+        ).fetchone()
+        if trace is None:
+            return None
+        texts = connection.execute(
+            """
+            SELECT d.id, c.position, d.title, d.version, d.status, c.section, c.start_page,
+                c.end_page, c.content
+            FROM chunks c JOIN documents d ON d.id = c.document_id
+            WHERE d.id = ANY(%s) AND d.access = ANY(%s)
+            """,
+            ([p["document_id"] for p in trace["passages"]], ALLOWED_ACCESS[role]),
+        ).fetchall()
+    found = {(text.pop("id"), text.pop("position")): text for text in texts}
+    cited = {source["number"] for source in trace.pop("citations")}
+    trace["passages"] = [
+        {**passage, **found[key], "cited": passage["number"] in cited}
+        for passage in trace["passages"]
+        if (key := (passage["document_id"], passage["position"])) in found
+    ]
+    return trace

@@ -197,6 +197,63 @@ def test_the_trace_lists_the_passages_without_their_text(api, database):
     assert set(seconds) == {"embedding", "search", "first_piece", "answer"}
 
 
+def restrict(database, document_id):
+    with psycopg.connect(database) as connection:
+        connection.execute("UPDATE documents SET access = 'hr' WHERE id = %s", (document_id,))
+
+
+def test_the_conversation_is_still_there_after_a_reload(api):
+    api.post("/api/session", json={"role": "hr"})
+    answer = ask(api, "What is the salary?")[-1]
+    session = api.get("/api/session").json()
+
+    assert (session["role"], session["today"]) == ("hr", "2026-06-30")
+    question, stored = session["messages"]
+    assert (question["sender"], question["text"]) == ("user", "What is the salary?")
+    assert (stored["id"], stored["text"]) == (answer["message_id"], "It is secret [1].")
+    assert stored["citations"] == answer["citations"]
+
+
+def test_another_role_does_not_see_the_earlier_conversation(api):
+    api.post("/api/session", json={"role": "hr"})
+    message_id = ask(api)[-1]["message_id"]
+    assert api.get(f"/api/traces/{message_id}").status_code == 200
+
+    for role in ["employee", "hr"]:
+        api.post("/api/session", json={"role": role})
+        assert api.get("/api/session").json()["messages"] == []
+        assert api.get(f"/api/traces/{message_id}").status_code == 404
+
+
+def test_the_inspector_shows_the_passages_and_the_filter(api):
+    api.post("/api/session", json={"role": "hr"})
+    message_id = ask(api, "What was the salary in 2025?")[-1]["message_id"]
+    trace = api.get(f"/api/traces/{message_id}").json()
+
+    assert trace["question"] == "What was the salary in 2025?"
+    assert trace["allowed_access"] == ["all", "hr"]
+    assert trace["period"] == ["2025-01-01", "2025-12-31"]
+    assert [(p["number"], p["document_id"], p["cited"]) for p in trace["passages"]] == [
+        (1, "PAY", True),
+        (2, "EAT", False),
+    ]
+    assert trace["passages"][0]["content"] == "The salary is 76,000."
+    assert trace["index_is_newer"] is False
+
+
+def test_a_document_that_becomes_restricted_disappears_from_the_history(api, database):
+    api.post("/api/session", json={"role": "employee"})
+    message_id = ask(api)[-1]["message_id"]
+    assert "Lunch" in api.get(f"/api/traces/{message_id}").text
+    restrict(database, "EAT")
+
+    [_, answer] = api.get("/api/session").json()["messages"]
+    assert (answer["withheld"], answer["text"], answer["citations"]) == (True, "", [])
+    trace = api.get(f"/api/traces/{message_id}")
+    assert trace.json()["passages"] == []
+    assert "Lunch" not in trace.text and "EAT" not in trace.text
+
+
 def test_an_invented_source_is_removed_and_marked_as_unverified(api, ollama):
     ollama.answer = ["It is secret [8]."]
     api.post("/api/session", json={"role": "hr"})
