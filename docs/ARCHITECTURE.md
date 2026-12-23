@@ -1,0 +1,155 @@
+# Architecture
+
+Status: design approved on 2026-12-20. Nothing is implemented yet.
+
+The system answers questions from 28 internal PDFs. It runs on one computer and needs no internet
+connection once the models are downloaded.
+
+## Components
+
+| Component | Job | Decision |
+|---|---|---|
+| React app | Chat, document list, PDF viewer, role switcher, Retrieval Inspector | [0005](decisions/0005-fastapi-and-react.md) |
+| FastAPI backend | Sessions, permissions, RAG pipeline, citation checks | [0001](decisions/0001-own-rag-pipeline.md), [0005](decisions/0005-fastapi-and-react.md) |
+| PostgreSQL + pgvector | Documents, chunks, vectors, conversations, traces | [0002](decisions/0002-postgresql-pgvector.md) |
+| Ollama | Runs the LLM and the embedding model | [0004](decisions/0004-ollama.md) |
+| Indexing command | Reads PDFs and fills the database | [0003](decisions/0003-pdfplumber.md) |
+| Evaluation command | Runs test questions and computes metrics | [0006](decisions/0006-own-metrics.md) |
+
+PostgreSQL runs in Docker. The backend, the frontend and Ollama run directly on the computer, so
+Docker needs no GPU access.
+
+## Indexing
+
+Runs when the documents change.
+
+```mermaid
+flowchart LR
+    A[PDF files] --> B[Extract text and word positions]
+    M[Metadata records] --> E
+    B --> C[Split into chunks]
+    C --> D[Create embeddings]
+    D --> E[(PostgreSQL)]
+```
+
+- Every chunk keeps its document, page and position on the page.
+- Running the command again replaces a document's chunks and creates no duplicates.
+- The command reads one configured PDF folder. It never reads `eval/` or `tr_docs/`.
+
+## Answering a question
+
+```mermaid
+flowchart TD
+    Q[Question] --> S[Read role from the server session]
+    S --> V[Create question embedding]
+    V --> R[Search with role filter in SQL]
+    R --> P[Build prompt from the best chunks]
+    P --> L[Local LLM]
+    L --> K[Check citations in code]
+    K --> U[Answer with links to PDF pages]
+```
+
+1. The backend reads the role from the session and turns it into a list of allowed access levels.
+2. The search returns only chunks from documents with an allowed access level.
+3. The prompt contains the question and numbered passages. Each passage carries its title, version,
+   status and effective dates, so the model can tell current rules from old ones.
+4. The model answers and marks its sources as `[1]`, `[2]`.
+5. The backend checks every marker against the passages it sent. A marker that matches no passage is
+   never shown as a source.
+6. The interface links each valid marker to the PDF page and highlights the passage.
+
+## Access control
+
+The SQL query is the boundary. Restricted text never leaves the database for a role that may not
+see it.
+
+```sql
+SELECT c.id, c.content, c.embedding <=> :question AS distance
+FROM chunks c
+JOIN documents d ON d.id = c.document_id
+WHERE d.access = ANY(:allowed_access)
+ORDER BY distance
+LIMIT :top_k;
+```
+
+| Role | Allowed access levels |
+|---|---|
+| Employee | `all` |
+| HR | `all`, `hr` |
+| Software Engineer | `all`, `engineering` |
+
+- The access level is stored once, on the document. Changing it takes effect on the next query.
+- The browser never sends access levels. It picks a demo role, and the server does the mapping.
+- A request for a restricted document returns "not found", the same as for a document that does not
+  exist.
+- Changing the role starts a new conversation. Conversations and traces belong to the role that
+  created them.
+- There is no login. Anyone using the app can pick any role, which is acceptable because the app is
+  local and the data is fictional.
+
+## Data model
+
+| Table | Main fields |
+|---|---|
+| `documents` | id, title, file name, department, version, status, effective dates, access, author |
+| `document_relations` | document, related document, kind (`supersedes` or `related`) |
+| `chunks` | id, document id, position, start page, end page, section, text, word boxes, embedding |
+| `index_runs` | id, time, chunk settings, embedding model |
+| `conversations` | id, role, created time |
+| `messages` | id, conversation id, sender, text, citations |
+| `traces` | id, message id, filter, retrieved chunks and scores, models, token counts, timings |
+
+All embeddings in the database come from one model. Changing the embedding model means indexing
+again, because vectors from different models cannot be compared.
+
+## API outline
+
+| Method and path | Purpose |
+|---|---|
+| `POST /api/session` | Choose a demo role |
+| `POST /api/chat` | Ask a question; the answer is streamed |
+| `GET /api/documents` | List the documents visible to the role |
+| `GET /api/documents/{id}` | Document details |
+| `GET /api/documents/{id}/file` | The PDF itself |
+| `GET /api/traces/{id}` | Data for the Retrieval Inspector |
+| `GET /api/health` | Whether the database and the model are available |
+
+## Behaviour in special cases
+
+| Case | Behaviour |
+|---|---|
+| Nothing relevant found | The system says the available documents do not contain the answer |
+| Old and current version both found | The baseline passes both to the model with their status. Phase 8 compares this with filtering old versions out |
+| Two valid documents disagree | Both values and both sources are shown |
+| Instructions hidden in a PDF | Document text is treated as data. The model has no tools and cannot change anything |
+| Ollama is not running | Chat is disabled with a clear message; documents stay available |
+
+## Testing
+
+| Level | Needs a model? | Runs in CI? |
+|---|---|---|
+| Unit tests for chunking, citation checks and metrics | No | Yes |
+| Database tests, including one permission test per role and endpoint | No, uses fixed vectors | Yes |
+| Retrieval and answer evaluation | Yes | No, runs locally |
+| Offline test with the network disabled | Yes | No, runs locally |
+
+## Planned repository layout
+
+```text
+backend/    FastAPI app, RAG pipeline, indexing and evaluation commands
+frontend/   React app
+data/       facts, document sources, generated PDFs, metadata
+eval/       test questions and results, never indexed
+docs/       documentation and decision records
+tr_docs/    Turkish copies of the documentation, local only, ignored by git
+```
+
+## Still open
+
+| Question | Phase |
+|---|---|
+| Which LLM | 3 |
+| Chunk size and overlap | 5, then measured in 8 |
+| Which embedding model | 5 |
+| What the interface does with an answer that has no valid citation | 6 |
+| Whether hybrid search or reranking helps | 8 |

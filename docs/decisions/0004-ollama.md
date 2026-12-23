@@ -1,0 +1,45 @@
+# 0004: Run models with Ollama
+
+Status: accepted, 2026-12-20
+
+## Context
+
+The LLM and the embedding model must run locally on an RTX 3070 with 8 GB of video memory, of which
+the desktop already uses about 1.5 GB.
+
+## Decision
+
+Use Ollama for both models. The backend talks to it over HTTP on the same computer.
+
+## Alternatives
+
+| Option | For | Against |
+|---|---|---|
+| llama.cpp server | Full control over every setting | We would manage builds and model files ourselves |
+| Hugging Face Transformers | Direct access to the models | Needs PyTorch and takes much more disk space |
+
+## Model candidates
+
+The choice is made by measurement, not here.
+
+| Type | Model | Download | Note |
+|---|---|---:|---|
+| LLM | Qwen3.5 4B, Q4_K_M | 3.3 GB | First choice, leaves room for context |
+| LLM | Gemma 4 E4B, quantization-aware | 6.1 GB | Tight fit |
+| LLM | Qwen3.5 9B, Q4_K_M | 6.6 GB | Probably does not fit completely, so part of it would run on the CPU |
+| Embedding | Qwen3-Embedding 0.6B | 0.64 GB | Up to 32K tokens of input |
+| Embedding | EmbeddingGemma | 0.62 GB | Up to 2K tokens of input; licence not verified yet |
+
+The three LLMs are published under Apache 2.0. LLMs are measured in Phase 3, embedding models in
+Phase 5.
+
+## Consequences
+
+- Ollama [listens only on the local computer by default](https://docs.ollama.com/faq). We keep it
+  that way and set `OLLAMA_NO_CLOUD=1`, so no request can reach a cloud model.
+- With less than 24 GB of video memory, the [default context is 4K tokens](https://docs.ollama.com/context-length).
+  We set the context explicitly and start with 8K.
+- We found no reranking endpoint. If Phase 8 needs a reranker, it runs in a separate library.
+- The backend calls Ollama through one small module, so the runtime can be replaced.
+
+Sources checked on 2026-12-20.

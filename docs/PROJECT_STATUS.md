@@ -1,0 +1,142 @@
+# Project Status
+
+Last updated: 2026-12-23
+
+## Where we are
+
+| Item | Status |
+|---|---|
+| Current phase | Phase 3: Repository, Development Environment & Local Model Test |
+| Phase 1 | Approved on 2026-12-20 |
+| Phase 2 | Approved on 2026-12-23 |
+| Phase 3 | Plan presented, not approved yet |
+| Code | None yet |
+| Git | Private repository on GitHub, branch `main` |
+
+## Goal
+
+Build a retrieval-augmented generation (RAG) system that answers employee questions from a set of
+internal company PDFs, shows the exact source page, and respects the user's role.
+
+## What sets it apart
+
+1. Every improvement is measured on a verified test set, with failed cases published.
+2. Role-based access is enforced during retrieval and tested for leaks.
+3. Outdated and conflicting documents are handled explicitly.
+4. Citations are validated in code and open the cited PDF page.
+5. The system says when the documents do not contain the answer, and we measure how often it
+   fails to do so.
+
+## Approved scope
+
+**Included**
+
+- 28 fictional English PDFs
+- Local LLM, embeddings and search
+- Three roles: Employee, HR, Software Engineer
+- Chat, PDF viewer and Retrieval Inspector
+- Evaluation test set and measured experiments, with results in the README
+- Demo video on GitHub
+
+**Removed**
+
+- Confluence, Jira and data synchronization
+- Hosting, domain, tunnel and live public demo
+- Separate evaluation dashboard
+
+**Possible later**
+
+- OCR for scanned PDFs
+- Live demo
+- A second data source
+
+## Roadmap
+
+| Phase | Content | Status |
+|---|---|---|
+| 0 | Discovery and requirements | Done |
+| 1 | Fictional company, PDF list, roles and permissions | Done |
+| 2 | Architecture and technology selection | Done |
+| 3 | Repository, development environment, local model test | Planning |
+| 4 | PDF generation and the first 30 test questions | Not started |
+| 5 | PDF processing, chunking, embeddings, role-filtered search, retrieval measurement | Not started |
+| 6 | RAG answers, page citations, first end-to-end measurement | Not started |
+| 7 | Interface: chat, PDF viewer, role switcher, Retrieval Inspector | Not started |
+| 8 | Experiments: chunk size, hybrid search, reranking | Not started |
+| 9 | README and demo video | Not started |
+
+The test set grows from 30 towards 100 questions. There is no deadline.
+
+## Decision log
+
+| Date | Decision |
+|---|---|
+| 2026-12-20 | PDFs are the only data source |
+| 2026-12-20 | No purchases; the model runs on the user's computer |
+| 2026-12-20 | No live demo for now; a demo video on GitHub instead |
+| 2026-12-20 | Questions and documents are English only |
+| 2026-12-20 | Role-based document access is part of the project |
+| 2026-12-20 | No deadline |
+| 2026-12-20 | The company is Brackenlane, a software company with an API monitoring product |
+| 2026-12-20 | The PDF list and permissions in `docs/DATASET.md` |
+| 2026-12-20 | Phase 1 approved |
+| 2026-12-20 | Architecture and six technology decisions approved |
+| 2026-12-23 | Git repository initialised |
+| 2026-12-23 | Phase 2 approved; Phase 3 planning started |
+| 2026-12-23 | The code is published under the MIT licence |
+| 2026-12-23 | The GitHub repository is private now and becomes public in Phase 9 |
+
+## Technology stack
+
+Approved on 2026-12-20. Reasons and alternatives are in `docs/decisions/`, the design is in
+`docs/ARCHITECTURE.md`.
+
+| Area | Choice |
+|---|---|
+| RAG pipeline | Our own Python code |
+| Database and vector search | PostgreSQL with pgvector, in Docker |
+| PDF reading | pdfplumber |
+| Model runtime | Ollama |
+| Backend | FastAPI |
+| Frontend | React, TypeScript, Vite, Tailwind CSS |
+| Evaluation | Our own metrics, run with pytest and a command |
+
+## Open decisions
+
+| Decision | Planned for |
+|---|---|
+| Local LLM, from the shortlist in `docs/decisions/0004-ollama.md` | Phase 3, by measurement |
+| Embedding model | Phase 5, by measurement |
+| How to give the user access to Docker (`docker` group or `sudo`) | Phase 3 |
+
+## Hardware
+
+Read from the machine on 2026-12-20.
+
+| Component | Value |
+|---|---|
+| OS | Ubuntu 24.04, dual boot with Windows |
+| CPU | AMD Ryzen 5 5600X, 6 cores |
+| RAM | 15 GiB |
+| GPU | NVIDIA RTX 3070, 8 GB VRAM, about 1.5 GB used by the desktop |
+| Free disk on Ubuntu | 41 GB, measured on 2026-12-23 |
+
+## Budget
+
+| Item | Amount | Basis |
+|---|---|---|
+| Purchases | €0 | Decision |
+| Electricity | about €1.50 to €5 per month | Estimate, to be replaced by a measurement |
+| Spent so far | €0 | Actual |
+
+The estimate assumes 0.373 €/kWh, 75 W idle and 220 W extra while the model runs.
+
+## Known issues
+
+- The user account cannot access the Docker daemon yet.
+- Ollama is not installed, and Node.js 18 is too old for Vite. Phase 3 handles both. The NVIDIA
+  Container Toolkit is not needed, because Ollama runs outside Docker.
+
+## Next step
+
+The user decides on the Phase 3 plan. Nothing is installed before that.

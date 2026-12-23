@@ -1,0 +1,35 @@
+# 0006: Start evaluation with our own metrics
+
+Status: accepted, 2026-12-20
+
+## Context
+
+We need to know whether a change makes the system better. Results must be repeatable, and no data
+may leave the computer.
+
+## Decision
+
+Write the metrics in plain Python and run them with one command. Grade answer quality by hand first.
+
+| Question | Metric | Computed by |
+|---|---|---|
+| Did the search find the right passage? | Recall@K, MRR | Code |
+| Do citations point to supporting passages? | Citation accuracy | Code against labelled evidence |
+| Does the system decline when the answer is missing? | Correct abstention rate | Code, checked by hand |
+| Does restricted text reach the wrong role? | Leak count, must be zero | Code |
+| Is the answer correct and complete? | Score with written criteria | By hand |
+| How fast is it? | Time to first token, total time | Code |
+
+## Alternatives
+
+| Option | For | Against |
+|---|---|---|
+| RAGAS, DeepEval | Ready-made answer quality metrics | An LLM gives the score, and a small local model may be an unreliable judge |
+
+## Consequences
+
+- We learn how each metric works, and the code-based ones give the same result for the same output.
+- Hand grading takes time and limits how many configurations we can compare.
+- In Phase 6 we try a local LLM as a judge and compare its scores with the hand grades. We use it
+  only if the two agree well enough.
+- Every result records the sample size, dataset version, model, settings and failed cases.
