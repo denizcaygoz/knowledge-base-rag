@@ -10,7 +10,7 @@ Last updated: 2026-12-23
 | Phase 1 | Approved on 2026-12-20 |
 | Phase 2 | Approved on 2026-12-23 |
 | Phase 3 | Approved on 2026-12-23 |
-| Phase 4 | Plan presented, not approved yet |
+| Phase 4 | Plan approved on 2026-12-23, in progress |
 | Code | Project skeleton: health check in backend and frontend, database, tests, CI |
 | Git | Private repository on GitHub, branch `main` |
 
@@ -59,7 +59,7 @@ internal company PDFs, shows the exact source page, and respects the user's role
 | 1 | Fictional company, PDF list, roles and permissions | Done |
 | 2 | Architecture and technology selection | Done |
 | 3 | Repository, development environment, local model test | Done |
-| 4 | PDF generation and the first 30 test questions | Planning |
+| 4 | PDF generation and the first 30 test questions | In progress |
 | 5 | PDF processing, chunking, embeddings, role-filtered search, retrieval measurement | Not started |
 | 6 | RAG answers, page citations, first end-to-end measurement | Not started |
 | 7 | Interface: chat, PDF viewer, role switcher, Retrieval Inspector | Not started |
@@ -90,6 +90,10 @@ The test set grows from 30 towards 100 questions. There is no deadline.
 | 2026-12-23 | Docker is used through `sudo`; the user account does not join the `docker` group |
 | 2026-12-23 | The LLM is Qwen3.5 4B (Q4_K_M) |
 | 2026-12-23 | Phase 3 completed and approved; Phase 4 planning started |
+| 2026-12-23 | Phase 4 plan approved |
+| 2026-12-23 | WeasyPrint produces the PDFs |
+| 2026-12-23 | Of the first 30 questions, 20 are for development and 10 are held out |
+| 2026-12-23 | The generated PDFs are committed to the repository |
 
 ## Technology stack
 
@@ -145,4 +149,4 @@ The estimate assumes 0.373 €/kWh, 75 W idle and 220 W extra while the model ru
 
 ## Next step
 
-The user decides on the Phase 4 plan. No PDF is written before that.
+The user reviews the list of facts. No document text is written before that.
