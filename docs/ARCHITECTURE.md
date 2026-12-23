@@ -162,7 +162,6 @@ tr_docs/    Turkish copies of the documentation, local only, ignored by git
 | Question | Phase |
 |---|---|
 | Whether another chunk size finds more than one chunk per section | 8 |
-| Which embedding model, and whether it runs on the graphics card or the processor | 5, measured, waiting for the decision |
 | How many passages the LLM receives | 6 |
 | What the interface does with an answer that has no valid citation | 6 |
 | Whether hybrid search or reranking helps | 8 |

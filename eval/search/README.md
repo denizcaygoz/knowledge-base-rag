@@ -43,6 +43,13 @@ passages are among the first five results.
 
 The database needs about 10 ms for a search, including the connection.
 
+## Decision
+
+**Qwen3-Embedding 0.6B on the graphics card**, chosen on 2026-12-23. Both models find the same number of
+passages among the first five results. Qwen3 finds one more among the first ten, and it fits into the
+video memory together with the language model. The lead is too small to call it the better model in
+general.
+
 ## Failed cases
 
 Places of the needed passages. A dash means that the passage is not among the first 20.
@@ -83,6 +90,14 @@ indexing times in that folder: the graphics card run of Nomic took far longer th
 
 ```bash
 make measure-search
+```
+
+This measures the chosen model on the graphics card and takes about 20 seconds. To compare both models
+on both devices again, download the other one first with `ollama pull nomic-embed-text:v1.5`. Then run
+this in `backend/`:
+
+```bash
+uv run python -m tools.measure_search qwen3-embedding:0.6b nomic-embed-text:v1.5
 ```
 
 The place of every passage and the first five results of every question are in `results/`.

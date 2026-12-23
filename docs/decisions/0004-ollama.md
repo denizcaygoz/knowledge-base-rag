@@ -23,6 +23,9 @@ Use Ollama for both models. The backend talks to it over HTTP on the same comput
 **LLM chosen on 2026-12-23: Qwen3.5 4B.** It had the best quality rating and passed every speed and
 memory condition. The lead was small. Method and results are in `eval/llm_selection/README.md`.
 
+**Embedding model chosen on 2026-12-23: Qwen3-Embedding 0.6B, on the graphics card.** Its lead over
+nomic-embed-text was small too. Method and results are in `eval/search/README.md`.
+
 | Type | Model | Download | Note |
 |---|---|---:|---|
 | LLM | Qwen3.5 4B, Q4_K_M | 3.3 GB | First choice, leaves room for context |
@@ -32,8 +35,7 @@ memory condition. The lead was small. Method and results are in `eval/llm_select
 | Embedding | EmbeddingGemma | 0.62 GB | Up to 2K tokens of input; published under Google's own Gemma terms, not an open-source licence, so we did not test it |
 | Embedding | nomic-embed-text v1.5 | 0.27 GB | Up to 2K tokens of input, Apache 2.0 |
 
-The three LLMs and Qwen3-Embedding are published under Apache 2.0. The embedding models are compared in
-`eval/search/README.md`.
+The three LLMs and Qwen3-Embedding are published under Apache 2.0.
 
 ## Consequences
 

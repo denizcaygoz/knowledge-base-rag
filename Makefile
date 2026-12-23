@@ -31,7 +31,7 @@ search:
 	cd backend && uv run python -m app.search "$(Q)" --role $(ROLE)
 
 measure-search:
-	cd backend && uv run python -m tools.measure_search qwen3-embedding:0.6b nomic-embed-text:v1.5
+	cd backend && uv run python -m tools.measure_search qwen3-embedding:0.6b --device gpu
 
 backend:
 	cd backend && uv run uvicorn app.main:app --host 127.0.0.1 --port 8010 --reload

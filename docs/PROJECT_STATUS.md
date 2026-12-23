@@ -6,12 +6,13 @@ Last updated: 2026-12-23
 
 | Item | Status |
 |---|---|
-| Current phase | Phase 5: PDF Processing & Search |
+| Current phase | Phase 6: Answers with Page Citations |
 | Phase 1 | Approved on 2026-12-20 |
 | Phase 2 | Approved on 2026-12-23 |
 | Phase 3 | Approved on 2026-12-23 |
 | Phase 4 | Approved on 2026-12-23 |
-| Phase 5 | Work done on 2026-12-23, waiting for approval |
+| Phase 5 | Approved on 2026-12-23 |
+| Phase 6 | Plan presented, not approved yet |
 | Code | Health check, indexing, search with role filter, search measurement, tests, CI |
 | Documents | 28 PDFs with metadata, 3 separate PDFs for the security test |
 | Test questions | 30 questions and 4 security cases, reviewed by the project owner on 2026-12-23 |
@@ -63,8 +64,8 @@ internal company PDFs, shows the exact source page, and respects the user's role
 | 2 | Architecture and technology selection | Done |
 | 3 | Repository, development environment, local model test | Done |
 | 4 | PDF generation and the first 30 test questions | Done |
-| 5 | PDF processing, chunking, embeddings, role-filtered search, retrieval measurement | In review |
-| 6 | RAG answers, page citations, first end-to-end measurement | Not started |
+| 5 | PDF processing, chunking, embeddings, role-filtered search, retrieval measurement | Done |
+| 6 | RAG answers, page citations, first end-to-end measurement | Planning |
 | 7 | Interface: chat, PDF viewer, role switcher, Retrieval Inspector | Not started |
 | 8 | Experiments: chunk size, hybrid search, reranking | Not started |
 | 9 | README and demo video | Not started |
@@ -103,6 +104,8 @@ The test set grows from 30 towards 100 questions. There is no deadline.
 | 2026-12-23 | Phase 5 plan approved |
 | 2026-12-23 | One chunk per numbered section, without the record at the start of a document |
 | 2026-12-23 | nomic-embed-text v1.5 is the second embedding model to compare, because EmbeddingGemma has no open-source licence |
+| 2026-12-23 | The embedding model is Qwen3-Embedding 0.6B, on the graphics card |
+| 2026-12-23 | Phase 5 approved; Phase 6 planning started |
 
 ## Technology stack
 
@@ -116,6 +119,7 @@ Approved on 2026-12-20. Reasons and alternatives are in `docs/decisions/`, the d
 | PDF reading | pdfplumber |
 | Model runtime | Ollama |
 | LLM | Qwen3.5 4B, Q4_K_M |
+| Embedding model | Qwen3-Embedding 0.6B |
 | Backend | FastAPI |
 | Frontend | React, TypeScript, Vite, Tailwind CSS |
 | Evaluation | Our own metrics, run with pytest and a command |
@@ -124,7 +128,6 @@ Approved on 2026-12-20. Reasons and alternatives are in `docs/decisions/`, the d
 
 | Decision | Planned for |
 |---|---|
-| Embedding model, and whether it runs on the graphics card or the processor | Phase 5, measured, waiting for the decision |
 | How many passages the LLM receives | Phase 6, by measurement |
 
 ## Hardware
@@ -163,4 +166,4 @@ The estimate assumes 0.373 €/kWh, 75 W idle and 220 W extra while the model ru
 
 ## Next step
 
-The user chooses the embedding model and decides on the approval of Phase 5.
+The user decides on the Phase 6 plan. No answer generation is written before that.

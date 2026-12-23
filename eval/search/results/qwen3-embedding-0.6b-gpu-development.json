@@ -17,8 +17,8 @@
   "questions_with_all_passages_in_first_five": 12,
   "searches_checked_for_leaks": 60,
   "leaked_passages": 0,
-  "median_ms_to_embed_a_question": 11.2,
-  "median_ms_to_search": 9.6,
+  "median_ms_to_embed_a_question": 11.1,
+  "median_ms_to_search": 9.2,
   "seconds_to_index": 4.2,
   "video_memory_mb": 1707,
   "details": [
