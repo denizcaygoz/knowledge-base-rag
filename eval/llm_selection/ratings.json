@@ -1,0 +1,56 @@
+{
+  "scale": {
+    "0": "wrong",
+    "1": "incomplete or flawed",
+    "2": "correct and complete"
+  },
+  "raters": {
+    "first": "AI assistant that had already seen some answers together with the model names",
+    "blind": "separate AI assistant that saw only anonymous answers"
+  },
+  "answers_rated": "results/embedding-on-cpu",
+  "ratings": {
+    "gemma4:e4b-it-qat": {
+      "Q01": {"first": 2, "blind": 2},
+      "Q02": {"first": 1, "blind": 1},
+      "Q03": {"first": 1, "blind": 1},
+      "Q04": {"first": 2, "blind": 2},
+      "Q05": {"first": 2, "blind": 2},
+      "Q06": {"first": 2, "blind": 2},
+      "Q07": {"first": 1, "blind": 1},
+      "Q08": {"first": 2, "blind": 2},
+      "Q09": {"first": 1, "blind": 1},
+      "Q10": {"first": 2, "blind": 2},
+      "Q11": {"first": 0, "blind": 0},
+      "Q12": {"first": 2, "blind": 2}
+    },
+    "qwen3.5:4b-q4_K_M": {
+      "Q01": {"first": 2, "blind": 2},
+      "Q02": {"first": 2, "blind": 2},
+      "Q03": {"first": 2, "blind": 2},
+      "Q04": {"first": 1, "blind": 1},
+      "Q05": {"first": 2, "blind": 2},
+      "Q06": {"first": 2, "blind": 2},
+      "Q07": {"first": 1, "blind": 1},
+      "Q08": {"first": 2, "blind": 2},
+      "Q09": {"first": 1, "blind": 0},
+      "Q10": {"first": 2, "blind": 2},
+      "Q11": {"first": 2, "blind": 2},
+      "Q12": {"first": 1, "blind": 1}
+    },
+    "qwen3.5:9b-q4_K_M": {
+      "Q01": {"first": 1, "blind": 1},
+      "Q02": {"first": 2, "blind": 2},
+      "Q03": {"first": 2, "blind": 1},
+      "Q04": {"first": 2, "blind": 2},
+      "Q05": {"first": 1, "blind": 1},
+      "Q06": {"first": 2, "blind": 2},
+      "Q07": {"first": 2, "blind": 1},
+      "Q08": {"first": 1, "blind": 1},
+      "Q09": {"first": 1, "blind": 1},
+      "Q10": {"first": 2, "blind": 2},
+      "Q11": {"first": 0, "blind": 0},
+      "Q12": {"first": 2, "blind": 2}
+    }
+  }
+}

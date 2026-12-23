@@ -107,7 +107,7 @@ Approved on 2026-12-20. Reasons and alternatives are in `docs/decisions/`, the d
 
 | Decision | Planned for |
 |---|---|
-| Local LLM; speed and memory are in `eval/llm_selection/README.md`, the quality rating is open | Phase 3 |
+| Local LLM; Qwen3.5 4B is proposed, see `eval/llm_selection/README.md` | Phase 3 |
 | Whether the embedding model runs on the processor | Phase 3, together with the LLM |
 | Embedding model | Phase 5, by measurement |
 
@@ -140,5 +140,4 @@ The estimate assumes 0.373 €/kWh, 75 W idle and 220 W extra while the model ru
 
 ## Next step
 
-The user rates the 36 answers without seeing the model names. Then the LLM is chosen and Phase 3 is
-reviewed.
+The user decides on the proposed LLM. Then Phase 3 is reviewed.

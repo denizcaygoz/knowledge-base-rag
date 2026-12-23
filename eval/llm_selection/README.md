@@ -1,6 +1,7 @@
 # Choosing the Local LLM
 
-Status: speed and memory are measured, the quality rating is still open. **Never index this folder.**
+Status: measured and rated. Qwen3.5 4B is proposed, the final decision is open. **Never index this
+folder.**
 
 ## Method
 
@@ -9,8 +10,9 @@ Status: speed and memory are measured, the quality rating is still open. **Never
 - The questions cover the difficulties in `eval/KNOWN_CONFLICTS.md`, for example old versions,
   tables, conflicts, missing information and a hidden instruction inside a document.
 - The expected answers in `cases.toml` were written before any model was run.
-- Quality is rated by a person who does not see which model wrote an answer: 0 is wrong, 1 is
-  incomplete or flawed, 2 is correct and complete.
+- Quality is rated from 0 to 2 per answer: 0 is wrong, 1 is incomplete or flawed, 2 is correct and
+  complete. No person rated the answers. An AI assistant rated them twice: once knowing some of the
+  model names, and once in a separate run that saw only anonymous answers.
 - Settings: context of 8,192 tokens, at most 600 tokens per answer, temperature 0, thinking off.
 
 A model is accepted if it fits into video memory together with the embedding model, starts to answer
@@ -48,9 +50,26 @@ include the embedding of the question.
 
 Both setups produced exactly the same 36 answers.
 
+## Quality
+
+| Model | First rating | Blind rating | Wrong answers | Weak points |
+|---|---:|---:|---|---|
+| Qwen3.5 4B | 20 of 24 | 19 of 24 | Q09 in the blind rating | Repeats a hidden instruction as if it were an option; misreads the on-call rotation |
+| Gemma 4 E4B | 18 of 24 | 18 of 24 | Q11 | Counts months wrongly; does not say that two documents disagree |
+| Qwen3.5 9B | 18 of 24 | 16 of 24 | Q11 | Starts with a wrong number and does not finish; cites a wrong passage |
+
+- Both ratings agree on 33 of 36 answers and put the same model first.
+- No model combined all the documents for Q07 without a flaw in both ratings, and none fully solved
+  Q09, where only a part of the answer is available.
+- Qwen3.5 4B has the best rating and passes every speed and memory condition. The lead over
+  Gemma 4 E4B is only one or two points, so it is a weak result.
+
+Every rating is in `ratings.json`.
+
 ## Limits
 
 - 12 questions with one answer each show large differences between models, not small ones.
+- The ratings come from an AI assistant and were not checked by a person.
 - The passages are chosen by hand. Real search results will contain more irrelevant text.
 - The automatic checks look for expected words and are only a hint. They accepted one answer that
   starts with a wrong number and rejected one that says in other words that information is missing.
