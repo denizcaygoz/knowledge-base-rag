@@ -14,6 +14,7 @@ from enum import StrEnum
 from app.access import Role
 from app.embeddings import Embedder
 from app.llm import LanguageModel, Usage
+from app.periods import Period, named_period
 from app.search import Passage, search
 
 NOT_FOUND = "I could not find this in the documents available to you."
@@ -51,6 +52,7 @@ class Outcome(StrEnum):
 @dataclass(frozen=True)
 class Retrieval:
     passages: list[Passage]
+    period: Period | None  # the past time that the question names
     embedding_seconds: float
     search_seconds: float
 
@@ -76,9 +78,20 @@ def describe(passage: Passage) -> str:
     )
 
 
+def one_cell_per_line(content: str) -> str:
+    """Writes the cells of a table row below each other. In one long line, the small model mixes
+    up values and column names, for example "Business: 4 hours" and "8 business hours"."""
+    lines = []
+    for line in content.split("\n"):
+        first, *others = line.split(" | ")
+        lines += [first, *(f"  - {cell}" for cell in others)]
+    return "\n".join(lines)
+
+
 def build_messages(question: str, passages: list[Passage], today: date) -> list[dict]:
     blocks = [
-        f'<passage number="{number}" source="{describe(passage)}">\n{passage.content}\n</passage>'
+        f'<passage number="{number}" source="{describe(passage)}">\n'
+        f"{one_cell_per_line(passage.content)}\n</passage>"
         for number, passage in enumerate(passages, 1)
     ]
     return [
@@ -121,12 +134,15 @@ def judge_outcome(text: str, cited: list[int]) -> Outcome:
     return Outcome.UNVERIFIED
 
 
-def retrieve(conninfo: str, embedder: Embedder, question: str, role: Role, top_k: int) -> Retrieval:
+def retrieve(
+    conninfo: str, embedder: Embedder, question: str, role: Role, top_k: int, today: date
+) -> Retrieval:
     start = time.perf_counter()
     vector = embedder.question(question)
     embedded = time.perf_counter()
-    passages = search(conninfo, vector, role, top_k)
-    return Retrieval(passages, embedded - start, time.perf_counter() - embedded)
+    period = named_period(question, today)
+    passages = search(conninfo, vector, role, top_k, period)
+    return Retrieval(passages, period, embedded - start, time.perf_counter() - embedded)
 
 
 def generate(

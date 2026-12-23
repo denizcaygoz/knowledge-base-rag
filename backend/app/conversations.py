@@ -83,8 +83,8 @@ def save_answer(
         connection.execute(
             """
             INSERT INTO traces (message_id, allowed_access, passages, invalid_markers,
-                embedding_model, llm_model, prompt_tokens, answer_tokens, seconds)
-            VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s)
+                embedding_model, llm_model, prompt_tokens, answer_tokens, seconds, period)
+            VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
             """,
             (
                 message_id,
@@ -96,6 +96,9 @@ def save_answer(
                 answer.usage.prompt_tokens,
                 answer.usage.answer_tokens,
                 json.dumps(seconds),
+                json.dumps([day.isoformat() for day in retrieval.period])
+                if retrieval.period
+                else None,
             ),
         )
     return message_id

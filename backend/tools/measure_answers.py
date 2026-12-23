@@ -34,8 +34,9 @@ RESULTS = ROOT / "eval" / "answers" / "results"
 
 
 def measure(settings, conninfo, embedder, model, contents, case, top_k) -> dict:
-    retrieval = retrieve(conninfo, embedder, case["question"], Role(case["role"]), top_k)
-    *_, answer = generate(model, case["question"], retrieval.passages, settings.reference_date)
+    role, today = Role(case["role"]), settings.reference_date
+    retrieval = retrieve(conninfo, embedder, case["question"], role, top_k, today)
+    *_, answer = generate(model, case["question"], retrieval.passages, today)
     access = {document["id"]: document["access"] for document, _ in contents}
     given = [(passage.document_id, passage.position) for passage in retrieval.passages]
     cited = {given[number - 1] for number in answer.cited}

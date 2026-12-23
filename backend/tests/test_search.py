@@ -3,6 +3,7 @@
 import hashlib
 import math
 from dataclasses import fields
+from datetime import date
 
 import psycopg
 import pytest
@@ -76,6 +77,45 @@ def test_restricted_text_does_not_use_up_places_in_the_result(database):
     assert [p.document_id for p in search(database, QUESTION, Role.EMPLOYEE, top_k=1)] == ["EAT"]
 
 
+def write_old_and_new_rules(database, old_access="all"):
+    old = {
+        **small_document("OLD", old_access),
+        "status": "superseded",
+        "effective_from": date(2024, 3, 1),
+        "effective_to": date(2026, 1, 31),
+    }
+    contents = [
+        (old, [small_chunk("100 euros")]),
+        (small_document("NEW", "all"), [small_chunk("120 euros")]),
+    ]
+    write_index(database, contents, lambda _: [[1.0, 0.0], [1.0, 0.1]], "test-model")
+
+
+@pytest.mark.parametrize(
+    ("period", "expected"),
+    [
+        (None, ["NEW"]),
+        ((date(2025, 1, 1), date(2025, 12, 31)), ["OLD", "NEW"]),
+        ((date(2026, 1, 1), date(2026, 1, 31)), ["OLD", "NEW"]),
+        ((date(2026, 2, 1), date(2026, 2, 28)), ["NEW"]),
+        ((date(2023, 1, 1), date(2023, 12, 31)), ["NEW"]),
+        ((date.min, date(2026, 6, 30)), ["OLD", "NEW"]),
+    ],
+)
+def test_old_rules_are_found_only_for_the_time_in_which_they_were_valid(database, period, expected):
+    write_old_and_new_rules(database)
+    passages = search(database, QUESTION, Role.EMPLOYEE, period=period)
+    assert [passage.document_id for passage in passages] == expected
+
+
+def test_a_question_about_the_past_does_not_open_restricted_documents(database):
+    write_old_and_new_rules(database, old_access="hr")
+    past = (date.min, date(2026, 6, 30))
+    found = search(database, QUESTION, Role.EMPLOYEE, period=past)
+    assert [passage.document_id for passage in found] == ["NEW"]
+    assert len(search(database, QUESTION, Role.HR, period=past)) == 2
+
+
 def test_a_changed_access_level_counts_from_the_next_search(database):
     write_small_index(database)
     with psycopg.connect(database) as connection:
@@ -86,11 +126,12 @@ def test_a_changed_access_level_counts_from_the_next_search(database):
 
 @pytest.mark.parametrize(("role", "documents"), [("employee", 17), ("hr", 21), ("engineer", 24)])
 def test_each_role_reaches_exactly_its_documents(database, knowledge_base, role, documents):
-    """Asks for every chunk, so the result does not depend on the quality of the vectors."""
+    """Asks for every chunk of all times, so neither the vectors nor the old rules matter."""
     count = write_index(database, knowledge_base, fake_embedding, "test-model")
     question = fake_embedding(["any question"])[0]
 
-    passages = search(database, question, Role(role), top_k=count)
+    all_times = (date.min, date.max)
+    passages = search(database, question, Role(role), top_k=count, period=all_times)
     found = {passage.document_id for passage in passages}
 
     assert {DOCUMENTS[document_id]["access"] for document_id in found} == MAY_READ[Role(role)]

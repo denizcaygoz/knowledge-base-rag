@@ -14,6 +14,7 @@ from psycopg.rows import class_row
 
 from app.access import ALLOWED_ACCESS, Role
 from app.embeddings import Embedder
+from app.periods import Period, named_period
 from app.settings import Settings, get_settings
 
 TOP_K = 5
@@ -41,9 +42,20 @@ class Passage:
         return f"pages {self.start_page}-{self.end_page}"
 
 
-def search(conninfo: str, question: list[float], role: Role, top_k: int = TOP_K) -> list[Passage]:
+def search(
+    conninfo: str,
+    question: list[float],
+    role: Role,
+    top_k: int = TOP_K,
+    period: Period | None = None,
+) -> list[Passage]:
     """`question` is the vector of the question. The role filter is part of the query, so text that
-    the role may not read never leaves the database."""
+    the role may not read never leaves the database.
+
+    Superseded documents are found only if they were valid in the given period. Otherwise the model
+    mixes old and current rules.
+    """
+    start, end = period or (None, None)
     with psycopg.connect(conninfo, row_factory=class_row(Passage)) as connection:
         return connection.execute(
             """
@@ -53,12 +65,18 @@ def search(conninfo: str, question: list[float], role: Role, top_k: int = TOP_K)
             FROM chunks c
             JOIN documents d ON d.id = c.document_id
             WHERE d.access = ANY(%(allowed_access)s)
+                AND (
+                    d.status = 'active'
+                    OR (d.effective_from <= %(end)s::date AND d.effective_to >= %(start)s::date)
+                )
             ORDER BY distance, d.id, c.position
             LIMIT %(top_k)s
             """,
             {
                 "question": json.dumps(question),
                 "allowed_access": ALLOWED_ACCESS[role],
+                "start": start,
+                "end": end,
                 "top_k": top_k,
             },
         ).fetchall()
@@ -93,7 +111,9 @@ def main() -> None:
     with httpx.Client() as client:
         vector = embedder_for_index(client, settings).question(arguments.question)
 
-    for number, passage in enumerate(search(conninfo, vector, arguments.role, arguments.top_k), 1):
+    period = named_period(arguments.question, settings.reference_date)
+    passages = search(conninfo, vector, arguments.role, arguments.top_k, period)
+    for number, passage in enumerate(passages, 1):
         print(
             f"\n[{number}] similarity {1 - passage.distance:.2f} | {passage.title} "
             f"({passage.document_id}, {passage.status}) | {passage.section} | {passage.pages}"

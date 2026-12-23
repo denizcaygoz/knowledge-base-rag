@@ -22,6 +22,7 @@ from app.db import temporary_schema
 from app.documents import ROOT
 from app.embeddings import Embedder
 from app.index import CHUNKING, read_checked_folder, write_index
+from app.periods import named_period
 from app.search import search
 from app.settings import get_settings
 from tools.metrics import first_rank, mean_reciprocal_rank, recall_at
@@ -88,8 +89,9 @@ def measure(embedder: Embedder, conninfo: str, contents: Contents, questions: li
     for question in questions:
         vector, duration = seconds(embedder.question, question["question"])
         embedding_times.append(duration)
+        period = named_period(question["question"], get_settings().reference_date)
         for role in Role:
-            passages, duration = seconds(search, conninfo, vector, role, DEPTH)
+            passages, duration = seconds(search, conninfo, vector, role, DEPTH, period)
             search_times.append(duration)
             searches += 1
             leaks += sum(access[p.document_id] not in MAY_READ[role] for p in passages)

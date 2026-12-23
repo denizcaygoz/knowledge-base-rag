@@ -89,3 +89,5 @@ CREATE TABLE IF NOT EXISTS traces (
     answer_tokens integer NOT NULL,
     seconds jsonb NOT NULL
 );
+-- The past time that the question names, as [start, end]. Without it, old documents are left out.
+ALTER TABLE traces ADD COLUMN IF NOT EXISTS period jsonb;

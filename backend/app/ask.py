@@ -30,6 +30,7 @@ def main() -> None:
             arguments.question,
             arguments.role,
             arguments.top_k,
+            settings.reference_date,
         )
         model = LanguageModel(client, settings.ollama_url, settings.llm_model)
         *_, answer = generate(

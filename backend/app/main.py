@@ -90,7 +90,9 @@ def chat(
         if role is None:
             raise HTTPException(401, "Choose a role first")
         embedder = embedder_for_index(client, settings)
-        retrieval = retrieve(conninfo, embedder, body.question, role, settings.top_k)
+        retrieval = retrieve(
+            conninfo, embedder, body.question, role, settings.top_k, settings.reference_date
+        )
     except (psycopg.OperationalError, httpx.HTTPError, LookupError) as error:
         raise HTTPException(503, "The search is not available") from error
     model = LanguageModel(client, settings.ollama_url, settings.llm_model)

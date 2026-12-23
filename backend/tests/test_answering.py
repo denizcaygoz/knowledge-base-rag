@@ -11,6 +11,7 @@ from app.answering import (
     check_citations,
     generate,
     judge_outcome,
+    one_cell_per_line,
 )
 from app.llm import LanguageModel, ModelError
 from app.search import Passage
@@ -93,6 +94,13 @@ def test_the_model_learns_the_validity_of_every_passage():
         in (user["content"])
     )
     assert user["content"].endswith("Question: How many days?")
+
+
+def test_table_cells_stand_below_each_other():
+    row = "Severity: 2 | Starter: 1 business day | Business: 4 hours"
+    assert one_cell_per_line(f"The time starts now.\n{row}") == (
+        "The time starts now.\nSeverity: 2\n  - Starter: 1 business day\n  - Business: 4 hours"
+    )
 
 
 def test_the_answer_is_streamed_and_checked_at_the_end():

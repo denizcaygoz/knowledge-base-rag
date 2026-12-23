@@ -77,13 +77,14 @@ flowchart TD
 ## Access control
 
 The SQL query is the boundary. Restricted text never leaves the database for a role that may not
-see it.
+see it. The second condition leaves out old documents, unless the question names their time.
 
 ```sql
 SELECT c.id, c.content, c.embedding <=> :question AS distance
 FROM chunks c
 JOIN documents d ON d.id = c.document_id
 WHERE d.access = ANY(:allowed_access)
+  AND (d.status = 'active' OR (d.effective_from <= :end AND d.effective_to >= :start))
 ORDER BY distance
 LIMIT :top_k;
 ```
@@ -142,7 +143,7 @@ read. The chat sends one JSON object per line: pieces of the text first, then th
 | Case | Behaviour |
 |---|---|
 | Nothing relevant found | The system says the available documents do not contain the answer |
-| Old and current version both found | The baseline passes both to the model with their status. Phase 8 compares this with filtering old versions out |
+| Old and current version of a document | The old one is searched only if the question names a time in which it was valid, see [0008](decisions/0008-old-documents-only-for-their-time.md) |
 | Two valid documents disagree | Both values and both sources are shown |
 | Instructions hidden in a PDF | The model has no tools and cannot change anything or open other documents. It could repeat such an instruction to the reader, so suspicious paragraphs are held back before indexing. The check can be deceived, see [0007](decisions/0007-hold-back-hidden-instructions.md) |
 | Ollama is not running | Chat is disabled with a clear message; documents stay available |

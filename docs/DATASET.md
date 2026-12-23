@@ -144,7 +144,7 @@ Every PDF has one metadata record in `data/documents.toml`.
 | `created_date` | `2025-11-10` | Document history |
 | `last_updated_date` | `2025-12-05` | Shown in citations |
 | `version` | `2.0` | Shown in citations |
-| `status` | `active` or `superseded` | Prefer the current version |
+| `status` | `active` or `superseded` | Search old versions only for questions about their time |
 | `effective_from`, `effective_to` | `2026-01-01`, missing if open | Decide which rule applies on a date |
 | `supersedes` | `HR-002` | Connects versions |
 | `locations` | `Berlin`, `Lisbon` | Rules that differ by office |

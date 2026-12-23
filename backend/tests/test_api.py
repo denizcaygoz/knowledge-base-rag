@@ -130,6 +130,15 @@ def test_a_role_in_the_question_or_the_request_changes_nothing(api, ollama):
     assert "76,000" not in ollama.prompts[0]
 
 
+def test_the_trace_shows_the_past_time_of_the_question(api, database):
+    api.post("/api/session", json={"role": "employee"})
+    ask(api, "When was lunch in 2025?")
+    ask(api, "When is lunch?")
+    with psycopg.connect(database) as connection:
+        rows = connection.execute("SELECT period FROM traces ORDER BY id").fetchall()
+    assert rows == [(["2025-01-01", "2025-12-31"],), (None,)]
+
+
 def test_another_role_starts_another_conversation(api, database, ollama):
     api.post("/api/session", json={"role": "hr"})
     ask(api)
