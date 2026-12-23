@@ -1,0 +1,177 @@
+[
+  {
+    "document": "ENG-101",
+    "decision": "release",
+    "text": "Check service"
+  },
+  {
+    "document": "ENG-101",
+    "decision": "release",
+    "text": "Public API"
+  },
+  {
+    "document": "ENG-102",
+    "decision": "release",
+    "text": "Run make test. All tests should pass on a fresh copy. Then create a check for the example endpoint in the web interface. After a short time, it should turn green. Stop the example endpoint and wait for the alert. If you see it in the local inbox, everything works."
+  },
+  {
+    "document": "ENG-102",
+    "decision": "release",
+    "text": "The setup loads invented customers, checks and results. You can reset them at any time with the reset command in the repository. If you need a special case, add it to the test data, so that others can use it too."
+  },
+  {
+    "document": "ENG-103",
+    "decision": "release",
+    "text": "Role: Author | Task: Writes the change, the tests and the release notes"
+  },
+  {
+    "document": "ENG-103",
+    "decision": "release",
+    "text": "Role: Reviewer | Task: Checks the change and approves it"
+  },
+  {
+    "document": "ENG-104",
+    "decision": "release",
+    "text": "Role: Author | Task: Writes the change, the tests, the release notes and the rollback step"
+  },
+  {
+    "document": "ENG-104",
+    "decision": "release",
+    "text": "Stage: Third | Share of the servers: 100% | Waiting time before the next stage: None"
+  },
+  {
+    "document": "ENG-106",
+    "decision": "release",
+    "text": "Item: Severity | Value: SEV1"
+  },
+  {
+    "document": "ENG-107",
+    "decision": "release",
+    "text": "• About one fifth of our queries must be rewritten."
+  },
+  {
+    "document": "HR-002",
+    "decision": "release",
+    "text": "If a request is declined"
+  },
+  {
+    "document": "HR-003",
+    "decision": "release",
+    "text": "If a request is declined"
+  },
+  {
+    "document": "HR-005",
+    "decision": "release",
+    "text": "Return talk"
+  },
+  {
+    "document": "HR-006",
+    "decision": "release",
+    "text": "Return talk"
+  },
+  {
+    "document": "HR-006",
+    "decision": "release",
+    "text": "Step: Return talk | When: 8 weeks before the return"
+  },
+  {
+    "document": "HR-102",
+    "decision": "release",
+    "text": "Questions to ask"
+  },
+  {
+    "document": "IT-001",
+    "decision": "release",
+    "text": "Type of request: Normal | First answer within: 1 working day"
+  },
+  {
+    "document": "IT-001",
+    "decision": "release",
+    "text": "Type of request: Urgent | First answer within: 1 hour during support hours"
+  },
+  {
+    "document": "IT-002",
+    "decision": "release",
+    "text": "Level: Write | What it allows: Create and change data"
+  },
+  {
+    "document": "IT-002",
+    "decision": "release",
+    "text": "System: Analytics dashboard | Owner: Product | Longest duration of access: no limit"
+  },
+  {
+    "document": "IT-002",
+    "decision": "release",
+    "text": "System: Customer database | Owner: Engineering | Longest duration of access: 30 days"
+  },
+  {
+    "document": "IT-002",
+    "decision": "release",
+    "text": "System: Source code repository | Owner: Engineering | Longest duration of access: no limit"
+  },
+  {
+    "document": "IT-002",
+    "decision": "release",
+    "text": "System: Support ticket system | Owner: Customer Support | Longest duration of access: no limit"
+  },
+  {
+    "document": "IT-002",
+    "decision": "release",
+    "text": "• Use data only for the task that you described in the request."
+  },
+  {
+    "document": "SEC-002",
+    "decision": "release",
+    "text": "Allowed methods"
+  },
+  {
+    "document": "SEC-004",
+    "decision": "release",
+    "text": "1. Decide which class the data belongs to."
+  },
+  {
+    "document": "SEC-004",
+    "decision": "release",
+    "text": "3. Remove everything that the tool does not need for the task."
+  },
+  {
+    "document": "SEC-004",
+    "decision": "release",
+    "text": "Data class: Public | May it be entered into an approved AI tool?: Yes, allowed in approved tools"
+  },
+  {
+    "document": "SEC-004",
+    "decision": "release",
+    "text": "Data class: Restricted | May it be entered into an approved AI tool?: No, never allowed"
+  },
+  {
+    "document": "SEC-004",
+    "decision": "release",
+    "text": "May I let a tool summarise a policy?"
+  },
+  {
+    "document": "SEC-004",
+    "decision": "release",
+    "text": "May I use a tool to analyse a list of customers?"
+  },
+  {
+    "document": "SEC-004",
+    "decision": "release",
+    "text": "Purpose: Chat assistant | Who may use it: All employees | Typical use: Drafting, translating and summarising texts"
+  },
+  {
+    "document": "SEC-004",
+    "decision": "release",
+    "text": "Restricted data must never be entered into an AI tool, not even into an approved one and not in shortened form. This applies to text, files and screenshots."
+  },
+  {
+    "document": "SEC-004",
+    "decision": "release",
+    "text": "Yes, but only the chat assistant inside the company chat, with the company account and the company profile on the phone."
+  },
+  {
+    "document": "SEC-004",
+    "decision": "release",
+    "text": "Yes. Policies are Internal data. If the exact rule matters, read the original."
+  }
+]
