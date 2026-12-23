@@ -1,6 +1,6 @@
 # Architecture
 
-Status: design approved on 2026-12-20. Nothing is implemented yet.
+Status: design approved on 2026-12-20. Only the health check is implemented so far.
 
 The system answers questions from 28 internal PDFs. It runs on one computer and needs no internet
 connection once the models are downloaded.

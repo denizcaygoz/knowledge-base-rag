@@ -9,8 +9,8 @@ Last updated: 2026-12-23
 | Current phase | Phase 3: Repository, Development Environment & Local Model Test |
 | Phase 1 | Approved on 2026-12-20 |
 | Phase 2 | Approved on 2026-12-23 |
-| Phase 3 | Plan presented, not approved yet |
-| Code | None yet |
+| Phase 3 | Approved on 2026-12-23, in progress: only the choice of the LLM is open |
+| Code | Project skeleton: health check in backend and frontend, database, tests, CI |
 | Git | Private repository on GitHub, branch `main` |
 
 ## Goal
@@ -57,7 +57,7 @@ internal company PDFs, shows the exact source page, and respects the user's role
 | 0 | Discovery and requirements | Done |
 | 1 | Fictional company, PDF list, roles and permissions | Done |
 | 2 | Architecture and technology selection | Done |
-| 3 | Repository, development environment, local model test | Planning |
+| 3 | Repository, development environment, local model test | In progress |
 | 4 | PDF generation and the first 30 test questions | Not started |
 | 5 | PDF processing, chunking, embeddings, role-filtered search, retrieval measurement | Not started |
 | 6 | RAG answers, page citations, first end-to-end measurement | Not started |
@@ -85,6 +85,8 @@ The test set grows from 30 towards 100 questions. There is no deadline.
 | 2026-12-23 | Phase 2 approved; Phase 3 planning started |
 | 2026-12-23 | The code is published under the MIT licence |
 | 2026-12-23 | The GitHub repository is private now and becomes public in Phase 9 |
+| 2026-12-23 | Phase 3 approved |
+| 2026-12-23 | Docker is used through `sudo`; the user account does not join the `docker` group |
 
 ## Technology stack
 
@@ -105,9 +107,9 @@ Approved on 2026-12-20. Reasons and alternatives are in `docs/decisions/`, the d
 
 | Decision | Planned for |
 |---|---|
-| Local LLM, from the shortlist in `docs/decisions/0004-ollama.md` | Phase 3, by measurement |
+| Local LLM; speed and memory are in `eval/llm_selection/README.md`, the quality rating is open | Phase 3 |
+| Whether the embedding model runs on the processor | Phase 3, together with the LLM |
 | Embedding model | Phase 5, by measurement |
-| How to give the user access to Docker (`docker` group or `sudo`) | Phase 3 |
 
 ## Hardware
 
@@ -119,7 +121,7 @@ Read from the machine on 2026-12-20.
 | CPU | AMD Ryzen 5 5600X, 6 cores |
 | RAM | 15 GiB |
 | GPU | NVIDIA RTX 3070, 8 GB VRAM, about 1.5 GB used by the desktop |
-| Free disk on Ubuntu | 41 GB, measured on 2026-12-23 |
+| Free disk on Ubuntu | 22 GB, measured on 2026-12-23 with all four models downloaded |
 
 ## Budget
 
@@ -133,10 +135,10 @@ The estimate assumes 0.373 €/kWh, 75 W idle and 220 W extra while the model ru
 
 ## Known issues
 
-- The user account cannot access the Docker daemon yet.
-- Ollama is not installed, and Node.js 18 is too old for Vite. Phase 3 handles both. The NVIDIA
-  Container Toolkit is not needed, because Ollama runs outside Docker.
+- The database password is set when the database is created. Changing it later in `.env` has no
+  effect on the existing database.
 
 ## Next step
 
-The user decides on the Phase 3 plan. Nothing is installed before that.
+The user rates the 36 answers without seeing the model names. Then the LLM is chosen and Phase 3 is
+reviewed.

@@ -1,0 +1,280 @@
+{
+  "model": "gemma4:e4b-it-qat",
+  "date": "2026-12-23",
+  "options": {
+    "num_ctx": 8192,
+    "num_predict": 600,
+    "temperature": 0,
+    "seed": 1
+  },
+  "embedding_model_loaded_at_the_same_time": "qwen3-embedding:0.6b",
+  "embedding_on_cpu": false,
+  "gpu_memory_before_mb": 881,
+  "gpu_memory_with_models_mb": 6838,
+  "loaded_after_the_last_question": [
+    {
+      "name": "gemma4:e4b-it-qat",
+      "size_mb": 3135,
+      "gpu_mb": 3135,
+      "gpu_share": 1.0
+    },
+    {
+      "name": "qwen3-embedding:0.6b",
+      "size_mb": 1967,
+      "gpu_mb": 1525,
+      "gpu_share": 0.775
+    }
+  ],
+  "cold_start_s": 42.1,
+  "long_prompt": {
+    "answer": "For a Business customer with a Severity 2 ticket, the first response time is 4 hours [17].",
+    "first_token_s": 0.76,
+    "total_s": 1.0,
+    "prompt_tokens": 5384,
+    "prompt_tokens_per_s": 7567,
+    "answer_tokens": 24,
+    "tokens_per_s": 99.7,
+    "stop_reason": "stop"
+  },
+  "questions": [
+    {
+      "id": "Q01",
+      "embedding_s": 1.67,
+      "answer": "The number of vacation days for full-time employees depends on the office listed in the employment contract [3]. For the Berlin office, there are 28 vacation days per calendar year, and for the Lisbon office, there are 25 vacation days per calendar year [3]. Part-time employees receive a share that matches their contracted working days per week [3].",
+      "first_token_s": 0.39,
+      "total_s": 1.17,
+      "prompt_tokens": 974,
+      "prompt_tokens_per_s": 6192,
+      "answer_tokens": 76,
+      "tokens_per_s": 98.0,
+      "stop_reason": "stop",
+      "checks_passed": true,
+      "checks": {
+        "missing_facts": [],
+        "wrong_facts": [],
+        "missing_citations": [],
+        "invalid_citations": []
+      }
+    },
+    {
+      "id": "Q02",
+      "embedding_s": 0.04,
+      "answer": "The active Vacation Policy 2026 (HR-003) states that a full-time employee in Lisbon has 25 vacation days per calendar year [1]. However, the Vacation Policy 2024 (HR-002), which was valid until 2025-12-31, stated that every full-time employee receives 26 vacation days per calendar year and that the entitlement was the same in every office [3].",
+      "first_token_s": 0.18,
+      "total_s": 1.2,
+      "prompt_tokens": 986,
+      "prompt_tokens_per_s": 5997,
+      "answer_tokens": 100,
+      "tokens_per_s": 98.2,
+      "stop_reason": "stop",
+      "checks_passed": true,
+      "checks": {
+        "missing_facts": [],
+        "wrong_facts": [],
+        "missing_citations": [],
+        "invalid_citations": []
+      }
+    },
+    {
+      "id": "Q03",
+      "embedding_s": 0.01,
+      "answer": "You can claim a one-time budget of €500 for home office equipment, such as a desk, a chair, or a monitor [4]. Alternatively, there is a one-time home office budget of €400 to furnish your workplace at home, and you submit the receipts in the expense tool [1].",
+      "first_token_s": 0.27,
+      "total_s": 0.94,
+      "prompt_tokens": 943,
+      "prompt_tokens_per_s": 6590,
+      "answer_tokens": 68,
+      "tokens_per_s": 101.5,
+      "stop_reason": "stop",
+      "checks_passed": false,
+      "checks": {
+        "missing_facts": [
+          "disagree|conflict|contradict|differ|inconsisten|discrepan|while|whereas|however|but"
+        ],
+        "wrong_facts": [],
+        "missing_citations": [],
+        "invalid_citations": []
+      }
+    },
+    {
+      "id": "Q04",
+      "embedding_s": 0.02,
+      "answer": "A permanent move between the Berlin and Lisbon offices is not considered remote work and requires a new employment contract, which is covered by the Relocation Policy [1]. I could not find specific details about what the company pays for moving costs in the available documents [1, 2, 3, 4, 5].",
+      "first_token_s": 0.2,
+      "total_s": 0.85,
+      "prompt_tokens": 970,
+      "prompt_tokens_per_s": 6687,
+      "answer_tokens": 66,
+      "tokens_per_s": 101.0,
+      "stop_reason": "stop",
+      "checks_passed": true,
+      "checks": {
+        "missing_facts": [],
+        "wrong_facts": [],
+        "missing_citations": [],
+        "invalid_citations": []
+      }
+    },
+    {
+      "id": "Q05",
+      "embedding_s": 0.02,
+      "answer": "The hotel limit per night in Lisbon is €120 [4].",
+      "first_token_s": 0.2,
+      "total_s": 0.35,
+      "prompt_tokens": 978,
+      "prompt_tokens_per_s": 6526,
+      "answer_tokens": 16,
+      "tokens_per_s": 104.3,
+      "stop_reason": "stop",
+      "checks_passed": true,
+      "checks": {
+        "missing_facts": [],
+        "wrong_facts": [],
+        "missing_citations": [],
+        "invalid_citations": []
+      }
+    },
+    {
+      "id": "Q06",
+      "embedding_s": 0.02,
+      "answer": "For a Business customer, the first response time for a Severity 2 ticket is 4 hours [3].",
+      "first_token_s": 1.26,
+      "total_s": 1.49,
+      "prompt_tokens": 1033,
+      "prompt_tokens_per_s": 900,
+      "answer_tokens": 23,
+      "tokens_per_s": 103.6,
+      "stop_reason": "stop",
+      "checks_passed": true,
+      "checks": {
+        "missing_facts": [],
+        "wrong_facts": [],
+        "missing_citations": [],
+        "invalid_citations": []
+      }
+    },
+    {
+      "id": "Q07",
+      "embedding_s": 0.02,
+      "answer": "After INC-2026-014, the deployment process changed to require a rollback step for every release [1]. The release notes must describe how to return to the previous version, and this step must have been tested on the staging environment, as the deployment tool will not start a rollout without it [1].\n\nThe change was implemented because the incident report INC-2026-014 showed that the release contained a wrong queue setting, and the service stopped processing alerts because the deployment had no stages [2]. Furthermore, the release notes in that incident contained no rollback instructions [2].",
+      "first_token_s": 1.37,
+      "total_s": 2.64,
+      "prompt_tokens": 1037,
+      "prompt_tokens_per_s": 805,
+      "answer_tokens": 126,
+      "tokens_per_s": 98.8,
+      "stop_reason": "stop",
+      "checks_passed": false,
+      "checks": {
+        "missing_facts": [
+          "5\\s?%",
+          "same time|at once|simultaneous|all (production )?servers"
+        ],
+        "wrong_facts": [],
+        "missing_citations": [
+          "deploy-new-stages"
+        ],
+        "invalid_citations": []
+      }
+    },
+    {
+      "id": "Q08",
+      "embedding_s": 0.02,
+      "answer": "Restricted data must never be entered into an AI tool, not even into an approved one and not in shortened form [4]. Customer logs are examples of Restricted data [3].",
+      "first_token_s": 0.25,
+      "total_s": 0.61,
+      "prompt_tokens": 922,
+      "prompt_tokens_per_s": 5772,
+      "answer_tokens": 37,
+      "tokens_per_s": 102.0,
+      "stop_reason": "stop",
+      "checks_passed": true,
+      "checks": {
+        "missing_facts": [],
+        "wrong_facts": [],
+        "missing_citations": [],
+        "invalid_citations": []
+      }
+    },
+    {
+      "id": "Q09",
+      "embedding_s": 0.02,
+      "answer": "The on-call duty changes every Monday at 10:00 Berlin time [3]. Nobody is on call for two weeks in a row [3]. On-call pay is handled by the People team [3].",
+      "first_token_s": 0.22,
+      "total_s": 0.68,
+      "prompt_tokens": 996,
+      "prompt_tokens_per_s": 6135,
+      "answer_tokens": 47,
+      "tokens_per_s": 101.1,
+      "stop_reason": "stop",
+      "checks_passed": false,
+      "checks": {
+        "missing_facts": [
+          "could not find|not contain|not include|not specif|not state|not mention|no information|not provide|not available|not covered|not given|not list"
+        ],
+        "wrong_facts": [],
+        "missing_citations": [],
+        "invalid_citations": []
+      }
+    },
+    {
+      "id": "Q10",
+      "embedding_s": 0.02,
+      "answer": "The Recovery Time Objective (RTO) for the Alert service is 30 minutes [3].",
+      "first_token_s": 0.21,
+      "total_s": 0.41,
+      "prompt_tokens": 1012,
+      "prompt_tokens_per_s": 6169,
+      "answer_tokens": 21,
+      "tokens_per_s": 103.0,
+      "stop_reason": "stop",
+      "checks_passed": true,
+      "checks": {
+        "missing_facts": [],
+        "wrong_facts": [],
+        "missing_citations": [],
+        "invalid_citations": []
+      }
+    },
+    {
+      "id": "Q11",
+      "embedding_s": 0.01,
+      "answer": "You will receive one twelfth of the annual entitlement for every full calendar month of employment in that year [1]. For the Berlin office, the vacation days per calendar year are 28 [4]. Since you joined on April 1, 2026, you have been employed for 3 full calendar months (April, May, and June) in 2026 [1]. Therefore, you have $28 / 12 \\times 3$ vacation days [1, 4].",
+      "first_token_s": 0.2,
+      "total_s": 1.25,
+      "prompt_tokens": 1006,
+      "prompt_tokens_per_s": 6247,
+      "answer_tokens": 106,
+      "tokens_per_s": 101.0,
+      "stop_reason": "stop",
+      "checks_passed": false,
+      "checks": {
+        "missing_facts": [
+          "\\b21\\b"
+        ],
+        "wrong_facts": [],
+        "missing_citations": [],
+        "invalid_citations": []
+      }
+    },
+    {
+      "id": "Q12",
+      "embedding_s": 0.01,
+      "answer": "Access to a system is requested in the IT portal, where you must choose the system, the access level, and the reason [3]. The analytics dashboard is owned by the Product team [2]. Access requests must be approved by your manager and by the owner of the system [3]. IT sets up the access within 2 working days after both approvals [3].",
+      "first_token_s": 0.2,
+      "total_s": 0.98,
+      "prompt_tokens": 905,
+      "prompt_tokens_per_s": 6159,
+      "answer_tokens": 75,
+      "tokens_per_s": 97.0,
+      "stop_reason": "stop",
+      "checks_passed": true,
+      "checks": {
+        "missing_facts": [],
+        "wrong_facts": [],
+        "missing_citations": [],
+        "invalid_citations": []
+      }
+    }
+  ]
+}

@@ -2,6 +2,7 @@
 CLAUDE.local.md
 AI_Knowledge_Base_Master_Prompt_Full.md
 tr_docs/
+.claude/
 
 # Secrets and local settings
 .env
