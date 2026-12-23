@@ -1,0 +1,78 @@
+<h2>Welcome</h2>
+<p>We are happy that you are here. This guide leads you through your first day, your first week and your first months. You do not need to learn everything at once. If you have a question, ask your buddy, your manager or the People team. Everyone here was new once.</p>
+
+<h2>Before your first day</h2>
+<p>You receive an email from the People team with your start date, the address of your office and the name of your buddy. The email also contains a personal link. Use it to do the following before you start:</p>
+<ul>
+<li>Upload your signed contract.</li>
+<li>Enter your bank details, your tax number and an emergency contact.</li>
+<li>Tell us if you need special equipment, for example for medical reasons.</li>
+</ul>
+
+<h2>Your first day</h2>
+<p>Come to the reception of your office at {{ onboarding.first_day_start }}. Your buddy meets you there. If you are nervous, that is normal. Nobody expects results from you on this day.</p>
+<ol>
+<li>Your buddy shows you the office and introduces you to the team.</li>
+<li>You pick up your laptop at the IT desk and sign in for the first time.</li>
+<li>You set up multi-factor authentication (MFA) with a {{ mfa.allowed[0] }} or the {{ mfa.allowed[1] }}.</li>
+<li>You have lunch with your team. The company pays.</li>
+<li>In the afternoon, your manager explains your role and your first tasks.</li>
+</ol>
+
+<h2>Your first week</h2>
+{{ table(["Day", "What happens"], [
+  ["Monday", "Office tour, laptop, accounts, lunch with the team"],
+  ["Tuesday", "Introduction to our product and our customers"],
+  ["Wednesday", "Benefits and HR portal, session with the People team"],
+  ["Thursday", "Meet the teams you will work with"],
+  ["Friday", "Review of the week with your manager, time for training"],
+]) }}
+<p>You work from the office during your first {{ remote_work.office_only_first }}, because it is easier to get to know people in person. After that, you can work remotely as described in the {{ ref("HR-004") }}.</p>
+
+<h2>Your equipment</h2>
+<p>Your laptop is ready at the IT desk on your first day. IT also provides a headset and a docking station. You can furnish your workplace at home with the one-time home office budget of {{ onboarding.home_office_budget }}. Buy what you need and submit the receipts in the expense tool.</p>
+<p>If you need special equipment for medical reasons, talk to the People team, because this is paid separately. Everything that you receive from IT is returned when you leave the company. How to get help with your equipment is described in the {{ ref("IT-001") }}.</p>
+
+<h2>Your accounts</h2>
+<p>Email, chat, calendar, the company cloud, the HR portal and the IT portal work from your first day. Access to other systems is not automatic. Ask your manager which systems you need and follow the {{ ref("IT-002") }}. Choose a strong password and store it in the password manager. The rules are explained in the {{ ref("SEC-002") }}.</p>
+
+<h2>Your buddy</h2>
+<p>Every new colleague is paired with a buddy from another team for the first {{ onboarding.buddy_duration }}. Your buddy shows you around, introduces you to people and answers questions that you do not want to ask your manager. During the first month you meet at least once a week. Tell the People team if you would like to change your buddy. You do not need to give a reason.</p>
+
+<h2>Required training</h2>
+<p>Every new employee completes three online courses. You find them in the HR portal under Learning. Each course ends with a short test, which you can repeat as often as you like.</p>
+{{ table(["Course", "Complete within"], [
+  ["Information security", onboarding.security_training_within],
+  ["Data protection", onboarding.data_protection_training_within],
+  ["Code of conduct", onboarding.code_of_conduct_training_within],
+]) }}
+<p>Please take the course on information security first. Some systems can be requested only after you have completed it.</p>
+
+<h2>Feedback talks and probation</h2>
+<p>Your manager plans three feedback talks with you: after {{ onboarding.feedback_talks[0] }}, after {{ onboarding.feedback_talks[1] }} and shortly before the end of probation. In these talks you discuss what is going well, what is difficult and what you need. Probation lasts {{ probation.berlin }} in Berlin and {{ probation.lisbon }} in Lisbon.</p>
+<h3>How to prepare</h3>
+<ul>
+<li>Write down what surprised you, in a good or a bad way.</li>
+<li>Think about which tasks you enjoyed and which tasks were unclear.</li>
+<li>Collect questions about the company that nobody has answered yet.</li>
+</ul>
+
+<h2>Useful things to know</h2>
+<h3>Language</h3>
+<p>We speak and write English at work, because our teams come from many countries. If you want to learn German or Portuguese, you can use your learning budget for a course.</p>
+<h3>Meetings</h3>
+<p>Meetings have an agenda and end on time. You may decline a meeting if you cannot contribute. The whole company meets online on the first Thursday of every month to share news and answer questions.</p>
+<h3>Kitchen and rooms</h3>
+<p>Coffee, tea, fruit and water are free. Please put your cup into the dishwasher. Meeting rooms are booked in the calendar.</p>
+
+<h2>Checklist for your first month</h2>
+<ul>
+<li>Laptop, headset and accounts work.</li>
+<li>You have met your buddy every week.</li>
+<li>All three courses are completed.</li>
+<li>You have had your first feedback talk.</li>
+<li>You know your goals for the next months.</li>
+</ul>
+
+<h2>Questions</h2>
+<p>Write to people@brackenlane.example or visit the People team in the office. We also want to know what we can do better, so please fill in the short survey at the end of your first month.</p>

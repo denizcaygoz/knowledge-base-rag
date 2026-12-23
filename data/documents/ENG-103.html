@@ -1,0 +1,75 @@
+<h2>Purpose</h2>
+<p>This guide describes how a new version of a service reaches production. It applies to the public API, the check service, the alert service and the web interface. Changes to the database structure follow the same steps, with an additional check by the database team.</p>
+
+<h2>Roles</h2>
+{{ table(["Role", "Task"], [
+  ["Author", "Writes the change, the tests and the release notes"],
+  ["Reviewer", "Checks the change and approves it"],
+  ["Release manager", "Deploys the release and watches the dashboards"],
+  ["Engineer on duty", "Decides what to do if problems occur"],
+]) }}
+<p>The role of the release manager changes every week. The plan is in the engineering calendar.</p>
+
+<h2>Before the release</h2>
+<ol>
+<li>All automatic tests pass.</li>
+<li>The change is merged and runs on staging without errors.</li>
+<li>The release needs the approval of {{ deployment_2025.reviewers }} reviewer.</li>
+<li>The author writes release notes. They describe what changes for customers and which services are affected.</li>
+</ol>
+<h3>Release notes</h3>
+<p>Release notes are short. Support reads them, so avoid internal names. Mention every change that customers can see, also small ones.</p>
+
+<h2>Release window</h2>
+<p>Deployments take place from {{ deployment_2025.days }}, {{ deployment_2025.hours }} Berlin time. Outside this window, only urgent fixes are deployed. The release manager announces every deployment in the engineering channel.</p>
+
+<h2>Production deployment</h2>
+<ol>
+<li>The release manager checks that no incident is open.</li>
+<li>The release manager starts the deployment in the deployment tool.</li>
+<li>The tool installs the release on {{ deployment_2025.rollout }}.</li>
+<li>The release manager watches the dashboards for {{ deployment_2025.watch_after_release }}.</li>
+<li>If everything looks normal, the release manager confirms the release in the channel.</li>
+</ol>
+{{ table(["Rule", "Value"], [
+  ["Approvals", deployment_2025.reviewers],
+  ["Rollout", deployment_2025.rollout|capitalize],
+  ["Days", deployment_2025.days],
+  ["Hours", deployment_2025.hours],
+  ["Observation after the release", deployment_2025.watch_after_release],
+]) }}
+<h3>What to watch</h3>
+<ul>
+<li>the number of errors in the public API</li>
+<li>the number of checks per minute</li>
+<li>the length of the message queue</li>
+<li>messages from Support about new tickets</li>
+</ul>
+
+<h2>If problems occur</h2>
+<p>If problems occur, the engineer on duty decides how to restore the service. Possible steps are a quick fix, switching off a function or installing the previous version. There is no fixed procedure, because every problem is different. The release manager informs Support and writes down what happened.</p>
+
+<h2>Urgent fixes</h2>
+<p>An urgent fix solves a problem that affects customers right now. It can be deployed outside the release window. It also needs a review and a run on staging. If staging is not available, the head of Engineering can allow a direct deployment.</p>
+
+<h2>Changes to the database</h2>
+<p>Changes to the database structure are deployed separately and before the code that needs them. They must work together with the old and the new version of the code. Large tables are changed in small steps, because long locks stop the check service. The database team looks at every change that affects more than one table.</p>
+
+<h2>Configuration changes</h2>
+<p>Configuration is part of the repository and is released like code. This includes settings for the message queue, limits and timeouts. Do not change configuration directly on a server. If this was necessary during an incident, add the change to the repository on the same day.</p>
+
+<h2>After the release</h2>
+<p>The author checks during the following day whether the change works as expected. The release manager closes the release in the tool. Problems that were noticed are discussed in the weekly engineering meeting.</p>
+
+<h2>Checklist for the release manager</h2>
+<ul>
+<li>No open incident</li>
+<li>Approval available</li>
+<li>Staging without errors</li>
+<li>Release notes complete</li>
+<li>Deployment announced</li>
+<li>Dashboards open</li>
+</ul>
+
+<h2>Contact</h2>
+<p>Questions about the process go to {{ doc.author }} or to the release manager of the week. Suggestions for this guide are welcome as a pull request.</p>

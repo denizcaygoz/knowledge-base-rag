@@ -1,0 +1,71 @@
+<h2>What this guide covers</h2>
+<p>This guide explains which equipment you receive, how to get help and what to do when something breaks. The IT team has members in both offices, so you can also visit the IT desk. We prefer a request in the IT portal, because nothing gets lost there and the right person sees it first.</p>
+
+<h2>Your equipment</h2>
+<h3>Standard equipment</h3>
+{{ table(["Item", "Who receives it"], [
+  ["Standard laptop", "All employees except Engineering"],
+  ["Engineering laptop with more memory", "Engineering, and others if their manager gives a reason"],
+  ["Headset", "All employees"],
+  ["Docking station for home", "All employees"],
+  ["Monitor, keyboard and mouse", "Available at every desk in the office"],
+  ["Company phone", "Only for roles that need one, for example on-call engineers"],
+]) }}
+<h3>Special equipment</h3>
+<p>You can request other equipment, such as a vertical mouse or a second docking station, in the IT portal. Your manager approves the request. Delivery usually takes {{ it_support.order_special_equipment }}. Equipment for medical reasons is arranged by the People team.</p>
+<h3>Private devices</h3>
+<p>You may read company email and chat on a private phone if you install the company profile. The profile separates company data from private data. IT can delete the company data, but it cannot see your private data. Private laptops must not be used for work.</p>
+
+<h2>Replacing equipment</h2>
+<p>Laptops are replaced regularly, so that everyone has a reliable device.</p>
+{{ table(["Device", "Replaced after"], [
+  ["Standard laptop", it_support.replace_standard_laptop_after],
+  ["Engineering laptop", it_support.replace_engineering_laptop_after],
+  ["Headset, docking station", "When broken"],
+]) }}
+<p>IT contacts you when your laptop is due. You do not need to request it. You can buy your old laptop after IT has erased it. IT publishes the price in the portal.</p>
+
+<h2>Keeping your laptop safe</h2>
+{% include "_laptop_security.html" %}
+<p>Report lost devices to {{ security_policy.contact }} first and then open a request in the IT portal, so that you receive a new device.</p>
+
+<h2>Getting help</h2>
+<h3>Support channels</h3>
+<ul>
+<li><strong>IT portal:</strong> for all requests that are not urgent. You can follow the status there.</li>
+<li><strong>Chat channel it-help:</strong> for short questions. Other colleagues can often help too.</li>
+<li><strong>IT desk:</strong> for problems with hardware. You find it next to the reception in both offices.</li>
+</ul>
+<h3>Support hours and answers</h3>
+<p>IT support is available from {{ it_support.hours }} Berlin time, Monday to Friday. A request is urgent if you cannot work at all or if many people have the same problem.</p>
+{{ table(["Type of request", "First answer within"], [
+  ["Urgent", it_support.urgent_answer_within ~ " during support hours"],
+  ["Normal", it_support.normal_answer_within],
+]) }}
+<h3>How to write a good request</h3>
+<p>Describe what you wanted to do, what happened instead and since when the problem exists. Add a screenshot of the error message. Never add passwords, customer data or API keys to a request.</p>
+
+<h2>Broken laptops</h2>
+<ol>
+<li>Open an urgent request, or ask a colleague to do it for you.</li>
+<li>Bring the laptop to the IT desk. If you work remotely, IT sends you a box and a label.</li>
+<li>You receive a loan laptop within {{ it_support.loan_laptop_within }}.</li>
+<li>IT repairs or replaces your laptop and restores your data.</li>
+</ol>
+<p>Your files are safe if you store them in the company cloud and not only on the laptop. IT cannot restore files that exist only on a broken disk.</p>
+<p>Accidents happen. You do not pay for damage, unless it was caused on purpose or by gross negligence.</p>
+
+<h2>Software</h2>
+<h3>Standard software</h3>
+<p>The software catalogue in the IT portal contains the programs that are tested and approved. You can install them without asking.</p>
+<h3>Other software</h3>
+<p>If you need a program that is not in the catalogue, request it in the portal. IT checks the licence, and Security checks the risk. Do not install programs from other sources, also not free ones.</p>
+
+<h2>Office network and printing</h2>
+<p>Company laptops connect to the office network automatically. Visitors use the guest network. The password is at the reception and changes every month. You can print from every laptop. The printer holds your pages until you confirm with your badge.</p>
+
+<h2>Leaving the company</h2>
+<p>Bring your laptop, headset and docking station to the IT desk on your last working day. Keys and badge go to the reception. Copy private files before that day, because IT erases every returned device. If you work remotely, IT sends you a box with a paid label.</p>
+
+<h2>Contact</h2>
+<p>The IT team is led by {{ doc.author }}. For feedback about our service, use the short survey at the end of every request. We read all answers.</p>

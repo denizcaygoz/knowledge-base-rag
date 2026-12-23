@@ -1,0 +1,68 @@
+<h2>Purpose and scope</h2>
+<p>This policy sets out the vacation rules for all employees in Berlin and Lisbon from the calendar year in its title. It replaces the {{ ref("HR-002") }}. The most important changes are an entitlement that depends on the office, a shorter carry-over period and requests through the HR portal.</p>
+<p>The policy applies to permanent and fixed-term employees and to working students. It does not apply to freelancers.</p>
+
+<h2>Entitlement</h2>
+<h3>Full-time employees</h3>
+<p>The number of vacation days for full-time employees depends on the office named in the employment contract.</p>
+{{ table(["Office", "Vacation days per calendar year"], [["Berlin", vacation_2026.days_berlin], ["Lisbon", vacation_2026.days_lisbon]]) }}
+<p>Working temporarily from the other office does not change the entitlement. If your contract moves to the other office during the year, the People team calculates the share for each office separately.</p>
+<h3>Part-time employees</h3>
+<p>Part-time employees receive a share that matches their contracted working days per week. Someone who works half of the week receives half of the days.</p>
+<h3>Public holidays and company holidays</h3>
+<p>Public holidays of the office named in your contract do not count as vacation days. In addition, the company is closed on {{ vacation_2026.company_holidays[0] }} and {{ vacation_2026.company_holidays[1] }}. You do not need to use vacation for these two days.</p>
+
+<h2>Joining or leaving during the year</h2>
+<p>Employees who join or leave during a calendar year receive one twelfth of the annual entitlement for every full calendar month of employment in that year. Fractions of half a day or more are rounded up to a full day. Smaller fractions are rounded down.</p>
+<p>During the first {{ vacation_2026.earned_only_during_first }} of employment, vacation can be taken only up to the amount already earned. After that, the full entitlement for the year is available.</p>
+
+<h2>Carrying days over</h2>
+<h3>Standard rule</h3>
+<p>Up to {{ vacation_2026.carry_over_days }} unused days can be carried over to the next year. They must be taken by {{ vacation_2026.carry_over_until }} of the following year. Days that are not used by then expire. The People team sends a reminder in autumn to everyone who still has many days left.</p>
+<h3>Transition rule for days from the previous policy</h3>
+<p>Days left over from the last year of the previous policy still follow the old rule. Up to {{ vacation_2026.transition_days_from_2025 }} of these days can be carried over and used until {{ vacation_2026.transition_until }}. This exception applies only once.</p>
+<h3>Longer absences</h3>
+<p>If you could not take your vacation because of a long illness or parental leave, your days do not expire on the usual date. The People team agrees on a new date with you when you return.</p>
+
+<h2>Requesting vacation</h2>
+<h3>How to request</h3>
+<ol>
+<li>Check the team calendar and arrange who covers for you.</li>
+<li>Submit the request in the HR portal. Requests by email are no longer accepted.</li>
+<li>Your manager approves or declines the request in the portal.</li>
+<li>Approved dates appear in the team calendar automatically.</li>
+</ol>
+<h3>When to request</h3>
+{{ table(["Length of absence", "Request at least"], [
+  ["Up to " ~ vacation_2026.long_absence_starts_after, vacation_2026.request_short_absence ~ " in advance"],
+  ["More than " ~ vacation_2026.long_absence_starts_after, vacation_2026.request_long_absence ~ " in advance"],
+]) }}
+<p>Managers answer within {{ vacation_2026.manager_answers_within }}. If you do not receive an answer in time, contact the People team. Shorter notice is possible if your manager agrees.</p>
+<h3>If a request is declined</h3>
+<p>A request can be declined only if business needs make the absence impossible. The manager explains the reason in the portal and must offer an alternative period. If you disagree, the head of department decides.</p>
+
+<h2>Special leave</h2>
+<p>Some personal events entitle you to paid leave in addition to vacation.</p>
+{{ table(["Event", "Paid leave"], [
+  ["Your own wedding or civil partnership", vacation_2026.special_leave_wedding],
+  ["Death of a partner, parent, child or sibling", vacation_2026.special_leave_bereavement],
+]) }}
+<p>Request special leave in the HR portal. For a bereavement, a message to your manager is enough and the request can follow later.</p>
+<h3>Unpaid leave</h3>
+<p>You can request up to {{ vacation_2026.unpaid_leave_per_year }} of unpaid leave per calendar year. Your manager and the People team both need to approve it. Use your paid vacation first.</p>
+
+<h2>Illness during vacation</h2>
+<p>Employees who fall ill during their vacation get the days back if they provide a medical certificate. Send the certificate in the HR portal, no matter in which country you are. The {{ ref("HR-005") }} explains how to report an illness.</p>
+
+<h2>Changing approved vacation</h2>
+<p>You can change or cancel approved vacation in the portal until the day before it starts. The company asks you to move approved vacation only in an emergency. In that case it pays the cancellation costs that you can prove, also for family members who travel with you.</p>
+
+<h2>Leaving the company</h2>
+<p>Remaining days are taken during the notice period whenever possible. Days that cannot be taken are paid out with the last salary. Vacation is not paid out while the employment continues.</p>
+
+<h2>Examples</h2>
+<p><strong>Working from the other office.</strong> Lena has a Berlin contract and works from the Lisbon office for a few weeks. Her entitlement stays at {{ vacation_2026.days_berlin }} days, because the contract counts and not the desk.</p>
+<p><strong>Joining in the middle of the year.</strong> Paulo starts in Lisbon on the first day of July. He is employed for half of the calendar months, so he receives half of {{ vacation_2026.days_lisbon }} days. The result ends in half a day and is therefore rounded up to a full day.</p>
+
+<h2>Responsibilities and questions</h2>
+<p>Employees plan their vacation early. Managers make sure that everyone in their team can take all days within the year. The People team keeps the records and answers questions at people@brackenlane.example.</p>

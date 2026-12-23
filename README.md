@@ -3,9 +3,9 @@
 A question answering system for internal company documents that runs completely on one computer.
 Brackenlane and all of its documents are fictional.
 
-**Status:** in development. The project skeleton works; indexing, search and chat are not built yet.
-See [project status](docs/PROJECT_STATUS.md), [architecture](docs/ARCHITECTURE.md) and the
-[dataset](docs/DATASET.md).
+**Status:** in development. The project skeleton works, and the documents and test questions exist.
+Indexing, search and chat are not built yet. See [project status](docs/PROJECT_STATUS.md),
+[architecture](docs/ARCHITECTURE.md) and the [dataset](docs/DATASET.md).
 
 ## Run it
 
@@ -21,7 +21,8 @@ You need Docker, [uv](https://docs.astral.sh/uv/), Node.js 22.12 or newer and
 5. Create the database schema: `make schema`
 6. Run `make backend` and `make frontend` in two terminals, then open <http://127.0.0.1:5173>.
 
-`make test` runs the tests and `make lint` checks the code.
+`make test` runs the tests and `make lint` checks the code. `make pdfs` builds the documents again after
+a change in `data/`; it needs the Pango library, which most Linux desktops already have.
 
 ## Licence
 

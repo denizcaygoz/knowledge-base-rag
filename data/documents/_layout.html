@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{{ doc.title }}</title>
+<meta name="author" content="{{ doc.author }}">
+<meta name="dcterms.created" content="{{ doc.created_date }}">
+<meta name="dcterms.modified" content="{{ doc.last_updated_date }}">
+<style>
+@page {
+  size: A4;
+  margin: 24mm 24mm 22mm;
+  @bottom-left { content: "Brackenlane · {{ doc.id }} · Version {{ doc.version }}"; font: 8pt "Liberation Sans"; color: #667; }
+  @bottom-right { content: "Page " counter(page) " of " counter(pages); font: 8pt "Liberation Sans"; color: #667; }
+}
+body { font: 10.5pt/1.55 "Liberation Sans"; color: #1b1f27; counter-reset: section; hyphens: manual; }
+.company { color: #2d5b8a; font-weight: bold; letter-spacing: 0.04em; margin: 0; }
+h1 { font-size: 22pt; line-height: 1.2; margin: 2mm 0 6mm; }
+h2 { font-size: 13.5pt; margin: 8mm 0 2mm; counter-increment: section; break-after: avoid; }
+h2::before { content: counter(section) ". "; }
+h3 { font-size: 11pt; margin: 5mm 0 1mm; break-after: avoid; }
+p, ul, ol { margin: 0 0 3mm; orphans: 3; widows: 3; }
+li { margin-bottom: 1mm; }
+table { border-collapse: collapse; width: 100%; margin: 2mm 0 5mm; font-size: 9.5pt; }
+th, td { border: 0.5pt solid #9aa3b0; padding: 1.6mm 2.4mm; text-align: left; vertical-align: top; }
+th { background: #e9eef4; }
+tr, table.short { break-inside: avoid; }
+td:first-child, th:first-child { min-width: 20mm; }
+.record { margin-bottom: 8mm; }
+.record th { width: 32%; }
+code { font-family: "Liberation Mono"; font-size: 9.5pt; }
+</style>
+</head>
+<body>
+<p class="company">Brackenlane</p>
+<h1>{{ doc.title }}</h1>
+<table class="record">
+<tr><th>Document ID</th><td>{{ doc.id }}</td></tr>
+<tr><th>Version</th><td>{{ doc.version }}</td></tr>
+<tr><th>Effective from</th><td>{{ doc.effective_from }}</td></tr>
+<tr><th>Last updated</th><td>{{ doc.last_updated_date }}</td></tr>
+<tr><th>Owner</th><td>{{ doc.department }}</td></tr>
+<tr><th>Author</th><td>{{ doc.author }}</td></tr>
+<tr><th>Audience</th><td>{{ audience }}</td></tr>
+</table>
+{{ body }}
+</body>
+</html>

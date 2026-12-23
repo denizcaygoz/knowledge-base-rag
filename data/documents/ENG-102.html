@@ -1,0 +1,65 @@
+<h2>Goal</h2>
+<p>After following this guide, you can run the whole system on your laptop, change something and see the result. The setup takes about {{ development_setup.setup_time }}, most of which is waiting for downloads. If a step does not work, look at the section about common problems first and then ask in the engineering channel.</p>
+
+<h2>What you need</h2>
+{{ table(["Requirement", "Value"], [
+  ["Memory", "At least " ~ development_setup.memory],
+  ["Free disk space", "At least " ~ development_setup.disk],
+  ["Container software", "Installed from the software catalogue"],
+  ["Access", "Source code repository"],
+]) }}
+<p>Request access to the repository early, as described in the {{ ref("IT-002") }}. The engineering laptop meets the hardware requirements.</p>
+
+<h2>Setup</h2>
+<ol>
+<li>Create an SSH key and add it to your account in the repository.</li>
+<li>Clone the main repository. It contains all services, the web interface and the scripts.</li>
+<li>Copy the example configuration file and keep the default values.</li>
+<li>Run <code>{{ development_setup.setup_command }}</code>. The command installs the tools, starts the containers, creates the database and loads test data.</li>
+<li>Open the local web interface in the browser and sign in with the test user that the command prints.</li>
+</ol>
+<h3>Checking the setup</h3>
+<p>Run <code>{{ development_setup.test_command }}</code>. All tests should pass on a fresh copy. Then create a check for the example endpoint in the web interface. After a short time, it should turn green. Stop the example endpoint and wait for the alert. If you see it in the local inbox, everything works.</p>
+
+<h2>Parts of the local system</h2>
+{{ table(["Part", "How it runs locally"], [
+  ["Public API", "In a container, restarts when you save a file"],
+  ["Check service", "In a container, must be built again after a change"],
+  ["Alert service", "In a container, writes messages to a local inbox and never sends them"],
+  ["Database", database_version.name ~ " in a container, port " ~ development_setup.local_database_port],
+  ["Message queue", "In a container"],
+]) }}
+<p>The local system uses the same database version as production. Do not install another version directly on your laptop.</p>
+
+<h2>Test data</h2>
+<p>The setup loads invented customers, checks and results. You can reset them at any time with the reset command in the repository. If you need a special case, add it to the test data, so that others can use it too.</p>
+<p>Real customer data must never be copied to a laptop. This includes logs, configuration and database exports. The {{ ref("SEC-003") }} explains the reasons. If you cannot reproduce a problem with test data, ask for help in the engineering channel.</p>
+
+<h2>Daily work</h2>
+<h3>Branches and reviews</h3>
+<p>Create a branch for every change and keep it small. Open a pull request early and mark it as a draft while you are still working on it. The automatic tests must pass before somebody reviews it.</p>
+<h3>Tests</h3>
+<p>Every change comes with tests. Unit tests check a single function and run in seconds. Integration tests start the containers and check how the services work together. Run the unit tests often and the integration tests before you open a pull request.</p>
+<h3>Code style</h3>
+<p>The formatter runs automatically when you commit. Please do not discuss style in reviews. If you think that a rule is wrong, propose a change to the configuration.</p>
+
+<h2>Secrets</h2>
+<p>The local system works without real passwords or keys. Never write a real secret into the configuration file, also not for a short test. The repository checks every commit for secrets and rejects it if it finds one. If a real secret was committed, tell the Security team at once, even if you have already removed it.</p>
+
+<h2>Common problems</h2>
+<h3>The database does not start</h3>
+<p>Usually another program already uses port {{ development_setup.local_database_port }}. Stop the other database, or change the port in your configuration file.</p>
+<h3>The browser shows a certificate warning</h3>
+<p>The local certificate is valid for {{ development_setup.certificate_valid }}. Run the setup command again to create a new one. It does not delete your data.</p>
+<h3>The containers are very slow</h3>
+<p>Give the container software more memory in its settings. Close other programs that need a lot of memory. Building the check service for the first time always takes a while.</p>
+<h3>Tests fail only on your laptop</h3>
+<p>Update your branch, reset the test data and run the setup command again. If the tests still fail, the reason is often the time zone. The tests expect UTC inside the containers.</p>
+<h3>No alert arrives in the local inbox</h3>
+<p>Check whether the alert service is running and whether the queue contains messages. After a change in the message format, both the check service and the alert service must be built again.</p>
+
+<h2>Staging</h2>
+<p>Staging is a shared copy of production with invented data. Every change that is merged is installed there automatically. Use it to test together with others. Do not run load tests on staging without telling the other teams.</p>
+
+<h2>Improving this guide</h2>
+<p>If something was missing or wrong, change this guide while you still remember the problem. New colleagues see gaps that others no longer notice. {{ doc.author }} reviews the changes.</p>

@@ -1,0 +1,77 @@
+<h2>Decision in short</h2>
+<p>We move our main database from {{ database_decision.old_database }} to {{ database_version.name }}. The decision was made on {{ database_decision.decision_date }} by the engineering managers and the CTO. This record explains the problem, the options and the reasons.</p>
+{{ table(["Item", "Value"], [
+  ["Status", "Accepted"],
+  ["Date of the decision", database_decision.decision_date],
+  ["Old database", database_decision.old_database],
+  ["New database", database_version.name],
+  ["Size of the data", database_decision.size],
+  ["Estimated effort", database_decision.effort],
+  ["Planned weekend", database_decision.planned_weekend],
+]) }}
+
+<h2>Context</h2>
+<p>Our database stores the configuration of all checks, their results and the history of alerts. It has grown to {{ database_decision.size }}. When we chose MySQL in the first year of the company, the amount of data was small, and the team knew this database well. Since then, three problems have become serious.</p>
+<h3>Reports are slow</h3>
+<p>Customers want to compare response times over several months. These queries read very large amounts of rows. Even with additional indexes, some reports take more than a minute.</p>
+<h3>Changing tables is risky</h3>
+<p>Changes to large tables block other work or need special tools. The team avoids useful changes because of this.</p>
+<h3>Support is ending</h3>
+<p>The support for our current version ends in the spring of next year. We have to do something in any case. An upgrade would also need tests and a maintenance window.</p>
+
+<h2>Requirements</h2>
+<ul>
+<li>Large tables can be split by time, so that old results can be deleted quickly.</li>
+<li>The structure of tables can be changed while the system is running.</li>
+<li>The database can store flexible JSON data and search in it.</li>
+<li>The team can operate the database without depending on a single supplier.</li>
+<li>The switch causes at most {{ database_decision.planned_downtime }} of downtime.</li>
+</ul>
+
+<h2>Options</h2>
+<p>We compared {{ database_decision.options_compared }} options.</p>
+{{ table(["Option", "Advantages", "Disadvantages"], [
+  ["Upgrade MySQL to the next version", "Least work, no change in the code", "Slow reports and risky table changes remain"],
+  ["Move to PostgreSQL", "Meets all requirements, open source, large community", "Queries must be adapted, the team must learn"],
+  ["Use a managed cloud database", "Little operation work", "High running costs, dependence on one supplier"],
+]) }}
+<h3>Tests</h3>
+<p>We copied a part of the results into both databases and ran the ten slowest reports. PostgreSQL was faster in nine of the ten reports, mainly because it only had to read the parts of the table that belong to the selected months. One report was slightly slower, and we accept this.</p>
+
+<h2>Decision and reasons</h2>
+<p>We choose PostgreSQL. It is the only option that solves all three problems without tying us to one supplier. The additional work is acceptable, because an upgrade would have been necessary anyway. Several engineers have used PostgreSQL in earlier jobs and can train the others.</p>
+
+<h2>Consequences</h2>
+<h3>Positive</h3>
+<ul>
+<li>Reports over long periods become much faster.</li>
+<li>Old results can be deleted without a long lock.</li>
+<li>We can use one database for structured data and for JSON.</li>
+</ul>
+<h3>Negative</h3>
+<ul>
+<li>About one fifth of our queries must be rewritten.</li>
+<li>For some weeks, two databases must be operated in parallel.</li>
+<li>Our scripts for backups and monitoring must be replaced.</li>
+</ul>
+
+<h2>Plan</h2>
+<ol>
+<li><strong>Preparation.</strong> Adapt the queries and run all tests against both databases.</li>
+<li><strong>Parallel writing.</strong> New results are written to both databases. A script compares them every night.</li>
+<li><strong>Copying the history.</strong> Older results are copied in small parts, so that customers do not notice anything.</li>
+<li><strong>Switch.</strong> On {{ database_decision.planned_weekend }}, all services start to read from PostgreSQL. We plan at most {{ database_decision.planned_downtime }} of downtime and inform customers in advance.</li>
+<li><strong>Clean-up.</strong> The old database stays available as a read-only copy for {{ database_decision.old_copy_kept_for }}. After that, it is deleted.</li>
+</ol>
+<p>The estimated effort is {{ database_decision.effort }}, spread over two teams.</p>
+
+<h2>Risks</h2>
+{{ table(["Risk", "What we do about it"], [
+  ["Data is different after the switch", "Compare both databases every night during parallel writing"],
+  ["A query is slow in production", "Test with a full copy of the data and prepare indexes"],
+  ["The switch fails", "Return to the old database, which stays complete until the end of the weekend"],
+  ["Not enough experience in the team", "Training before the preparation starts"],
+]) }}
+
+<h2>When we would review this decision</h2>
+<p>We would look at the decision again if the comparison shows differences that we cannot explain, if the downtime cannot be kept within the limit or if the effort becomes twice as high as estimated.</p>

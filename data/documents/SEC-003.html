@@ -1,0 +1,63 @@
+<h2>Purpose</h2>
+<p>Not all data needs the same protection. This guide helps you to decide how sensitive a piece of information is and what you may do with it. It applies to all data that we create, receive or store, in every form: files, messages, databases, paper and conversations.</p>
+
+<h2>The four classes</h2>
+{{ table(["Class", "Meaning", "Examples"], [
+  ["Public", "Published on purpose", "Website, product documentation, job advertisements"],
+  [data_classes.policies, "For all employees, but not for the public", "Company policies, meeting notes, organisation chart"],
+  [data_classes.salary_data, "For a defined group of people", "Contracts, salary data, financial plans, reviews"],
+  [data_classes.customer_logs, "Serious harm if it becomes known", "Customer API keys, customer logs, passwords"],
+]) }}
+<p>If data belongs to more than one class, the stricter class applies. If you create or receive data and are not sure about the class, treat the data as Confidential and ask the Security team.</p>
+<h3>Who decides</h3>
+<p>The person who creates a document chooses its class. For data in a system, the owner of the system decides. The class is checked every {{ data_classes.class_review_every }} and whenever the content changes significantly.</p>
+
+<h2>Handling data</h2>
+{{ table(["Class", "Storage", "Sharing inside the company", "Sharing outside the company"], [
+  ["Public", "Anywhere", "Free", "Free"],
+  ["Internal", "Company cloud", "Free", "Only with a business reason"],
+  ["Confidential", "Company cloud, folder with limited access", "Only with the defined group", "Only with a confidentiality agreement"],
+  ["Restricted", "Only in the approved system", "Only people who need it for a specific task", "Never, except to the customer who owns the data"],
+]) }}
+<h3>Labels</h3>
+<p>Write the class into the header of a document if it is Confidential or Restricted. Documents without a label are treated as Internal.</p>
+
+<h2>Customer data</h2>
+<p>Customer data is the most valuable information we have, and it does not belong to us. We use it only to provide the service that the customer has ordered.</p>
+<h3>Customer API keys</h3>
+<p>Customer API keys give access to the systems of our customers. They are {{ data_classes.customer_api_keys }}.</p>
+<ul>
+<li>Keys are stored only in the encrypted store of our product.</li>
+<li>Never write a key into a ticket, a chat message, an email or source code.</li>
+<li>If a customer sends you a key by mistake, tell the Security team and ask the customer to create a new key. Delete the message when the Security team has confirmed it.</li>
+<li>If a key has become known, it is revoked within {{ data_classes.leaked_key_revoked_within }}. Inform the Security team at once.</li>
+</ul>
+<h3>Customer logs</h3>
+<p>Customer logs show requests and answers of customer systems. They can contain names, email addresses and other personal data, even if nobody expects it. Customer logs are therefore {{ data_classes.customer_logs }}.</p>
+<ul>
+<li>Look at logs only when you work on a specific problem for this customer.</li>
+<li>Do not copy logs to your laptop, to tickets or to tools outside the approved system.</li>
+<li>Logs are deleted automatically after {{ data_classes.customer_logs_deleted_after }}.</li>
+</ul>
+<p>Shortening a log or removing names does not change its class, because the remaining data can often still be connected to a person.</p>
+
+<h2>Personal data of employees</h2>
+<p>Data about employees, such as addresses, salary data and reviews, is {{ data_classes.salary_data }}. It is handled by the People team and by the manager in charge. Do not collect lists of private phone numbers or birthdays without the consent of the people on the list.</p>
+
+<h2>Deleting data</h2>
+<p>Keep data only as long as you need it. Delete exports and temporary copies when the task is finished. Paper with Confidential or Restricted data goes into the locked bins. Devices and disks are erased by IT.</p>
+
+<h2>Examples</h2>
+{{ table(["Situation", "Class", "Why"], [
+  ["A presentation for a public conference", "Public", "It is meant to be published"],
+  ["The notes of a team meeting", "Internal", "Useful for colleagues, but not for the public"],
+  ["A list of customers with their contract value", "Confidential", "Contracts are for a defined group"],
+  ["An error message copied from a customer log", "Restricted", "It is part of a customer log"],
+  ["A screenshot that shows an API key", "Restricted", "The key can be read and used"],
+]) }}
+
+<h2>If something goes wrong</h2>
+<p>If data was sent to the wrong person or stored in the wrong place, report it as described in the {{ ref("SEC-001") }}. The faster we know about it, the more we can do. If personal data is affected, the law sets a short deadline for informing the authorities.</p>
+
+<h2>Contact</h2>
+<p>The Security team helps you to choose the right class. Write to {{ security_policy.contact }}.</p>

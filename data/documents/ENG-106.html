@@ -1,0 +1,71 @@
+<h2>Summary</h2>
+<p>On {{ incident_report.date }}, a faulty release stopped the alert service. Customer alerts were delayed by up to {{ incident_report.longest_delay }}. No customer data was lost, and all delayed alerts were delivered in the end.</p>
+{{ table(["Item", "Value"], [
+  ["Incident", incident.id],
+  ["Date", incident_report.date],
+  ["Severity", incident_report.severity],
+  ["Affected service", "Alert service"],
+  ["Affected customers", incident_report.affected_customers],
+  ["Delayed alerts", incident_report.delayed_alerts],
+  ["Longest delay", incident_report.longest_delay],
+  ["Report written on", incident_report.report_date],
+]) }}
+<p>The incident was rated {{ incident_report.severity }}, because customers received no alerts at all while it lasted. This report describes causes and improvements. It does not assign blame to individuals.</p>
+
+<h2>What customers noticed</h2>
+<p>Customers whose endpoints failed during the incident received their alerts late. The checks themselves continued to run, and the web interface showed the correct status all the time. Customers who looked at the interface could see the problem, but most customers rely on the alert.</p>
+<p>Support received a wave of tickets in the first half hour. Most of them asked whether alerts were working at all.</p>
+
+<h2>Timeline</h2>
+<p>All times are Berlin time.</p>
+{{ table(["Time", "Event"], [
+  [incident_report.timeline.deployed, "Release " ~ incident_report.faulty_release ~ " of the alert service is deployed to all production servers"],
+  [incident_report.timeline.page_sent, "The monitoring notices that the message queue is growing and pages the primary on-call engineer"],
+  [incident_report.timeline.acknowledged, "The primary acknowledges the page and opens an incident channel"],
+  [incident_report.timeline.cause_found, "The wrong queue setting is found, and the return to release " ~ incident_report.restored_release ~ " begins"],
+  [incident_report.timeline.status_message, "Support publishes the first message on the status page"],
+  [incident_report.timeline.service_restored, "Release " ~ incident_report.restored_release ~ " runs on all servers, and the alert service processes messages again"],
+  [incident_report.timeline.backlog_cleared, "All waiting alerts have been sent"],
+]) }}
+
+<h2>Root cause</h2>
+<p>Release {{ incident_report.faulty_release }} contained a wrong setting for the message queue. The alert service connected to a queue that did not exist in production. It started without an error message, but it did not receive any messages.</p>
+<p>The setting was correct on staging, because the queue there has a different name. The tests on staging could therefore not find the mistake.</p>
+
+<h2>Why the effect was so large</h2>
+<h3>No stages</h3>
+<p>The wrong setting reached every server at once, because the deployment had no stages. The {{ ref("ENG-103") }}, which was valid at that time, asks for a deployment to {{ deployment_2025.rollout }}. If only a few servers had received the release, the others would have continued to send alerts.</p>
+<h3>No rollback instructions</h3>
+<p>The release notes contained no instructions for a rollback. The cause was known {{ incident_report.minutes_to_cause }} after the primary had acknowledged the page. Going back to release {{ incident_report.restored_release }} still took {{ incident_report.minutes_to_rollback }}. The team first had to find out which settings belonged to the old version, and one server had to be restarted by hand.</p>
+
+<h2>What went well</h2>
+<ul>
+<li>The monitoring noticed the problem within a few minutes, before the first customer wrote to us.</li>
+<li>No messages were lost, because the queue kept them while the alert service was not working.</li>
+<li>Engineering and Support used one common channel, so Support always had current information.</li>
+</ul>
+
+<h2>What did not go well</h2>
+<ul>
+<li>The release manager watched the error rate, which looked normal. A service that receives no messages does not produce errors.</li>
+<li>Nobody had tested how to return to the previous version.</li>
+<li>The release manager was not allowed to start the rollback and had to wait for the decision of the engineer on duty. This cost a few minutes.</li>
+</ul>
+
+<h2>Follow-up actions</h2>
+<table><thead><tr><th>Action</th><th>Owner</th><th>Due date</th></tr></thead><tbody>
+{% set owners = ["Platform team", "Platform team", "On-call group", "Alerting team"] %}
+{% for action, due in incident_report.actions.items() %}<tr><td>{{ action }}</td><td>{{ owners[loop.index0] }}</td><td>{{ due }}</td></tr>
+{% endfor %}</tbody></table>
+<p>The first two actions will become part of a new deployment guide. The on-call procedure will state clearly that the release manager may start a rollback without further approval. The engineering managers check the progress every week until all actions are closed.</p>
+
+<h2>Additional ideas</h2>
+<p>The following ideas were discussed but not decided:</p>
+<ul>
+<li>an alarm when the alert service has not received a message for some minutes</li>
+<li>the same queue names on staging and in production</li>
+<li>a regular exercise in which the team practises a rollback</li>
+</ul>
+
+<h2>Lessons</h2>
+<p>A setting can be as dangerous as a line of code. A system that stays silent needs just as much attention as a system that reports errors. And the way back must be prepared before it is needed.</p>

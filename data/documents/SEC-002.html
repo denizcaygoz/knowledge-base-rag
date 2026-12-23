@@ -1,0 +1,74 @@
+<h2>Purpose and scope</h2>
+<p>This standard describes how we prove who we are when we use company systems. It applies to all employees, to freelancers with a company account and to all systems that are used for work. IT makes sure that the systems follow the standard wherever this is technically possible.</p>
+
+<h2>Passwords</h2>
+<h3>Rules</h3>
+<ul>
+<li>A password has at least {{ authentication.minimum_length }}.</li>
+<li>Every system has its own password. Do not reuse passwords, also not from private accounts.</li>
+<li>Passwords are stored in the company password manager and nowhere else. Browser storage, notes and spreadsheets are not allowed.</li>
+<li>Passwords are never shared with anyone, including IT and managers. Nobody at Brackenlane will ever ask you for a password.</li>
+</ul>
+<h3>How to choose a good password</h3>
+<p>Let the password manager create a random password. You need to remember only two passwords: the one for your laptop and the one for the password manager. For these two, use a sentence or four random words. Length is more important than special characters.</p>
+<h3>When to change a password</h3>
+<p>Passwords do not expire. You change a password only when there is a reason to believe that somebody else knows it, for example after a phishing attack or a data leak at a supplier. In this case, change it at once and inform the Security team. Regular changes without a reason lead to weaker passwords, so we do not ask for them.</p>
+
+<h2>Multi-factor authentication</h2>
+<p>Multi-factor authentication (MFA) means that you need something else in addition to your password. A stolen password alone is then not enough to sign in. MFA is required for all systems that can be reached from the internet, and for the password manager.</p>
+<h3>Allowed methods</h3>
+{{ table(["Method", "Allowed", "Comment"], [
+  [mfa.allowed[0]|capitalize, "Yes", "Recommended. Protects best against phishing."],
+  [mfa.allowed[1]|capitalize, "Yes", "Works on company phones and private phones."],
+  ["Code by text message", "No", "Text messages can be redirected by attackers."],
+  ["Code by email", "No", "An attacker may already have access to the mailbox."],
+]) }}
+<p>Administrators and engineers with access to production systems must use a {{ mfa.allowed[0] }}. IT gives you two keys. Keep the second one in a safe place at home.</p>
+<h3>Unexpected requests</h3>
+<p>If your phone asks you to confirm a sign-in that you did not start, decline it and contact the Security team. Somebody probably knows your password.</p>
+<h3>Lost key or phone</h3>
+<p>Tell the Security team if you lose your {{ mfa.allowed[0] }} or your phone. After IT has checked your identity in a video call, you receive a temporary code that is valid for {{ authentication.temporary_code_valid }}. Use this time to set up a new method.</p>
+
+<h2>Signing in</h2>
+<p>Most systems use single sign-on. You sign in once with your company account and can then open the other systems without another password.</p>
+{{ table(["Rule", "Value"], [
+  ["Failed attempts before an account is locked", authentication.lockout_after_attempts],
+  ["Duration of the lock", authentication.lockout_duration],
+  ["You need to sign in again after", authentication.sign_in_again_after],
+]) }}
+<p>If your account is locked, wait or contact IT. If it is locked again and again without a reason, tell the Security team, because somebody may be trying to guess your password.</p>
+
+<h2>Service accounts</h2>
+<p>A service account is used by a program and not by a person. It needs special care, because nobody notices when it is misused.</p>
+<ul>
+<li>Every service account has a named owner in a team.</li>
+<li>Its password or key has at least {{ authentication.service_account_length }} and is created randomly.</li>
+<li>It is changed every {{ authentication.service_account_rotation }} and whenever a person who knew it leaves the team.</li>
+<li>It is stored in the secrets store and never in source code or configuration files.</li>
+<li>It has only the rights that the program needs.</li>
+</ul>
+<p>People must not sign in with a service account.</p>
+
+<h2>Shared accounts</h2>
+<p>Shared accounts are not allowed, because we could not see who did what. If a supplier offers only one account, ask the Security team for an exception. The password is then shared through the password manager and changed when somebody leaves the group.</p>
+
+<h2>Requirements for new systems</h2>
+<p>Before we buy or build a system, the project team checks the following points with IT:</p>
+<ol>
+<li>Does it support single sign-on with our company account?</li>
+<li>Does it support the allowed MFA methods?</li>
+<li>Can we see who signed in and when?</li>
+<li>Can accounts be created and removed automatically?</li>
+</ol>
+<p>A system without MFA must not be reachable from the internet.</p>
+
+<h2>Terms</h2>
+{{ table(["Term", "Meaning"], [
+  ["MFA", "Multi-factor authentication, a second proof in addition to the password"],
+  ["Single sign-on", "One sign-in for several systems"],
+  ["Service account", "An account that is used by a program"],
+  ["Secrets store", "An encrypted system for passwords and keys that programs use"],
+]) }}
+
+<h2>Contact</h2>
+<p>If you have a problem with signing in, open a request in the IT portal. If you suspect that somebody knows your password, write to {{ security_policy.contact }} at once. How to request access to a system is described in the {{ ref("IT-002") }}.</p>

@@ -1,0 +1,68 @@
+<h2>Purpose</h2>
+<p>This policy sets out how business trips are planned, booked and reimbursed. It applies to all employees in Berlin and Lisbon and to candidates whom we invite to an interview. We trust you to spend the company's money as carefully as your own.</p>
+
+<h2>Before you travel</h2>
+<h3>Is the trip necessary?</h3>
+<p>Many meetings work well online. Travel makes sense for visits to customers, workshops, conferences and regular meetings between our two offices. Agree on every trip with your manager before you book.</p>
+<h3>Approval</h3>
+<p>Your manager approves normal trips by email. Trips that cost more than {{ travel_2024.approval_needed_above }} in total also need approval from the head of department before booking. The total includes transport, hotel, meals and conference fees.</p>
+<h3>Booking</h3>
+<p>Book trips at least {{ travel_2024.book_in_advance }} in advance. Flights and hotels are booked through our travel agency. Send the agency an email with the dates, the destination and the approval. Train tickets can be bought directly.</p>
+
+<h2>Transport</h2>
+<ul>
+<li>Trains are preferred for journeys of less than {{ travel_2024.train_preferred_below }}. Second class is standard.</li>
+<li>Flights are booked in economy class. One piece of luggage is included.</li>
+<li>Public transport is preferred in the city. Taxis are allowed late in the evening, with heavy luggage or when no public transport is available.</li>
+<li>If you use your own car, the company pays {{ travel_2024.mileage_per_km }} per kilometre. Parking fees are reimbursed, fines are not.</li>
+</ul>
+
+<h2>Hotel and meal limits</h2>
+<p>The table shows the highest amounts that are reimbursed. Hotel limits apply per night and include taxes. Meal limits apply per full day.</p>
+{{ table(["City", "Hotel per night", "Meals per day"], rows(travel_2024.limits)) }}
+<p>If breakfast is included in the room price, the meal limit for that day is reduced by {{ travel_2024.breakfast_deduction }}. On the day of departure and the day of return, half of the meal limit applies.</p>
+<h3>If no hotel is available within the limit</h3>
+<p>During trade fairs, hotels can be more expensive. Your head of department can approve up to {{ travel_2024.exception_up_to }} above the limit. Ask before you book and attach the answer to your expense report.</p>
+
+<h2>Expenses that are reimbursed</h2>
+<p>The company pays costs that are necessary for the trip:</p>
+<ul>
+<li>transport, hotel and meals within the limits</li>
+<li>internet access during the trip</li>
+<li>visa fees and vaccinations that are required for the destination</li>
+<li>luggage storage and local transport</li>
+</ul>
+<p>The company does not pay for the minibar, films, sightseeing, fines, or the costs of people who travel with you privately.</p>
+
+<h2>Meals with customers</h2>
+<p>If you invite a customer, choose a restaurant that fits the occasion. Write the names of the guests, their company and the reason on the receipt. Alcohol is reimbursed only in small amounts and only together with a meal.</p>
+
+<h2>Expense reports</h2>
+<h3>How to submit</h3>
+<ol>
+<li>Collect all receipts. A photo is enough if everything can be read.</li>
+<li>Fill in the expense spreadsheet. You find the template on the Finance page.</li>
+<li>Send the spreadsheet and the receipts to finance@brackenlane.example and copy your manager.</li>
+<li>Finance checks the report and pays the amount with the next salary.</li>
+</ol>
+<h3>Deadline</h3>
+<p>Submit the report within {{ travel_2024.report_within }} after the end of the trip. If a receipt is missing, write a short explanation and ask your manager to sign it.</p>
+<h3>Other currencies</h3>
+<p>Convert amounts in other currencies with the exchange rate on the day of payment. A bank statement is accepted as proof.</p>
+
+<h2>Combining business and private travel</h2>
+<p>You may add private days before or after a business trip. The company pays what the business trip alone would have cost. Ask the travel agency for a price without the private days before you book, and attach it to the report.</p>
+
+<h2>Safety</h2>
+<p>Check the travel advice of your government before trips outside the European Union. All employees are covered by our travel insurance. The insurance card is available from Finance. In an emergency, call the insurance first and then your manager.</p>
+
+<h2>Responsibilities</h2>
+{{ table(["Who", "Task"], [
+  ["Employee", "Plans the trip, keeps the limits and submits the report on time"],
+  ["Manager", "Checks whether the trip is necessary and approves it"],
+  ["Head of department", "Approves expensive trips and exceptions"],
+  ["Finance", "Checks reports and pays approved amounts"],
+]) }}
+
+<h2>Questions</h2>
+<p>Questions go to finance@brackenlane.example. Please ask before the trip if you are not sure whether something will be paid.</p>

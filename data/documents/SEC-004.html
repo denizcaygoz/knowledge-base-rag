@@ -1,0 +1,62 @@
+<h2>Purpose</h2>
+<p>AI tools can help us to write, translate, summarise and program faster. They also create new risks. Text that you enter may be stored by the provider, and answers can be wrong even if they sound convincing. This policy explains which tools you may use, which data you may enter and what you remain responsible for.</p>
+<p>It applies to all tools that create text, code, images or audio with artificial intelligence. It also applies to AI functions inside other programs.</p>
+
+<h2>Approved tools</h2>
+<p>Only approved tools may be used for work. The current list is kept in the IT portal. At the moment, it contains tools for three purposes:</p>
+{{ table(["Purpose", "Who may use it", "Typical use"], [
+  ["Chat assistant", "All employees", "Drafting, translating and summarising texts"],
+  ["Code assistant", "Engineering", "Suggestions for code and tests"],
+  ["Meeting transcription", "All employees", "Transcripts and summaries of internal meetings"],
+]) }}
+<p>Use only the company account. Private accounts are not allowed for work, even if the same tool is approved. The company account has a contract that forbids the provider to train its models with our data.</p>
+
+<h2>Which data may be entered</h2>
+<p>The classes are explained in the {{ ref("SEC-003") }}. The class of the data decides whether you may enter it.</p>
+{{ table(["Data class", "May it be entered into an approved AI tool?"], [
+  ["Public", "Yes, " ~ ai_tools.public_data],
+  ["Internal", "Yes, " ~ ai_tools.internal_data],
+  ["Confidential", "Only with " ~ ai_tools.confidential_data],
+  ["Restricted", "No, " ~ ai_tools.restricted_data],
+]) }}
+<p>Restricted data must never be entered into an AI tool, not even into an approved one and not in shortened form. This applies to text, files and screenshots.</p>
+<h3>Before you paste something</h3>
+<ol>
+<li>Decide which class the data belongs to.</li>
+<li>Check whether the tool is approved and whether you use the company account.</li>
+<li>Remove everything that the tool does not need for the task.</li>
+<li>If you are not sure, do not paste it. Ask the Security team.</li>
+</ol>
+
+<h2>You are responsible for the result</h2>
+<p>An AI tool is an assistant and not a colleague. Check facts, numbers and quotations before you use an answer. You are responsible for the result in the same way as if you had written it yourself.</p>
+<h3>Texts for customers</h3>
+<p>Texts for customers must be read and approved by a person before they are sent. Automatic answers without a person are not allowed.</p>
+<h3>Code</h3>
+<p>Code suggestions go through the normal review. The author must be able to explain every line. Do not accept long passages that look as if they were copied from another project, because of possible licence problems.</p>
+<h3>Decisions about people</h3>
+<p>AI tools must not be used to rate applicants or employees or to prepare such ratings. You may use a tool to improve the wording of a job advertisement.</p>
+
+<h2>Meetings</h2>
+<p>A meeting may be transcribed only if all participants agree at the beginning. Meetings with customers, interviews and personal conversations are not transcribed. Transcripts are Internal at least, and Confidential if the topic is. They are deleted after {{ ai_tools.transcripts_deleted_after }}.</p>
+
+<h2>Being open about the use</h2>
+<p>You do not need to mark every email that was written with the help of a tool. Tell your colleagues when large parts of a document or an analysis come from an AI tool, so that they can check it with the right attention. Images created with AI are marked when we publish them.</p>
+
+<h2>If something goes wrong</h2>
+<p>If data was shared by mistake, report it to the Security team on the {{ ai_tools.report_mistake }}. Write to {{ security_policy.contact }} and include the tool, the time and the kind of data. Do not repeat the data itself in the message. Reports made in good faith have no consequences for you.</p>
+
+<h2>Proposing a new tool</h2>
+<p>Every team can propose a new tool in the IT portal. Describe the purpose, the expected benefit and the data that would be entered. Security and IT check where the data is stored, whether the provider trains with it and how accounts are managed. They decide within {{ ai_tools.new_tool_decision_within }}.</p>
+<p>Testing a new tool with invented data is allowed before the decision. Testing it with real company data is not.</p>
+
+<h2>Questions and answers</h2>
+<h3>May I let a tool summarise a policy?</h3>
+<p>Yes. Policies are Internal data. If the exact rule matters, read the original.</p>
+<h3>May I use a tool to analyse a list of customers?</h3>
+<p>Only with written approval. Such lists are usually Confidential.</p>
+<h3>May I use a tool on my private phone?</h3>
+<p>Yes, but only the chat assistant inside the company chat, with the company account and the company profile on the phone.</p>
+
+<h2>Review of this policy</h2>
+<p>This field changes quickly. The Security team reviews the policy twice a year and announces changes in the company chat.</p>

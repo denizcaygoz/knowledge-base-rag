@@ -1,0 +1,75 @@
+<h2>Purpose</h2>
+<p>This guide describes how a new version of a service reaches production safely. It replaces the {{ ref("ENG-103") }}. It implements two follow-up actions that were agreed after the incident {{ incident.id }}. The background is described in the {{ ref("ENG-106") }}. The guide applies to the public API, the check service, the alert service and the web interface, and also to changes of the configuration.</p>
+<p>The basic idea is simple: every release can contain a mistake that no test has found. We therefore show it to a small part of the system first, and we know in advance how to get back.</p>
+
+<h2>Roles</h2>
+{{ table(["Role", "Task"], [
+  ["Author", "Writes the change, the tests, the release notes and the rollback step"],
+  ["Reviewers", "Check the change and the rollback step"],
+  ["Release manager", "Leads the rollout, watches the limits and starts a rollback"],
+  ["Engineering manager on duty", "Approves shorter waiting times for urgent fixes"],
+]) }}
+
+<h2>Before the release</h2>
+<ol>
+<li>All automatic tests pass, and the change runs on staging without errors.</li>
+<li>The release needs the approval of {{ deployment_2026.reviewers }} reviewers. One of them must be from the team that owns the service.</li>
+<li>The release notes describe the change and contain a tested rollback step.</li>
+<li>The release manager checks that no incident is open and announces the rollout.</li>
+</ol>
+
+<h2>Rollback step</h2>
+<p>A rollback step is mandatory for every release. The release notes must describe how to return to the previous version, and the step must have been tested on staging. The deployment tool does not start a rollout without it.</p>
+<h3>What a good rollback step contains</h3>
+<ul>
+<li>the version to return to</li>
+<li>the exact command or the button in the deployment tool</li>
+<li>settings that must be changed back, for example for the message queue</li>
+<li>what happens to data that was written by the new version</li>
+<li>how to see that the rollback was successful</li>
+</ul>
+<p>A rollback must be finished within {{ deployment_2026.rollback_finished_within }}. If this is not possible for technical reasons, split the release into smaller parts.</p>
+
+<h2>Release window</h2>
+<p>Deployments take place from {{ deployment_2026.days }}, {{ deployment_2026.hours }} Berlin time. There are no planned deployments on Fridays, so that problems do not appear at the weekend. At the end of the year, there is a break from {{ deployment_2026.freeze_from }} to {{ deployment_2026.freeze_until }}. During the break, only urgent fixes are deployed.</p>
+
+<h2>Staged rollout</h2>
+<p>Every production release is rolled out in stages. Stages must not be skipped, also not for urgent fixes.</p>
+{{ table(["Stage", "Share of the servers", "Waiting time before the next stage"], [
+  ["First", deployment_2026.stages[0], deployment_2026.wait_between_stages],
+  ["Second", deployment_2026.stages[1], deployment_2026.wait_between_stages],
+  ["Third", deployment_2026.stages[2], "None"],
+]) }}
+<h3>Limits</h3>
+<p>After each of the first two stages, the release manager checks two values:</p>
+{{ table(["Value", "Limit"], [
+  ["Error rate", deployment_2026.error_rate_limit],
+  ["Alert delay", deployment_2026.alert_delay_limit],
+]) }}
+<p>If one of the two values is above its limit, the rollout stops automatically. The release manager then starts the rollback without asking for further approval. It is better to return once too often than once too late.</p>
+
+<h2>Urgent fixes</h2>
+<p>An urgent fix solves a problem that affects customers right now. It may be deployed outside the release window. Both approvals, all stages and the rollback step are still required. The waiting time between the stages can be shortened to {{ deployment_2026.wait_for_urgent_fix }} with the approval of the engineering manager on duty.</p>
+
+<h2>Changes to the database</h2>
+<p>Changes to the database structure are deployed separately and before the code that needs them. They must work together with the old and the new version of the code, because both run at the same time during a staged rollout. Deleting a column is a release of its own and takes place only after the old version is no longer in use.</p>
+
+<h2>Configuration changes</h2>
+<p>A wrong setting can do as much harm as wrong code. Configuration is therefore part of the repository and goes through the same review, the same stages and the same rollback rules. Nobody changes settings directly on a server.</p>
+
+<h2>After the release</h2>
+<p>The release manager confirms the release in the engineering channel and closes it in the tool. The author looks at the dashboards again on the next working day. If there was a rollback, the author and the release manager write down the reason and add a test that would have found the problem.</p>
+
+<h2>Checklist for the release manager</h2>
+<ul>
+<li>No open incident, and the release window is open</li>
+<li>Approvals of both reviewers available</li>
+<li>Rollback step described and tested on staging</li>
+<li>Rollout announced</li>
+<li>Values checked after the first stage</li>
+<li>Values checked after the second stage</li>
+<li>Release confirmed and closed</li>
+</ul>
+
+<h2>Contact</h2>
+<p>Questions go to {{ doc.author }}. If a rollout causes an incident, follow the {{ ref("ENG-105") }}.</p>

@@ -1,0 +1,70 @@
+<h2>Purpose and confidentiality</h2>
+<p>This document lists the salary bands for all roles at Brackenlane and the pay for on-call duty. It is used by the People team when it prepares offers, checks proposals for salary changes and answers questions from heads of department.</p>
+<p>The document is confidential and stays within the People team. Do not forward it, and do not copy bands into presentations or chat messages. You may tell an employee the band for their own role in a personal conversation.</p>
+
+<h2>How the bands work</h2>
+<p>A band is the range between the lowest and the highest annual gross base salary for a role family, a level and an office. The bands apply to full-time employees. Salaries for part-time employees are calculated in proportion to their hours.</p>
+<h3>Levels</h3>
+{{ table(["Level", "Typical profile"], [
+  [salary_bands.levels[0], "First professional experience. Works on defined tasks with support."],
+  [salary_bands.levels[1], "Works independently on normal tasks and asks for help when needed."],
+  [salary_bands.levels[2], "Solves difficult problems, guides others and shapes decisions in the team."],
+  [salary_bands.levels[3], "Leads a team or a large topic and is responsible for the result."],
+]) }}
+<h3>Position in the band</h3>
+<p>New employees usually start in the lower half of the band. The upper end is meant for people with long experience in the role. A salary above the band is an exception and needs the approval of the CEO. A salary below the band is corrected at the next possible date, as described in the {{ ref("HR-102") }}.</p>
+
+<h2>Bands for Berlin</h2>
+<p>Annual gross base salary in euros.</p>
+{% set header = ["Role family"] + salary_bands.levels %}
+{% macro band_rows(office) %}<table><thead><tr>{% for cell in header %}<th>{{ cell }}</th>{% endfor %}</tr></thead><tbody>
+{% for family, bands in office.items() %}<tr><td>{{ family }}</td>{% for low, high in bands %}<td>{{ euro(low) }} to {{ euro(high) }}</td>{% endfor %}</tr>
+{% endfor %}</tbody></table>{% endmacro %}
+{{ band_rows(salary_bands.berlin) }}
+
+<h2>Bands for Lisbon</h2>
+<p>Annual gross base salary in euros. The bands are lower than in Berlin because they follow the local market. They are not a judgement about the value of the work.</p>
+{{ band_rows(salary_bands.lisbon) }}
+<p>The office named in the contract decides which table applies. If an employee moves to a contract in the other office, the band of the new office applies from the first day of the new contract.</p>
+
+<h2>Role families</h2>
+{{ table(["Role family", "Included roles"], [
+  ["Engineering", "Backend, frontend, site reliability and test engineers, engineering managers"],
+  ["Product", "Product managers, product designers, user researchers, data analysts"],
+  ["IT & Security", "IT support, system administrators, security engineers"],
+  ["Customer Support", "Support agents, shift leads, technical writers for the help center"],
+  ["Sales", "Account executives, account managers, solution consultants, marketing"],
+  ["People & Finance", "People partners, recruiters, accountants, controllers"],
+]) }}
+<h3>Sales roles</h3>
+<p>The bands for Sales show the base salary only. Commission is agreed in a separate plan that the head of Sales and the head of Finance sign every year.</p>
+
+<h2>On-call pay</h2>
+<p>Engineers who take part in the on-call rotation receive an additional payment. It is the same in Berlin and Lisbon and does not depend on the level.</p>
+{{ table(["Duty", "Payment"], [
+  ["Primary on-call engineer", on_call_pay.primary_per_week ~ " per week"],
+  ["Secondary on-call engineer", on_call_pay.secondary_per_week ~ " per week"],
+  ["Supplement for a public holiday during the duty", on_call_pay.public_holiday_per_day ~ " per day"],
+]) }}
+<p>The payment covers being available and answering pages. Longer work outside normal hours is compensated with time off, like any other overtime. On-call pay is paid with {{ on_call_pay.paid_with }}. Payroll takes the dates from the on-call calendar on the last working day of the month, so later swaps are corrected one month later.</p>
+<p>People in training who only shadow an on-call engineer do not receive the payment.</p>
+
+<h2>How the bands are set</h2>
+<p>The People team compares the bands with market data every autumn. It uses two salary surveys for technology companies and our own hiring experience. The head of Finance checks the effect on the budget, and the CEO approves the new bands before they take effect in January.</p>
+<p>If the market for a role changes strongly during the year, the People team can propose an earlier change for a single role family.</p>
+
+<h2>Using the bands in practice</h2>
+<h3>Offers to candidates</h3>
+<ul>
+<li>Agree on the level with the hiring manager before the first interview.</li>
+<li>Compare the offer with the salaries of colleagues who do the same work in the same office.</li>
+<li>Do not ask candidates for their current salary. Ask for their expectations.</li>
+</ul>
+<h3>Fair pay check</h3>
+<p>Once a year, the People team checks whether there are differences in pay that cannot be explained by role, level, office or experience. The results go to the CEO together with a proposal for corrections.</p>
+
+<h2>Example</h2>
+<p>A candidate for a senior engineering role in Berlin expects a salary slightly above {{ euro(salary_bands.berlin["Engineering"][2][0]) }}. The band for this level goes from {{ euro(salary_bands.berlin["Engineering"][2][0]) }} to {{ euro(salary_bands.berlin["Engineering"][2][1]) }}, so the expectation lies in the lower half and the offer can be made without further approval. For the same role in Lisbon, the band goes from {{ euro(salary_bands.lisbon["Engineering"][2][0]) }} to {{ euro(salary_bands.lisbon["Engineering"][2][1]) }}.</p>
+
+<h2>Contact</h2>
+<p>Questions about this document go to {{ doc.author }}, head of the People team.</p>

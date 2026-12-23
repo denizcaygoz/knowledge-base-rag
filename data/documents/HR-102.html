@@ -1,0 +1,71 @@
+<h2>Purpose</h2>
+<p>This guide describes how salary changes are proposed, checked and approved. It is written for the People team, which leads the process and advises heads of department. It complements the {{ ref("HR-008") }}, which explains ratings but does not mention pay.</p>
+<p>The guide is confidential. Managers receive the information they need for their own team from their contact in the People team.</p>
+
+<h2>Principles</h2>
+<ul>
+<li>Pay follows role, level, office and performance. Personal sympathy or negotiation skills must not matter.</li>
+<li>Every proposal has a written reason.</li>
+<li>Nobody decides alone about a salary, and nobody takes part in decisions about relatives or partners.</li>
+<li>Employees hear about their new salary from their manager in person before they see it on a payslip.</li>
+</ul>
+
+<h2>Annual review</h2>
+<p>The annual review takes place once a year for all employees who have completed probation. For this year, the budget for salary increases is {{ compensation_review.budget_2026 }} of the total payroll. The head of Finance distributes it to the departments in proportion to their payroll.</p>
+{{ table(["Step", "When", "Responsible"], [
+  ["Managers submit proposals", compensation_review.proposals_from ~ " to " ~ compensation_review.proposals_until, "Managers"],
+  ["Proposals are compared across teams", "First two weeks of March", "Heads of department, People team"],
+  ["Final approval", "By the end of March", "Depends on the amount, see below"],
+  ["Managers inform their employees", "Before the new salary takes effect", "Managers"],
+  ["New salaries take effect", compensation_review.effective, "Payroll"],
+]) }}
+<p>The dates are planned so that the {{ compensation_review.calibration }} are free for discussion. Proposals that arrive after {{ compensation_review.proposals_until }} are moved to the next possible date.</p>
+
+<h2>Recommended increases</h2>
+<p>The rating from the year-end review is the starting point. The table shows the recommended increase of the base salary for each rating.</p>
+<table><thead><tr><th>Rating</th><th>Recommended increase</th></tr></thead><tbody>
+{% for name in rating_scale.names %}<tr><td>{{ name }}</td><td>{{ compensation_review.recommended_increase[loop.index0] }}</td></tr>
+{% endfor %}</tbody></table>
+<p>The position in the salary band also matters. Somebody at the lower end of the band can receive an increase at the upper end of the recommended range. Somebody who is already at the top of the band should receive less, even with a high rating. The bands are listed in the {{ ref("HR-101") }}.</p>
+<h3>Deviating from the table</h3>
+<p>A manager may propose a different increase. The proposal then needs a reason that a person outside the team can understand. Typical reasons are a new responsibility, a gap to colleagues in the same role or a correction after a long absence.</p>
+
+<h2>Who approves what</h2>
+{{ table(["Increase of the base salary", "Approved by"], [
+  ["Up to " ~ compensation_review.department_head_approves_up_to, "Head of department and People team"],
+  ["More than " ~ compensation_review.department_head_approves_up_to ~ " and up to " ~ compensation_review.head_of_finance_approves_up_to, "Head of department, People team and head of Finance"],
+  ["More than " ~ compensation_review.head_of_finance_approves_up_to ~ ", or a salary above the band", "All of the above and the CEO"],
+]) }}
+<p>Increases for heads of department are always decided by the CEO. Increases for members of the People team are checked by the head of Finance, so that nobody in the team decides about a colleague.</p>
+
+<h2>Promotions</h2>
+<p>A promotion is a move to a higher level. The manager describes with examples how the person already works at the new level. The new salary is at least at the lower end of the new band. If the gap to the new band is large, the increase can be split into two steps within one year.</p>
+<p>Promotions are normally decided in the annual review. They are paid from the same budget.</p>
+
+<h2>Changes during the year</h2>
+<p>Changes outside the annual review are possible once a year, in {{ compensation_review.off_cycle_month }}. They are meant for three situations:</p>
+<ul>
+<li>The person has taken over a different role or clearly more responsibility.</li>
+<li>The salary is below the band.</li>
+<li>The fair pay check has found a difference that cannot be explained.</li>
+</ul>
+<p>A job offer from another company is not a reason on its own. Managers may tell us about it, but the proposal must be based on the role and the performance.</p>
+
+<h2>The comparison meeting</h2>
+<p>The People team prepares an overview for each department. It shows the proposals, the ratings, the position in the band and the average increase by gender and office. The heads of department discuss cases that stand out. The People team writes down the decisions and the reasons.</p>
+<h3>Questions to ask</h3>
+<ul>
+<li>Do people with the same rating and the same position in the band receive similar increases?</li>
+<li>Are part-time employees and people returning from parental leave treated in the same way as others?</li>
+<li>Is there anybody who has not received an increase for a long time, and why?</li>
+</ul>
+
+<h2>Informing employees</h2>
+<p>Managers inform each employee in a personal conversation. They name the new salary, the date and the main reason. They do not compare the person with colleagues. After the conversation, the People team sends a letter through the HR portal.</p>
+<p>If there is no increase, the manager explains this as well. Silence is the worst option.</p>
+
+<h2>When an employee disagrees</h2>
+<p>The employee can ask the People team for a conversation. The People team checks whether the process was followed and whether the reasons are sound. If it finds a mistake, the salary is corrected from the original date.</p>
+
+<h2>Records</h2>
+<p>Proposals, decisions and reasons are stored in the restricted area of the HR portal. Lists that were exported for meetings are deleted after the review has ended.</p>

@@ -86,7 +86,7 @@ def test_incident_response_met_the_procedure(facts):
     timeline = facts["incident_report"]["timeline"]
     procedure = facts["on_call"]
     acknowledged = minutes_between(timeline["page_sent"], timeline["acknowledged"])
-    informed = minutes_between(timeline["deployed"], timeline["status_message"])
+    informed = minutes_between(timeline["acknowledged"], timeline["status_message"])
 
     assert acknowledged <= int(procedure["acknowledge_within"].split()[0])
     assert informed <= int(procedure["first_status_message_within"].split()[0])

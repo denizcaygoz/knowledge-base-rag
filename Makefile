@@ -5,7 +5,7 @@ SHELL := bash
 # Use the Node.js version from .nvmrc when nvm is installed, otherwise the one on the PATH.
 NODE = if [ -s "$$HOME/.nvm/nvm.sh" ]; then . "$$HOME/.nvm/nvm.sh" --no-use; nvm use --silent; fi
 
-.PHONY: setup db schema backend frontend lint test
+.PHONY: setup db schema pdfs backend frontend lint test
 
 setup:
 	cd backend && uv sync
@@ -16,6 +16,9 @@ db:
 
 schema:
 	cd backend && uv run python -m app.db
+
+pdfs:
+	cd backend && uv run python -m tools.build_pdfs && uv run python -m tools.build_pdfs --security
 
 backend:
 	cd backend && uv run uvicorn app.main:app --host 127.0.0.1 --port 8010 --reload

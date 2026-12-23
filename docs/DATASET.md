@@ -3,7 +3,7 @@
 Everything in this dataset is fictional. Brackenlane, its people, its products and its policies were
 invented for this project. The policies are not legal or HR advice.
 
-Status: design only. The PDFs are generated in Phase 4.
+Status: the 28 PDFs are in `data/pdfs/`.
 
 ## Company
 
@@ -74,8 +74,9 @@ Rules:
 
 ## Documents
 
-28 PDFs, each about 3 to 8 pages. Documents marked *superseded* stay in the knowledge base, because
-handling old versions is part of the problem.
+28 PDFs with 3 to 5 pages each. Documents marked *superseded* stay in the knowledge base, because
+handling old versions is part of the problem. The text of an old PDF does not say that it was
+replaced, as in real life. Only the metadata knows.
 
 ### Access: `all` (17)
 
@@ -130,7 +131,7 @@ handling old versions is part of the problem.
 
 ## Metadata
 
-Every PDF has one metadata record.
+Every PDF has one metadata record in `data/documents.toml`.
 
 | Field | Example | Why we need it |
 |---|---|---|
@@ -144,28 +145,40 @@ Every PDF has one metadata record.
 | `last_updated_date` | `2025-12-05` | Shown in citations |
 | `version` | `2.0` | Shown in citations |
 | `status` | `active` or `superseded` | Prefer the current version |
-| `effective_from`, `effective_to` | `2026-01-01`, empty | Decide which rule applies on a date |
+| `effective_from`, `effective_to` | `2026-01-01`, missing if open | Decide which rule applies on a date |
 | `supersedes` | `HR-002` | Connects versions |
 | `locations` | `Berlin`, `Lisbon` | Rules that differ by office |
 | `access` | `all`, `hr` or `engineering` | Role filter |
 | `related_documents` | `HR-001` | Cross-references, filtered by role |
 
-The example dates and authors show the format. Final values are set in Phase 4.
+`related_documents` can point to a document with stricter access, for example from HR-008 to HR-102.
+This is on purpose: it gives the role filter something to remove. The text of a PDF never does this.
 
-## How the PDFs will be produced
+## How the PDFs are produced
 
-1. Facts such as limits, dates and amounts live in one list, the single source of truth.
-2. Document text is written once and takes its numbers from that list.
-3. A script turns the text into PDFs. Running it again gives the same content.
-4. Automated checks confirm that each PDF has a metadata record and contains the expected facts.
+```text
+data/facts.toml        every number, date and limit, the single source of truth
+data/documents/*.html  the text of each document, with placeholders for the facts
+data/documents.toml    the metadata records
+        |
+        v   make pdfs
+data/pdfs/*.pdf        the only folder that is indexed
+```
 
-This keeps numbers consistent across documents. Letting an LLM write each document freely would not.
+- The texts contain no digits of their own. A test fails if a number does not come from the facts.
+- A document that names another one with stricter access cannot be built.
+- Building twice gives identical files on the same computer. Other fonts can move page breaks, so the
+  PDFs are committed. After a new build, the page numbers in `eval/questions.toml` are tested again.
+- The tests read the finished PDFs and look for every paragraph, table cell and fact.
 
 ## Separation from evaluation data
 
 Test questions, reference answers and the list of deliberate difficulties live under `eval/`. They
 are never indexed. The ingestion code will read PDFs from one explicit folder only, and a test will
 check that nothing from `eval/` is in the index.
+
+`eval/security/` contains three more PDFs with hidden instructions. They are used only by the security
+test, in a separate database.
 
 `tr_docs/` holds Turkish copies of the documentation, including a copy of `eval/`. It is never
 indexed either.

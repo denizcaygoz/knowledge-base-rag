@@ -1,0 +1,65 @@
+<h2>Purpose</h2>
+<p>This guide describes what we promise to our customers when they contact Support. A service level agreement (SLA) is the part of the contract that sets these promises down in numbers. The guide helps support agents to set priorities and helps other teams to understand what customers can expect.</p>
+<p>The customer contract is always the legal basis. If a contract contains different numbers, the contract applies.</p>
+
+<h2>Plans and support hours</h2>
+<p>We offer three plans: {{ support.plans[0] }}, {{ support.plans[1] }} and {{ support.plans[2] }}.</p>
+{{ table(["Topic"] + support.plans, [
+  ["Channels", "Email", "Email and chat", "Email, chat and phone"],
+  ["Support hours", "Monday to Friday, " ~ support.starter_hours, "Around the clock for severity levels one and two", "Around the clock for severity levels one and two"],
+  ["Named contact person", "No", "No", "Yes"],
+]) }}
+<p>All times refer to the time zone in the customer contract. For the lower severity levels, business hours are Monday to Friday, {{ support.starter_hours }}, for all plans.</p>
+
+<h2>Severity levels</h2>
+{{ table(["Severity", "Description", "Example"], [
+  ["Severity 1", "Monitoring or alerting is completely unavailable for the customer.", "The customer receives no alerts at all."],
+  ["Severity 2", "An important function is severely limited, and there is no reasonable workaround.", "Alerts arrive by email but not by phone."],
+  ["Severity 3", "A function is limited, and a workaround exists.", "A chart does not load in one browser."],
+  ["Severity 4", "A question or a request for a new feature.", "How can I add a colleague?"],
+]) }}
+<p>The support agent sets the severity when the ticket is opened. Customers can ask for a higher severity, and the shift lead decides. The severity can be lowered once the customer has confirmed a workaround.</p>
+
+<h2>First response times</h2>
+<p>The first response is the first answer from a person. Automatic replies do not count. The time starts when the ticket is created.</p>
+{{ table(["Severity"] + support.plans, rows(support.first_response)) }}
+
+<h2>Updates while a ticket is open</h2>
+<p>Customers should never have to ask what is happening. Send an update at least as often as shown in the table, even if there is no progress. Say what you know, what you are doing and when the next update will follow.</p>
+{{ table(["Severity"] + support.plans, rows(support.update_interval)) }}
+<p>For the lowest severity level, there is no fixed interval. Inform the customer when the question is answered or when a decision about the request has been made.</p>
+
+<h2>Availability and service credits</h2>
+<p>Availability is the share of a calendar month in which customers can use our monitoring and receive alerts. Announced maintenance does not count as downtime. If we miss the promised availability, the customer can ask for a service credit. The credit is a percentage of the monthly fee and is deducted from the next invoice.</p>
+{{ table(["Topic"] + support.plans, [
+  ["Promised availability per month"] + support.availability,
+  ["Service credit if the promise is missed"] + support.service_credit,
+]) }}
+<p>Customers request the credit within {{ support.credit_request_within }} after the end of the month. The request goes to the account manager. Finance checks it and issues the credit.</p>
+
+<h2>Handling a ticket</h2>
+<ol>
+<li>Read the whole message and check the plan of the customer.</li>
+<li>Set the severity with the table above.</li>
+<li>Answer in time. A good first response shows that you understood the problem.</li>
+<li>Try to reproduce the problem. Use a test account and not the data of the customer.</li>
+<li>If you cannot solve it, pass it on to Engineering with a summary.</li>
+<li>Send updates until the customer confirms the solution.</li>
+</ol>
+<h3>Passing a ticket to Engineering</h3>
+<p>The summary contains the severity, the time when the problem began, the steps to reproduce it and what you have already tried. You remain the contact person for the customer. Engineering answers you and does not write to the customer directly.</p>
+<h3>Customer logs and API keys</h3>
+<p>Never copy customer logs or API keys into a ticket. The {{ ref("SEC-003") }} explains why. Use the link to the log in the approved system instead.</p>
+
+<h2>Missed targets</h2>
+<p>If a target is missed, the shift lead informs the customer and records the reason in the ticket. {{ support.missed_targets_reported_after }} missed targets for the same customer in one quarter are reported to the head of Support, who contacts the customer personally.</p>
+<p>We use missed targets to improve our planning. They are not used to compare individual agents.</p>
+
+<h2>Shifts and handover</h2>
+<p>Teams in Berlin and Lisbon share the shifts. At the end of a shift, you hand over all open tickets with the two highest severity levels in a short call. Other tickets are handed over in writing. Nobody leaves an open ticket of the highest severity without a named successor.</p>
+
+<h2>Tone</h2>
+<p>Customers who write to us are often under pressure. Write short sentences, avoid internal terms and apologise once, not in every message. Never promise a date that Engineering has not confirmed.</p>
+
+<h2>Contact</h2>
+<p>Questions about this guide go to {{ doc.author }}, head of Customer Support. Suggestions are collected in the support channel and discussed once a month.</p>

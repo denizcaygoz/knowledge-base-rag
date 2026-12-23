@@ -1,0 +1,73 @@
+<h2>Purpose</h2>
+<p>This procedure describes what we do when our own system has a problem: who reacts, who is informed and what happens afterwards. It applies to all engineers who are on call and to everyone who helps during an incident. A good reaction is calm, quick and visible to others.</p>
+
+<h2>Severity levels</h2>
+{{ table(["Level", "Meaning", "Example"], [
+  ["SEV1", "Customers do not receive alerts, or data is lost", "The alert service has stopped"],
+  ["SEV2", "Alerts or checks arrive late, or a service runs without redundancy", "One data center is not available"],
+  ["SEV3", "Only internal tools are affected", "The internal dashboard does not load"],
+]) }}
+<p>These levels describe technical incidents. They are independent of the severity of support tickets. If you are not sure, choose the higher level. It can be lowered later.</p>
+
+<h2>On-call rotation</h2>
+<p>The on-call duty changes every {{ on_call.handover }} Berlin time. {{ on_call.engineers_on_call }} engineers are on call at the same time. The primary answers all pages. The secondary takes over if the primary does not acknowledge a page within {{ on_call.acknowledge_within }}. A page is an automatic call to the phone of the engineer on duty.</p>
+<h3>Rules for the rotation</h3>
+<ul>
+<li>Nobody is on call for two weeks in a row.</li>
+<li>The plan is published at least one month ahead.</li>
+<li>Swaps are agreed between the engineers and entered in the on-call calendar at least one day before.</li>
+<li>After a night with a long incident, you start later on the next day. You do not need to ask.</li>
+</ul>
+<h3>Joining the rotation</h3>
+<p>New engineers join the rotation after {{ on_call.new_engineers_join_after }}. Before that, they shadow an experienced engineer for {{ on_call.shadowing }}. Shadowing means that they receive the same pages and watch, but do not have to act.</p>
+<h3>Handover</h3>
+<p>At the handover, the previous primary explains open problems, recent releases and alarms that are too sensitive. The handover takes place in a short call and is recorded in the on-call document.</p>
+<p>On-call pay is handled by the People team.</p>
+
+<h2>During an incident</h2>
+<ol>
+<li><strong>Acknowledge.</strong> The primary acknowledges a SEV1 or SEV2 page within {{ on_call.acknowledge_within }}, at any time of the day. SEV3 is handled during working hours.</li>
+<li><strong>Open a channel.</strong> An incident channel is opened for every SEV1 and SEV2. All decisions are written down there.</li>
+<li><strong>Limit the harm.</strong> Restore the service first and look for the exact cause later. If the problem started with a release, start the rollback as described in the {{ ref("ENG-104") }}. The release manager may do this without further approval.</li>
+<li><strong>Inform.</strong> Tell Customer Support what customers notice and what we are doing.</li>
+<li><strong>Close.</strong> The incident ends when all values have been normal for a while and the backlog has been processed.</li>
+</ol>
+
+<h2>Escalation</h2>
+<p>Asking for help is a strength. The primary may call any colleague at any time during a SEV1.</p>
+{{ table(["Situation", "Who is informed"], [
+  ["The primary does not acknowledge within " ~ on_call.acknowledge_within, "Secondary on-call engineer, automatically"],
+  ["The cause of a SEV1 is not known after " ~ on_call.engineering_manager_after, "Engineering manager on duty"],
+  ["A SEV1 is not solved after " ~ on_call.cto_after, "CTO"],
+  ["Customer data may have been seen by others", "Security team, at once"],
+]) }}
+
+<h2>Informing customers</h2>
+<p>Customer Support is informed about every SEV1 and SEV2 as soon as customers are affected. Support publishes the first message on the status page within {{ on_call.first_status_message_within }} after the page was acknowledged. The message says what does not work, since when and when the next message will follow. It does not speculate about the cause.</p>
+<p>Support writes further messages until the incident is closed. Engineers do not talk to customers directly during an incident, because one voice is easier to follow.</p>
+
+<h2>After the incident</h2>
+<h3>Incident report</h3>
+<p>After every SEV1 and SEV2, the primary writes an incident report within {{ on_call.incident_report_within }}. The report describes what happened, the causes and the improvements. It does not assign blame to individuals. The {{ ref("ENG-106") }} is a good example.</p>
+<h3>Review meeting</h3>
+<p>The people involved meet for about an hour. They check the timeline, discuss what helped and what slowed them down, and agree on follow-up actions. Every action has an owner and a due date. The engineering managers check open actions every week.</p>
+
+<h2>Tools</h2>
+{{ table(["Tool", "Use"], [
+  ["Paging tool", "Calls the engineer on duty"],
+  ["On-call calendar", "Shows who is on duty and is the basis for swaps"],
+  ["Dashboards", "Show errors, delays and the length of the message queue"],
+  ["Status page", "Informs customers"],
+  ["Runbooks", "Step-by-step instructions for known problems"],
+]) }}
+
+<h2>Before your first duty</h2>
+<ul>
+<li>Install the paging tool on your phone and send yourself a test page.</li>
+<li>Check that you can reach the dashboards and the deployment tool from home.</li>
+<li>Read the runbooks for the alert service and the database.</li>
+<li>Make sure that you can be at your laptop within a few minutes.</li>
+</ul>
+
+<h2>Contact</h2>
+<p>Questions about the rotation go to {{ doc.author }}.</p>

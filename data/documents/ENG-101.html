@@ -1,0 +1,70 @@
+<h2>Purpose</h2>
+<p>This document gives engineers an overview of the system: its parts, how data flows through them and how it behaves when something fails. It does not describe every detail. Each service has its own documentation in the repository.</p>
+
+<h2>What the system does</h2>
+<p>Customers tell us which API endpoints they want to monitor and how often. We call these endpoints, store the results and send an alert when something is wrong. We currently monitor about {{ architecture.monitored_endpoints }} endpoints and run about {{ architecture.checks_per_day }} checks per day.</p>
+<p>The most important promise is the alert. A chart that loads slowly is annoying. An alert that does not arrive is a failure of our product. Many design decisions follow from this priority.</p>
+
+<h2>Main parts</h2>
+{{ table(["Part", "Task", "Written in"], [
+  ["Public API", "Receives configuration from customers and delivers results", "Python"],
+  ["Check service", "Calls customer endpoints and records the results", "Go"],
+  ["Alert service", "Reads failed checks and notifies customers", "Go"],
+  ["PostgreSQL database", "Stores configuration, results and alert history", "Runs on " ~ database_version.name],
+]) }}
+<h3>Public API</h3>
+<p>The web interface and the integrations of our customers use the same API. Every request needs an API key. The number of requests is limited, so that a single customer cannot slow down the system for others.</p>
+{{ table(["Customer plan", "Requests per minute"], rows(architecture.api_requests_per_minute)) }}
+<h3>Check service</h3>
+<p>The check service calls the customer endpoints at the configured interval, at most every {{ architecture.shortest_check_interval }}. It compares the answer with the expected status, time and content. A check counts as failed only after a second attempt from the other data center has failed too. This avoids false alarms caused by short network problems.</p>
+<h3>Alert service</h3>
+<p>The alert service reads failed checks from the queue and decides who must be informed. It sends messages by email, chat or phone. It groups alerts that belong together, so that customers do not receive hundreds of messages for one problem.</p>
+
+<h2>Data flow</h2>
+<ol>
+<li>A customer creates a check through the web interface or the public API.</li>
+<li>The configuration is stored in the database.</li>
+<li>The check service loads the configuration and calls the endpoint.</li>
+<li>The result is stored in the database. A failed check is also written to the message queue.</li>
+<li>The alert service reads the queue and sends the message.</li>
+<li>The customer confirms the alert in the web interface or by phone.</li>
+</ol>
+<p>The services talk to each other only through the message queue. If the alert service is not available, messages stay in the queue for up to {{ architecture.queue_keeps_messages_for }}. For a short time, the alert service can also work without the database, because it keeps the contact data in memory.</p>
+
+<h2>Infrastructure</h2>
+<p>Every service runs on at least {{ architecture.servers_per_service }} servers. The servers are spread over {{ architecture.data_centers }} data centers. If one data center fails, the other one can carry the full load.</p>
+<h3>Database</h3>
+<p>One primary database accepts all changes. It has {{ architecture.database_replicas }} replicas, one of them in the second data center. A replica is a copy that is updated all the time and can take over. We moved to PostgreSQL after the decision described in {{ ref("ENG-107") }}.</p>
+<h3>Backups</h3>
+<p>A full backup runs every night at {{ architecture.full_backup_time }}. Changes between two full backups are saved continuously. Backups are kept for {{ architecture.backups_kept_for }} and stored in a third location. Results of checks are kept for {{ architecture.check_results_kept_for }}, so that customers can compare a month with the same month of the previous year. A result contains the time, the status and the response time. It does not contain the content of the answer and is not a customer log.</p>
+
+<h2>Recovery targets</h2>
+<p>The recovery time objective (RTO) says how quickly a service must work again after a failure. The recovery point objective (RPO) says how much data may be lost at most, measured in time.</p>
+{{ table(["Service", "RTO", "RPO"], rows(architecture.recovery)) }}
+<p>The alert service has the shortest RTO, because customers depend on it during their own incidents. The targets are tested {{ architecture.recovery_tests_per_year }} times a year. If a test misses a target, the team that owns the service presents an improvement plan within four weeks.</p>
+
+<h2>What happens when a part fails</h2>
+{{ table(["Failure", "Effect", "Reaction of the system"], [
+  ["One server", "None for customers", "The other servers take over"],
+  ["One data center", "Short delay", "Traffic moves to the other data center"],
+  ["Alert service", "Alerts are late", "Messages wait in the queue"],
+  ["Primary database", "Configuration cannot be changed for a short time", "A replica becomes the new primary database"],
+]) }}
+
+<h2>Security</h2>
+<ul>
+<li>All connections between services are encrypted.</li>
+<li>Customer API keys are encrypted before they are stored. Only the check service can decrypt them.</li>
+<li>Engineers have no permanent access to production data. Access is requested for a specific task.</li>
+<li>Changes in production are recorded with the name of the person.</li>
+</ul>
+
+<h2>Changing the system</h2>
+<p>New versions reach production as described in the {{ ref("ENG-104") }}. Larger changes to the architecture need a decision record. A decision record explains the problem, the options and the reasons, so that later colleagues can understand the choice.</p>
+
+<h2>Known limits</h2>
+<ul>
+<li>The queue is a single point of failure within a data center. Work on this has started.</li>
+<li>Very large customers can fill the queue faster than the alert service reads it. We watch the length of the queue and add servers when needed.</li>
+<li>Reports over long periods need a lot of computing power and therefore run on a replica.</li>
+</ul>

@@ -1,0 +1,62 @@
+<h2>Summary</h2>
+<p>This plan lists the roles that Brackenlane will fill during the rest of the year. It was updated at the end of the first quarter and approved by the CEO and the head of Finance. It covers {{ hiring_plan.new_roles }} new roles. Replacements for people who leave are not part of the plan. They are approved one by one.</p>
+{{ table(["Date", "Employees"], [
+  ["Start of the second quarter", hiring_plan.headcount_start],
+  ["Middle of the year", hiring_plan.headcount_mid_year],
+  ["End of the year", hiring_plan.headcount_end],
+]) }}
+<p>The plan is confidential until a role is published. Do not mention roles that are planned for later quarters to candidates or in public channels.</p>
+
+<h2>Goals for this year</h2>
+<ul>
+<li>Make the product more reliable. Two site reliability engineers will work on deployment and monitoring.</li>
+<li>Strengthen the Lisbon office in Support and Engineering.</li>
+<li>Shorten the time between the first contact and the offer.</li>
+</ul>
+
+<h2>Open roles</h2>
+<table><thead><tr><th>Team</th><th>Role</th><th>Level</th><th>Office</th><th>Number</th><th>Quarter</th></tr></thead><tbody>
+{% for role in hiring_plan.roles %}<tr><td>{{ role.team }}</td><td>{{ role.role }}</td><td>{{ role.level }}</td><td>{{ role.office }}</td><td>{{ role.count }}</td><td>{{ role.quarter }}</td></tr>
+{% endfor %}</tbody></table>
+<p>The quarter is the time in which the person should start, not the time in which we publish the role. Because of notice periods, the search begins about one quarter earlier. Salaries follow the {{ ref("HR-101") }}.</p>
+<h3>Priorities</h3>
+<p>If we cannot fill all roles in time, the site reliability engineers and the security engineer come first. The product designer can move to the next quarter without harm. No role may be swapped for another one without a new approval.</p>
+
+<h2>Recruiting budget</h2>
+<p>The budget covers the costs of recruiting. It does not include salaries, which are part of the department budgets.</p>
+<table><thead><tr><th>Item</th><th>Amount</th></tr></thead><tbody>
+{% for item, amount in hiring_plan.budget.items() %}<tr><td>{{ item }}</td><td>{{ euro(amount) }}</td></tr>
+{% endfor %}</tbody></table>
+<p>Agencies are used only for the site reliability and security roles, because these are hard to fill. Employees who recommend somebody receive {{ referral.bonus }} after the new colleague has completed probation. The budget assumes that half of the roles are filled through recommendations.</p>
+
+<h2>Process</h2>
+<p>Every search has {{ hiring_plan.interview_stages }} interview stages. Additional stages are not allowed, because they delay the decision and tire the candidates.</p>
+<ol>
+<li><strong>First conversation.</strong> A recruiter explains the role, the team and the next steps and asks about expectations.</li>
+<li><strong>Practical interview.</strong> Two people from the team work with the candidate on a realistic task. There are no puzzles and no unpaid homework.</li>
+<li><strong>Final interview.</strong> The hiring manager and a person from another department talk about cooperation and values.</li>
+</ol>
+<p>Everyone who takes part writes down their assessment before the group discusses the candidate. This protects us from following the loudest voice.</p>
+<h3>Targets</h3>
+<p>A role should be filled within {{ hiring_plan.days_to_fill_a_role }} days after it was published. Candidates receive an answer within one week after each stage. We measure both values and report them every quarter.</p>
+
+<h2>Fair hiring</h2>
+<p>Job advertisements describe tasks and not a perfect person. They name the level of the role. We remove photos, dates of birth and marital status from applications before the team sees them. The People team checks once per quarter whether candidates from some groups leave the process earlier than others.</p>
+
+<h2>Responsibilities</h2>
+{{ table(["Task", "Responsible"], [
+  ["Describe the role and the level", "Hiring manager"],
+  ["Publish the role, contact candidates, plan interviews", "Recruiter"],
+  ["Check the offer against the bands", "People team"],
+  ["Approve changes to this plan", "CEO and head of Finance"],
+]) }}
+
+<h2>Risks</h2>
+<ul>
+<li><strong>Few candidates for reliability and security roles.</strong> We start these searches first and use agencies.</li>
+<li><strong>Many new people at the same time.</strong> Half of the new colleagues start in the third quarter. Teams name buddies early and avoid the main vacation weeks as start dates.</li>
+<li><strong>Interview load.</strong> No employee should spend more than half a day per week on interviews.</li>
+</ul>
+
+<h2>Next update</h2>
+<p>The People team reviews the plan at the beginning of every quarter. The next version will show which roles have been filled and whether the priorities are still right. Questions go to {{ doc.author }}.</p>

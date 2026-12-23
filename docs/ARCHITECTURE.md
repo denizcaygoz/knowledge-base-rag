@@ -139,7 +139,7 @@ again, because vectors from different models cannot be compared.
 backend/    FastAPI app, RAG pipeline, indexing and evaluation commands
 frontend/   React app
 data/       facts, document sources, generated PDFs, metadata
-eval/       test questions and results, never indexed
+eval/       test questions, security test documents and results, never indexed
 docs/       documentation and decision records
 tr_docs/    Turkish copies of the documentation, local only, ignored by git
 ```

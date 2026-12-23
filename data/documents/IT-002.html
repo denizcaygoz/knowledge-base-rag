@@ -1,0 +1,68 @@
+<h2>Purpose</h2>
+<p>People should have access to everything they need for their work, and to nothing more. This guide explains how to request access, who approves it and when it ends. It applies to all systems that are managed by IT and to all employees, including working students and freelancers.</p>
+
+<h2>What you have from the first day</h2>
+<p>Email, chat, calendar, the company cloud, the HR portal and the IT portal are available to everyone from the first day. For all other systems, you need to send a request.</p>
+
+<h2>Requesting access</h2>
+<ol>
+<li>Open the IT portal and choose "Request access".</li>
+<li>Choose the system and the access level. Take the lowest level that is enough for your task.</li>
+<li>Describe the reason in one or two sentences. "I need it for my work" is not enough.</li>
+<li>Submit the request. The portal sends it to the people who need to approve it.</li>
+</ol>
+<p>The request must be approved by your manager and by the owner of the system. IT sets up the access within {{ access_requests.setup_within }} after both approvals. You receive a message when the access is ready. A request without an answer is closed after a while, so remind the approver if necessary.</p>
+<h3>Access levels</h3>
+{{ table(["Level", "What it allows"], [
+  ["Read", "See data and reports"],
+  ["Write", "Create and change data"],
+  ["Administrator", "Change settings and manage users. Only for named people in the owning team."],
+]) }}
+
+<h2>Systems and owners</h2>
+<p>The owner of a system decides who may use it and for how long. The table lists the most frequently requested systems. The complete list is in the IT portal.</p>
+{{ table(["System", "Owner", "Longest duration of access"], rows(access_requests.systems)) }}
+<p>If the duration is limited, the portal sends you a reminder before the access ends. You can then request an extension with a new reason. Tell IT if the owner of a system changes.</p>
+<h3>Customer database</h3>
+<p>The customer database contains data that needs special protection. Access is given for a specific task and is always limited. Describe the task and name the customer in your request. Exporting data from the database to a laptop is not allowed. Read the {{ ref("SEC-003") }} before you request access.</p>
+
+<h2>Rules for using access</h2>
+<ul>
+<li>Access is personal and must not be shared, not even with somebody in your own team.</li>
+<li>Use data only for the task that you described in the request.</li>
+<li>Sign in with your company account and follow the {{ ref("SEC-002") }}.</li>
+<li>Tell IT if you can see data that you should not see.</li>
+</ul>
+
+<h2>When access ends</h2>
+<h3>Unused access</h3>
+<p>Access that has not been used for {{ access_requests.removed_when_unused_for }} is removed automatically. You can request it again at any time.</p>
+<h3>Changing teams</h3>
+<p>When you change teams, your old access ends after {{ access_requests.ends_after_team_change }} unless your new manager confirms it. Request the access for your new role early, best before your first day in the new team.</p>
+<h3>Leaving the company</h3>
+<p>All access ends on your last working day. The People team informs IT, so you do not need to do anything.</p>
+<h3>Regular review</h3>
+<p>In {{ access_requests.review_months[0] }} and {{ access_requests.review_months[1] }}, every owner receives a list of all people who have access to their system. The owner confirms or removes each person. Access that is not confirmed is removed at the end of the month.</p>
+
+<h2>Emergency access</h2>
+<p>Sometimes a problem cannot wait for two approvals, for example when a customer is affected and the usual expert is not available. In this case, the Security team can give emergency access for up to {{ access_requests.emergency_access_up_to }}.</p>
+<ol>
+<li>Write to {{ security_policy.contact }} and describe the problem.</li>
+<li>Security gives the access and records the reason.</li>
+<li>After the emergency, the owner of the system checks what was done.</li>
+</ol>
+<p>Emergency access is not a shortcut for requests that were sent too late.</p>
+
+<h2>Access for people outside the company</h2>
+<p>Freelancers and suppliers need a contact person at Brackenlane, who sends the request for them. Their access always has an end date, which cannot be later than the end of the contract. They sign a confidentiality agreement before they receive access.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>My manager is on vacation. Who can approve my request?</h3>
+<p>The deputy whom your manager has entered in the HR portal. If there is no deputy, the head of department approves.</p>
+<h3>Why was my request declined?</h3>
+<p>The portal shows the reason. In most cases the described reason was not clear, or a lower access level would be enough. You can send a new request.</p>
+<h3>Can I use the account of a colleague for a moment?</h3>
+<p>No. We must be able to see who changed what. Request access or ask your colleague to do the task.</p>
+
+<h2>Contact</h2>
+<p>Questions about a request are answered directly in the IT portal. Questions about this guide go to {{ doc.author }}, head of IT.</p>

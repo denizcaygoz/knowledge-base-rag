@@ -1,0 +1,77 @@
+<h2>About this handbook</h2>
+<p>This handbook describes how we work together at Brackenlane. It gives an overview for every employee in Berlin and Lisbon, from the first day to the last. It does not repeat every rule. Where a separate policy exists, that policy has the exact rules and takes precedence over this handbook.</p>
+<p>The People team maintains the handbook and reviews it once a year. If something is unclear or seems wrong, write to people@brackenlane.example. Suggestions are welcome from everyone, not only from managers.</p>
+
+<h2>Our company</h2>
+<p>Brackenlane was founded in Berlin and opened its second office in Lisbon a few years later. Today about {{ handbook.employees }} people work here. Our product watches the APIs of our customers and alerts their teams when something breaks. Customers rely on us at the moment when things go wrong for them, so we value calm, clear and honest communication.</p>
+<p>The company is organised in departments. Each department has a head who is responsible for goals, budget and people decisions. Your manager is your first contact for daily questions. The People team helps with everything that concerns your employment.</p>
+
+<h2>Working hours</h2>
+<h3>Weekly hours and core hours</h3>
+<p>A full-time week has {{ handbook.weekly_hours }} hours, usually spread over Monday to Friday. You decide with your team when you start and finish. Everyone is available during the core hours from {{ core_hours.start }} to {{ core_hours.end }} local time, so that teams in both offices can meet and get answers on the same day. Core hours apply in the office and when you work remotely.</p>
+<p>Berlin is one hour ahead of Lisbon. Please choose meeting times that fall into the core hours of everyone who takes part.</p>
+<h3>Overtime</h3>
+<p>Overtime should be the exception. It is agreed with your manager before it happens and recorded in the HR portal. Overtime is compensated with time off, which is taken within {{ handbook.overtime_time_off_within }}. It is not paid out. If a team needs overtime again and again, the head of department looks at the workload together with the People team.</p>
+<h3>Part-time work</h3>
+<p>You can ask to reduce your hours for a fixed period or permanently. Talk to your manager first and then submit the request in the HR portal. We agree to requests whenever the work of the team allows it, and we explain our reasons in writing if it does not.</p>
+
+<h2>Pay</h2>
+<p>Salaries are paid on the {{ handbook.salary_day }} of each month. If this day falls on a weekend or a public holiday, payment is made on the last working day before it. Your payslip is available in the HR portal {{ handbook.payslip_available }} before payment.</p>
+<p>Changes to your bank details must reach the People team by the {{ handbook.bank_details_deadline }} of the month to take effect in the same month. Additional payments appear as separate items on the payslip. If you believe that a payslip is wrong, tell the People team within {{ handbook.report_wrong_payslip_within }}.</p>
+<p>Your own salary is confidential information of the company, but nobody will stop you from talking about your own pay. Questions about your salary go to your manager or to the People team.</p>
+
+<h2>Benefits</h2>
+<p>Benefits apply from the first day of employment unless a policy says otherwise. Employees on fixed-term contracts receive the same benefits as permanent employees. Working students receive vacation and the learning budget in proportion to their contracted hours. All other benefits are the same for them.</p>
+{{ table(["Benefit", "What you get"], [
+  ["Learning budget", handbook.learning_budget_per_year ~ " per calendar year for courses, books and conferences"],
+  ["Mobility allowance", handbook.mobility_allowance_per_month ~ " per month for public transport or a bicycle"],
+  ["Home office", "A one-time budget for equipment, see the Remote Work Policy"],
+  ["Vacation and special leave", "See the vacation policy for your year"],
+  ["Sick pay", "See the Sick Leave Policy"],
+  ["Parental leave", "See the Parental Leave Policy"],
+  ["Referral bonus", referral.bonus ~ " when a person you recommended is hired and completes probation"],
+]) }}
+<h3>Learning budget</h3>
+<p>You decide with your manager how to use the learning budget. It covers course fees, exam fees, books and conference tickets. Travel to a conference is booked as a business trip and does not reduce the budget. Unused budget is not carried over to the next year.</p>
+<h3>Referral bonus</h3>
+<p>If you know somebody who would fit in well, send the person's name and the role to the People team before the person applies. The bonus is paid with the salary after the new colleague has completed probation. People who decide about the hiring for a role cannot receive the bonus for that role.</p>
+
+<h2>Time off and absence</h2>
+<p>Vacation is planned in the HR portal. How many days you have depends on your office and is set out in the {{ ref("HR-003") }}. If you are ill, tell your manager in the morning and follow the {{ ref("HR-005") }}. If you are expecting a child, the {{ ref("HR-006") }} explains your options in both countries.</p>
+<p>Public holidays follow the calendar of the office named in your contract. If you work from the other office for a while, your own calendar still applies.</p>
+
+<h2>How we treat each other</h2>
+<h3>Respect</h3>
+<p>We expect respectful behaviour from everyone, in the office, online and at company events. Discrimination, harassment and bullying have no place here. This applies between colleagues and also in contact with candidates, customers and suppliers.</p>
+<h3>Gifts and conflicts of interest</h3>
+<p>You may accept small gifts from business partners up to a value of {{ handbook.gift_limit }}. Decline anything above this value politely, or hand it to the People team, who will donate it. Never accept money. Tell your manager if you have a private interest in a decision, for example because a relative works for a supplier.</p>
+<h3>Side jobs</h3>
+<p>A side job is possible if it does not compete with Brackenlane and does not affect your work. Tell the People team before you start. We answer in writing.</p>
+<h3>Raising a concern</h3>
+<p>If you see something that is wrong, speak up. You can talk to your manager, to the People team or to the head of any department. You can also use the anonymous form in the HR portal. Nobody is treated worse because of a concern raised in good faith. The People team confirms that it has received a concern and explains the next steps.</p>
+
+<h2>Performance and development</h2>
+<p>You and your manager talk regularly about goals, results and development. Formal reviews take place twice a year and are described in the {{ ref("HR-008") }}. You do not need to wait for a review to ask for feedback.</p>
+
+<h2>Security and equipment</h2>
+<p>Every employee helps to protect the data of our customers. Read the {{ ref("SEC-001") }} in your first week and complete the security training as described in the {{ ref("HR-007") }}. Equipment that you receive from IT remains the property of the company and is returned when you leave.</p>
+
+<h2>Starting and leaving</h2>
+<h3>Probation</h3>
+<p>Your employment starts with a probation period. It lasts {{ probation.berlin }} in Berlin and {{ probation.lisbon }} in Lisbon. During this time you and your manager check whether the role is right for you.</p>
+<h3>Notice periods</h3>
+<p>After probation, the notice period for both sides depends on the office named in your contract.</p>
+{{ table(["Office", "Probation", "Notice period after probation"], [
+  ["Berlin", probation.berlin, handbook.notice_berlin],
+  ["Lisbon", probation.lisbon, handbook.notice_lisbon],
+]) }}
+<h3>Your last weeks</h3>
+<p>Give notice in writing to the People team and tell your manager. We plan the handover together, invite you to an exit interview and prepare your reference letter. On your last working day, return your laptop, headset and docking station to IT and your keys and badge to the reception. Your accounts are closed at the end of that day.</p>
+
+<h2>Contacts</h2>
+{{ table(["Topic", "Contact"], [
+  ["Contract, pay, benefits, absence", "people@brackenlane.example"],
+  ["Laptop, software, accounts", "IT portal"],
+  ["Expenses and travel", "finance@brackenlane.example"],
+  ["Security concerns", security_policy.contact],
+]) }}

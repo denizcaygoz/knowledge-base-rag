@@ -1,0 +1,71 @@
+<h2>Purpose and scope</h2>
+<p>This policy sets out how business trips are planned, booked and reimbursed. It replaces the {{ ref("FIN-001") }}. The limits are higher, trips are booked in the new travel tool and expense reports are due earlier. For trips that began before this policy took effect, the previous policy applies.</p>
+<p>The policy applies to all employees in both offices. Candidates who travel to an interview follow the same limits. Recruiters book for them.</p>
+
+<h2>Planning and approval</h2>
+<h3>Online or in person</h3>
+<p>Check first whether an online meeting is enough. Travel makes sense for visits to customers, workshops and team weeks. Combine several appointments in the same city into one trip if you can.</p>
+<h3>Who approves a trip</h3>
+<p>Your manager approves every trip in the travel tool. Trips that cost more than {{ travel_2026.approval_needed_above }} in total need approval from the head of department before booking. The total includes transport, hotel, meals and conference fees.</p>
+{{ table(["Total cost of the trip", "Approval"], [
+  ["Up to " ~ travel_2026.approval_needed_above, "Manager"],
+  ["More than " ~ travel_2026.approval_needed_above, "Manager and head of department"],
+]) }}
+
+<h2>Booking</h2>
+<p>Flights, trains and hotels are booked in the travel tool. Trips should be booked at least {{ travel_2026.book_in_advance }} in advance. Bookings outside the tool are reimbursed only if the tool did not offer a suitable option. Attach a screenshot as proof.</p>
+<h3>Trains and flights</h3>
+<ul>
+<li>Trains are preferred for journeys of less than {{ travel_2026.train_preferred_below }}.</li>
+<li>Second class is standard. First class is allowed if it costs less than a flexible ticket in second class.</li>
+<li>Flights are booked in economy class, regardless of the length of the flight.</li>
+</ul>
+<h3>Cars and taxis</h3>
+<p>Public transport is the first choice. If you use your own car, the company pays {{ travel_2026.mileage_per_km }} per kilometre. A rental car makes sense if several people travel together or if the destination has no station. Taxis are allowed late in the evening, with heavy luggage or if you do not feel safe.</p>
+<h3>Private accommodation</h3>
+<p>Private accommodation can be booked if it costs less than the hotel limit for the city. Employees who stay with friends or family can claim {{ travel_2026.private_stay_per_night }} per night for a small gift. No receipt is needed for this amount.</p>
+
+<h2>Hotel and meal limits</h2>
+<p>The table shows the highest amounts that are reimbursed. Hotel limits apply per night, include taxes and exclude breakfast. Meal limits apply per full day.</p>
+{{ table(["City", "Hotel per night", "Meals per day"], rows(travel_2026.limits)) }}
+<p>If breakfast is included in the room price, the meal limit for that day is reduced by {{ travel_2026.breakfast_deduction }}. On the day of departure and the day of return, half of the meal limit applies. If both rules apply, the reduction for breakfast is made first.</p>
+<h3>Exceptions</h3>
+<p>If no hotel is available within the limit, for example during a trade fair, the head of department can approve up to {{ travel_2026.exception_up_to }} above the limit. The approval must be attached to the expense report. Costs above an approved amount are paid by the employee.</p>
+
+<h2>Meals with customers</h2>
+<p>You may invite customers for a meal that costs up to {{ travel_2026.client_meal_per_person }} per person, including drinks. The limit for your own meals does not apply to this meal. Write the names of the guests, their company and the reason in the expense tool. Meals among colleagues are not customer meals, even if you talk about work.</p>
+
+<h2>What is not reimbursed</h2>
+<ul>
+<li>fines, for example for parking or speeding</li>
+<li>minibar, films and other private entertainment</li>
+<li>costs of people who travel with you privately</li>
+<li>upgrades and memberships in bonus programs</li>
+<li>lost private belongings</li>
+</ul>
+
+<h2>Expense reports</h2>
+<h3>How to submit</h3>
+<ol>
+<li>Take a photo of every receipt in the expense tool on the day of payment.</li>
+<li>Choose the trip to which the receipt belongs. The tool checks the limits.</li>
+<li>Submit the report when the trip has ended. Your manager approves it in the tool.</li>
+<li>Finance pays approved reports with the next salary.</li>
+</ol>
+<h3>Deadlines</h3>
+<p>Expense reports are submitted within {{ travel_2026.report_within }} after the trip. Reports submitted later than {{ travel_2026.no_refund_after }} after the trip are not reimbursed. In between, a report is accepted with a short explanation.</p>
+<h3>Missing receipts and other currencies</h3>
+<p>If a receipt is missing, write down what you paid for and why the receipt is missing. This is accepted for small amounts. The tool converts other currencies automatically with the rate on the day of payment.</p>
+
+<h2>Private days before or after a trip</h2>
+<p>You may add private days. The company pays what the business trip alone would have cost. The travel tool shows a comparison price, which you save before you book. Private days in another country are vacation and not remote work.</p>
+
+<h2>Safety and insurance</h2>
+<p>All employees are covered by our travel insurance. The card is available in the travel tool. In an emergency, contact the insurance first and then your manager. Check the official travel advice before you book a trip outside the European Union.</p>
+<p>Take only the devices you need. If a laptop or phone is lost or stolen on a trip, follow the {{ ref("SEC-001") }}.</p>
+
+<h2>Travelling in a climate-friendly way</h2>
+<p>We measure the emissions of our business trips once a year. You can help by taking the train, by staying longer instead of travelling twice and by choosing hotels near the place of the meeting.</p>
+
+<h2>Questions</h2>
+<p>Questions go to finance@brackenlane.example. If you are not sure whether something will be paid, ask before the trip and not afterwards.</p>

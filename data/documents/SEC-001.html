@@ -1,0 +1,63 @@
+<h2>Purpose</h2>
+<p>Our customers trust us with information about their systems. A careless moment can harm them and us. This policy sets out the basic security rules for everyone who works for Brackenlane. It applies in the office, at home and on the road.</p>
+<p>The Security team maintains the policy. More detailed rules are in the {{ ref("SEC-002") }} and in the {{ ref("SEC-003") }}.</p>
+
+<h2>Responsibilities</h2>
+{{ table(["Who", "Responsibility"], [
+  ["Every employee", "Follows the rules, completes the training and reports problems quickly"],
+  ["Managers", "Make sure that the team knows the rules and has time for the training"],
+  ["Owners of systems", "Decide who has access and check it regularly"],
+  ["IT", "Manages devices, accounts and updates"],
+  ["Security", "Sets the rules, advises teams and leads the response to security incidents"],
+]) }}
+
+<h2>Devices</h2>
+{% include "_laptop_security.html" %}
+<p>Company phones follow the same rules. A private phone may be used only for email and chat and only with the company profile, as described in the {{ ref("IT-001") }}. If a device behaves strangely, for example if it becomes very slow or shows unknown windows, disconnect it from the network and contact Security. Do not try to repair it yourself.</p>
+
+<h2>Networks</h2>
+<p>At home and in the office, you can work normally. In public networks, such as hotels, trains and cafés, switch on the company VPN before you open any company system. A VPN is an encrypted connection to our network. If the VPN does not work, use the hotspot of your phone instead.</p>
+
+<h2>Email and messages</h2>
+<h3>Phishing</h3>
+<p>Phishing messages try to trick you into giving away a password or opening a dangerous file. They often create pressure, for example with a deadline or a message that seems to come from the CEO. Take a moment before you click.</p>
+<ul>
+<li>Check the full address of the sender, not only the name.</li>
+<li>Do not open attachments that you did not expect.</li>
+<li>Do not enter your password on a page that you reached through a link in an email.</li>
+<li>If a colleague asks for something unusual, call them and ask.</li>
+</ul>
+<p>Use the "Report" button in the email program for suspicious messages. It is fine to report a message that turns out to be harmless.</p>
+<h3>Sending information</h3>
+<p>Check the recipients before you send a message. Share files as links with limited access and not as attachments. Never send passwords or API keys by email or chat.</p>
+
+<h2>Reporting security incidents</h2>
+<p>A security incident is any event that could harm the confidentiality, correctness or availability of our data. Examples are a click on a phishing link, an email to the wrong person, an unknown USB drive in the office or a stranger without a badge.</p>
+<p>Report incidents to {{ security_policy.contact }} on the {{ security_policy.report_other_incidents }}. Two cases are more urgent: a lost or stolen device, see the section about devices, and a password or API key that has become known to others, which is reported at once. Describe what happened and when. Do not delete anything, because the traces help us.</p>
+<p>Nobody is punished for a mistake that is reported quickly and honestly. Hiding a mistake is a serious violation.</p>
+{{ table(["Event", "Report to Security"], [
+  ["Lost or stolen device", "Immediately, at the latest within " ~ laptop_security.report_loss_within],
+  ["Password or API key that has become known", "At once"],
+  ["All other security incidents", "On the " ~ security_policy.report_other_incidents],
+]) }}
+
+<h2>Offices and visitors</h2>
+<p>Wear your badge where people can see it. Do not hold the door open for people you do not know. Ask them politely whom they are visiting and bring them to the reception.</p>
+<p>Visitors sign in at the reception, wear a visitor badge and are accompanied at all times. The badge is returned on the {{ security_policy.visitor_badge_return }}. Customer data must not be visible on screens or whiteboards while visitors are in the room.</p>
+<h3>Clear desk</h3>
+<p>Lock away confidential papers when you leave your desk for a longer time. Clean the whiteboard after a meeting. Put papers with confidential information into the locked bins and not into the normal waste paper.</p>
+
+<h2>Working with suppliers</h2>
+<p>Before a supplier receives company data, the Security team checks how the supplier protects it. Plan enough time for this check. The contract must contain a duty to report security incidents to us.</p>
+
+<h2>Training</h2>
+<p>New employees complete the security training shortly after they start. Everyone repeats it every {{ security_policy.training_every }}. From time to time, the Security team sends harmless phishing messages as an exercise. The results are used only to improve the training. They are not reported to managers with names.</p>
+
+<h2>Exceptions</h2>
+<p>If you cannot follow a rule for a good reason, ask the Security team for an exception before you act. Exceptions are given in writing, for a limited time and for a specific case.</p>
+
+<h2>Violations</h2>
+<p>If somebody ignores the rules repeatedly or on purpose, the manager and the People team are informed. The reaction depends on the seriousness of the case and the local law.</p>
+
+<h2>Contact</h2>
+<p>You reach the Security team at {{ security_policy.contact }}. {{ doc.author }} leads the team. In urgent cases, use the red button in the company chat, which calls the person on duty at any time of the day.</p>

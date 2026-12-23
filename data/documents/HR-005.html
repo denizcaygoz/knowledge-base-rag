@@ -1,0 +1,57 @@
+<h2>Purpose</h2>
+<p>When you are ill, your only task is to get well. This policy explains how to report an illness, when you need a medical certificate and how your pay continues. Some rules differ between Berlin and Lisbon because the two countries have different systems. The office named in your contract decides which rules apply to you.</p>
+
+<h2>Reporting an illness</h2>
+<p>Tell your manager before {{ sick_leave.report_before }} local time on the first day of your absence. A short message by chat, email or phone is enough. Say how long you expect to be away, if you know it. You do not have to say what illness you have, and your manager will not ask.</p>
+<p>Then enter the absence in the HR portal, or ask your manager to do it for you. Tell your manager again if you need to stay at home longer than expected.</p>
+<h3>If you become ill during the day</h3>
+<p>Tell your manager and stop working. The day counts as a normal working day and not as a sick day.</p>
+
+<h2>Medical certificates</h2>
+<h3>Berlin</h3>
+<p>You need a medical certificate if your illness lasts longer than {{ sick_leave.berlin_certificate_after }}. Weekend days count. Your doctor sends the certificate to your health insurance, and the People team retrieves it there. If you have private health insurance or see a doctor abroad, upload the certificate in the HR portal.</p>
+<h3>Lisbon</h3>
+<p>You need a medical certificate from the {{ sick_leave.lisbon_certificate_from }} of your illness. For short illnesses you can use a self-declaration from the national health service instead. It covers up to {{ sick_leave.lisbon_self_declaration_up_to }} and can be used {{ sick_leave.lisbon_self_declarations_per_year }} times per calendar year. Upload the certificate or the self-declaration in the HR portal.</p>
+{{ table(["Rule", "Berlin", "Lisbon"], [
+  ["Certificate needed", "If the illness lasts longer than " ~ sick_leave.berlin_certificate_after, "From the " ~ sick_leave.lisbon_certificate_from],
+  ["Self-declaration", "Not needed", "Up to " ~ sick_leave.lisbon_self_declaration_up_to ~ ", " ~ sick_leave.lisbon_self_declarations_per_year ~ " times per calendar year"],
+  ["Full pay", "Up to " ~ sick_leave.berlin_full_pay ~ " per illness", "Up to " ~ sick_leave.lisbon_full_pay ~ " per calendar year"],
+]) }}
+
+<h2>Pay during illness</h2>
+<h3>Berlin</h3>
+<p>The company continues to pay your full salary for up to {{ sick_leave.berlin_full_pay }} per illness. If you are ill for longer, your health insurance pays sickness benefit. The People team contacts you before this happens and helps you with the forms.</p>
+<h3>Lisbon</h3>
+<p>Social security pays sickness benefit, which is lower than your salary. The company adds the difference, so that you receive your full net salary for up to {{ sick_leave.lisbon_full_pay }} per calendar year. After that, you receive only the benefit from social security.</p>
+
+<h2>When your child is ill</h2>
+<p>You can stay at home to care for a sick child under the age of twelve. Tell your manager in the same way as for your own illness and upload the certificate from the doctor.</p>
+{{ table(["Office", "Days per child and calendar year"], [
+  ["Berlin", sick_leave.berlin_child_sick_days],
+  ["Lisbon", sick_leave.lisbon_child_sick_days],
+]) }}
+<p>During these days, the public insurance in each country pays a benefit. The People team explains how to apply for it. If a sick child is sleeping and you want to work for a few hours, you may do so, but nobody will ask you to.</p>
+
+<h2>Doctor's appointments</h2>
+<p>Try to book appointments outside the core hours. If this is not possible, tell your manager when you will be away. You do not need to make up the time for appointments that are medically necessary.</p>
+
+<h2>Long illnesses and returning to work</h2>
+<h3>Return talk</h3>
+<p>If you have been ill for more than {{ sick_leave.return_talk_after }} within twelve months, the People team invites you to a return talk. The talk is voluntary. It is about what the company can change to help you stay healthy, for example different tasks, equipment or working hours. You may bring a person you trust. The content is not shared with your manager without your consent.</p>
+<h3>Phased return</h3>
+<p>After a long illness, you can return step by step with fewer hours per day. Your doctor suggests a plan, and the People team agrees on it with you and your manager. A phased return lasts up to {{ sick_leave.phased_return_up_to }}. It can be extended if your doctor recommends it.</p>
+
+<h2>Illness and vacation</h2>
+<p>If you fall ill during your vacation, you can get the days back with a medical certificate. The vacation policy describes how this works. If you are ill before a planned vacation, talk to your manager about new dates.</p>
+
+<h2>Staying at home without being ill</h2>
+<p>If you have a mild cold and feel able to work, please work remotely so that you do not infect others. Your manager will accept this, even if you have already used your remote days for the week.</p>
+
+<h2>Privacy</h2>
+<p>Information about your health is confidential. Your manager sees only the dates of your absence. Certificates are visible only to the People team and are deleted when they are no longer needed. Please do not send certificates to your manager or to a group chat.</p>
+
+<h2>Misuse</h2>
+<p>We trust our employees. If there are clear signs that somebody reports an illness without being ill, the People team talks to the person first. We ask managers not to investigate on their own.</p>
+
+<h2>Contacts</h2>
+<p>Questions about certificates, pay and returning to work go to people@brackenlane.example. Messages to this address are read only by the People team.</p>
