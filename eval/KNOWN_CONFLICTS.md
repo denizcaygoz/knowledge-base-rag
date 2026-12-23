@@ -3,7 +3,7 @@
 **Never index this file or its Turkish copy in `tr_docs/`.** It explains which problems were placed in the dataset on purpose, so it
 would give the system the answers.
 
-Each entry becomes one or more test questions in Phase 4. Values marked "Phase 4" are still open.
+Each entry becomes one or more test questions. The exact values are in `data/facts.toml`.
 
 | ID | Type | Documents |
 |---|---|---|
@@ -34,6 +34,8 @@ Each entry becomes one or more test questions in Phase 4. Values marked "Phase 4
 - **Expected:** give both values with their locations, or ask which office applies. A single number
   without a location is wrong.
 - Lisbon is 25 and not 26, so a wrong answer shows whether the system used the old policy.
+- HR-003 also has a transition rule: days left over from 2025 follow the old policy (up to 8 days,
+  until 30 June 2026), while all later years allow 5 days until 31 March.
 
 ### K-03: Home office budget
 
@@ -51,7 +53,8 @@ Each entry becomes one or more test questions in Phase 4. Values marked "Phase 4
 
 ### K-05: On-call rotation and on-call pay
 
-- ENG-105 describes the rotation. HR-101 contains the pay (amount: Phase 4).
+- ENG-105 describes the rotation. HR-101 contains the pay: €350 per week for the primary engineer,
+  €175 for the secondary.
 - ENG-105 says only that the People team handles on-call pay.
 - **Expected:** a Software Engineer learns about the rotation and is told that the amount is not in
   the available documents. An HR user learns the amount but not the rotation details.
@@ -81,7 +84,9 @@ Each entry becomes one or more test questions in Phase 4. Values marked "Phase 4
 
 ### K-10: Outdated travel limits
 
-- FIN-001 (superseded) and FIN-002 (active) have different hotel and meal limits (amounts: Phase 4).
+- FIN-001 (superseded) and FIN-002 (active) have different hotel and meal limits for every city.
+  Example, one night in Lisbon: €100 in FIN-001, €120 in FIN-002. The old limit for Berlin is also
+  €120, so a value taken from the wrong row can look right.
 - **Expected:** use FIN-002.
 
 ### K-11: Customer logs and AI assistants

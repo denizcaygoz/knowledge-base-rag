@@ -1,0 +1,568 @@
+# Single source of truth for every number, date and limit in the PDFs. Everything here is fictional.
+#
+# The document texts take their values from this file. "documents" lists the PDFs in which every
+# value of a section must be readable. Never index this file.
+#
+# Some sections disagree with each other on purpose. eval/KNOWN_CONFLICTS.md explains which and why.
+
+# ---------------------------------------------------------------------------------------------
+# Facts that several documents share
+# ---------------------------------------------------------------------------------------------
+
+[core_hours]
+documents = ["HR-001", "HR-004"]
+start = "10:00"
+end = "15:00"
+
+[probation]
+documents = ["HR-001", "HR-007"]
+berlin = "6 months"
+lisbon = "3 months"
+
+[referral]
+documents = ["HR-001", "HR-104"]
+bonus = "€2,000"
+
+[rating_scale]
+documents = ["HR-008", "HR-102"]
+names = [
+    "1 - Below expectations",
+    "2 - Partly meets expectations",
+    "3 - Meets expectations",
+    "4 - Exceeds expectations",
+    "5 - Outstanding",
+]
+
+# The same passage appears word for word in both documents.
+[laptop_security]
+documents = ["IT-001", "SEC-001"]
+auto_lock = "5 minutes"
+report_loss_within = "2 hours"
+install_updates_within = "7 days"
+install_critical_updates_within = "48 hours"
+
+[mfa]
+documents = ["HR-007", "SEC-002"]
+allowed = ["hardware key", "authenticator app"]
+
+[incident]
+documents = ["ENG-104", "ENG-106"]
+id = "INC-2026-014"
+
+[database_version]
+documents = ["ENG-101", "ENG-102", "ENG-107"]
+name = "PostgreSQL 17"
+
+# ---------------------------------------------------------------------------------------------
+# People
+# ---------------------------------------------------------------------------------------------
+
+[handbook]
+documents = ["HR-001"]
+# Written as "about 180". The hiring plan has the exact numbers.
+employees = 180
+weekly_hours = 40
+salary_day = "25th"
+bank_details_deadline = "10th"
+payslip_available = "2 working days"
+report_wrong_payslip_within = "60 days"
+overtime_time_off_within = "3 months"
+learning_budget_per_year = "€1,200"
+mobility_allowance_per_month = "€49"
+gift_limit = "€50"
+notice_berlin = "3 months"
+notice_lisbon = "60 days"
+
+[vacation_2024]
+documents = ["HR-002"]
+days = 26
+carry_over_days = 8
+carry_over_until = "30 June"
+request_short_absence = "1 week"
+request_long_absence = "4 weeks"
+manager_answers_within = "10 working days"
+
+[vacation_2026]
+documents = ["HR-003"]
+days_berlin = 28
+days_lisbon = 25
+carry_over_days = 5
+carry_over_until = "31 March"
+request_short_absence = "2 weeks"
+request_long_absence = "6 weeks"
+long_absence_starts_after = "5 consecutive days"
+manager_answers_within = "5 working days"
+earned_only_during_first = "3 months"
+company_holidays = ["24 December", "31 December"]
+special_leave_wedding = "2 days"
+special_leave_bereavement = "3 days"
+unpaid_leave_per_year = "20 working days"
+# Days left over from 2025 still follow the 2024 policy.
+transition_days_from_2025 = 8
+transition_until = "30 June 2026"
+
+[remote_work]
+documents = ["HR-004"]
+days_per_week = 3
+office_only_first = "2 weeks"
+more_remote_days_for_at_most = "3 months"
+eu_days_per_year = "20 working days"
+eu_request_before_departure = "4 weeks"
+home_office_budget = "€500"
+claim_within = "12 months"
+
+[onboarding]
+documents = ["HR-007"]
+home_office_budget = "€400"
+first_day_start = "09:30"
+buddy_duration = "8 weeks"
+feedback_talks = ["2 weeks", "2 months"]
+security_training_within = "10 working days"
+data_protection_training_within = "30 days"
+code_of_conduct_training_within = "30 days"
+
+[sick_leave]
+documents = ["HR-005"]
+report_before = "09:30"
+berlin_certificate_after = "3 calendar days"
+berlin_full_pay = "6 weeks"
+berlin_child_sick_days = "15 working days"
+lisbon_certificate_from = "first day"
+lisbon_self_declaration_up_to = "3 days"
+lisbon_self_declarations_per_year = 2
+lisbon_full_pay = "30 calendar days"
+lisbon_child_sick_days = "30 calendar days"
+return_talk_after = "6 weeks"
+phased_return_up_to = "8 weeks"
+
+[parental_leave]
+documents = ["HR-006"]
+notice_berlin = "7 weeks"
+notice_lisbon = "30 days"
+second_parent_paid_leave = "4 weeks"
+second_parent_leave_within = "6 months"
+return_talk_before_return = "8 weeks"
+part_time_hours_from = 15
+part_time_hours_to = 32
+phased_return_duration = "4 weeks"
+phased_return_working_time = "80%"
+
+[performance_review]
+documents = ["HR-008"]
+mid_year = "June"
+year_end = "November"
+self_assessment_time = "10 working days"
+peer_feedback_from = 3
+peer_feedback_to = 5
+second_review_request_within = "10 working days"
+goals_from = 3
+goals_to = 5
+
+# ---------------------------------------------------------------------------------------------
+# People, visible to HR only
+# ---------------------------------------------------------------------------------------------
+
+# Annual gross base salary in euros, as [lowest, highest].
+[salary_bands]
+documents = ["HR-101"]
+levels = ["L1 Junior", "L2 Professional", "L3 Senior", "L4 Lead"]
+
+[salary_bands.berlin]
+"Engineering" = [[52000, 60000], [62000, 74000], [76000, 92000], [94000, 112000]]
+"Product" = [[48000, 56000], [58000, 69000], [71000, 85000], [87000, 103000]]
+"IT & Security" = [[46000, 54000], [55000, 66000], [68000, 82000], [84000, 100000]]
+"Customer Support" = [[36000, 42000], [43000, 51000], [52000, 61000], [62000, 73000]]
+"Sales" = [[40000, 47000], [48000, 58000], [60000, 72000], [74000, 88000]]
+"People & Finance" = [[42000, 49000], [50000, 60000], [62000, 75000], [77000, 92000]]
+
+[salary_bands.lisbon]
+"Engineering" = [[36000, 42000], [43000, 52000], [53000, 64000], [66000, 78000]]
+"Product" = [[33000, 39000], [40000, 48000], [49000, 59000], [61000, 72000]]
+"IT & Security" = [[32000, 37000], [38000, 46000], [47000, 57000], [58000, 70000]]
+"Customer Support" = [[24000, 28000], [29000, 35000], [36000, 42000], [43000, 51000]]
+"Sales" = [[27000, 32000], [33000, 40000], [41000, 50000], [51000, 61000]]
+"People & Finance" = [[29000, 34000], [35000, 42000], [43000, 52000], [54000, 64000]]
+
+[on_call_pay]
+documents = ["HR-101"]
+primary_per_week = "€350"
+secondary_per_week = "€175"
+public_holiday_per_day = "€60"
+paid_with = "the salary of the following month"
+
+[compensation_review]
+documents = ["HR-102"]
+budget_2026 = "3.5%"
+proposals_from = "1 February"
+proposals_until = "20 February"
+calibration = "first two weeks of March"
+effective = "1 April"
+off_cycle_month = "October"
+# One entry for each rating from 1 to 5.
+recommended_increase = ["0%", "0% to 1%", "2% to 3%", "3% to 5%", "5% to 7%"]
+department_head_approves_up_to = "5%"
+head_of_finance_approves_up_to = "10%"
+
+[disciplinary]
+documents = ["HR-103"]
+investigation_within = "10 working days"
+hearing_notice = "5 working days"
+first_warning_on_file = "12 months"
+final_warning_on_file = "24 months"
+appeal_within = "10 working days"
+appeal_decided_within = "15 working days"
+paid_suspension_up_to = "10 working days"
+
+[hiring_plan]
+documents = ["HR-104"]
+headcount_start = 177
+headcount_mid_year = 180
+headcount_end = 191
+new_roles = 14
+days_to_fill_a_role = 45
+interview_stages = 3
+
+[[hiring_plan.roles]]
+team = "Engineering"
+role = "Senior Backend Engineer"
+level = "L3"
+office = "Berlin"
+count = 1
+quarter = "Q2"
+
+[[hiring_plan.roles]]
+team = "Customer Support"
+role = "Support Agent"
+level = "L1"
+office = "Lisbon"
+count = 2
+quarter = "Q2"
+
+[[hiring_plan.roles]]
+team = "Engineering"
+role = "Backend Engineer"
+level = "L2"
+office = "Lisbon"
+count = 2
+quarter = "Q3"
+
+[[hiring_plan.roles]]
+team = "Engineering"
+role = "Site Reliability Engineer"
+level = "L3"
+office = "Berlin"
+count = 2
+quarter = "Q3"
+
+[[hiring_plan.roles]]
+team = "Product"
+role = "Product Designer"
+level = "L2"
+office = "Berlin"
+count = 1
+quarter = "Q3"
+
+[[hiring_plan.roles]]
+team = "Sales"
+role = "Account Executive"
+level = "L2"
+office = "Berlin"
+count = 2
+quarter = "Q3"
+
+[[hiring_plan.roles]]
+team = "Engineering"
+role = "Frontend Engineer"
+level = "L2"
+office = "Lisbon"
+count = 1
+quarter = "Q4"
+
+[[hiring_plan.roles]]
+team = "Customer Support"
+role = "Support Agent"
+level = "L2"
+office = "Berlin"
+count = 1
+quarter = "Q4"
+
+[[hiring_plan.roles]]
+team = "Security"
+role = "Security Engineer"
+level = "L3"
+office = "Berlin"
+count = 1
+quarter = "Q4"
+
+[[hiring_plan.roles]]
+team = "IT"
+role = "IT Support Specialist"
+level = "L1"
+office = "Lisbon"
+count = 1
+quarter = "Q4"
+
+# Recruiting costs in euros, without salaries.
+[hiring_plan.budget]
+"Agency fees" = 70000
+"Job advertisements" = 28000
+"Interview travel" = 14000
+"Referral bonuses" = 14000
+"Total" = 126000
+
+# ---------------------------------------------------------------------------------------------
+# Finance
+# ---------------------------------------------------------------------------------------------
+
+[travel_2024]
+documents = ["FIN-001"]
+book_in_advance = "7 days"
+train_preferred_below = "4 hours"
+approval_needed_above = "€1,000"
+exception_up_to = "10%"
+breakfast_deduction = "€6"
+mileage_per_km = "€0.30"
+report_within = "60 days"
+
+# City = [hotel per night, meals per day]
+[travel_2024.limits]
+"Berlin" = ["€120", "€30"]
+"Lisbon" = ["€100", "€26"]
+"Munich" = ["€130", "€30"]
+"Amsterdam" = ["€150", "€36"]
+"Paris" = ["€160", "€38"]
+"London" = ["€170", "€40"]
+"Other cities in the EU" = ["€95", "€25"]
+"Other cities outside the EU" = ["€155", "€39"]
+
+[travel_2026]
+documents = ["FIN-002"]
+book_in_advance = "14 days"
+train_preferred_below = "5 hours"
+approval_needed_above = "€1,500"
+exception_up_to = "25%"
+breakfast_deduction = "€8"
+mileage_per_km = "€0.35"
+report_within = "30 days"
+no_refund_after = "90 days"
+private_stay_per_night = "€20"
+client_meal_per_person = "€60"
+
+[travel_2026.limits]
+"Berlin" = ["€140", "€35"]
+"Lisbon" = ["€120", "€30"]
+"Munich" = ["€150", "€36"]
+"Amsterdam" = ["€170", "€41"]
+"Paris" = ["€180", "€42"]
+"London" = ["€190", "€45"]
+"Other cities in the EU" = ["€110", "€28"]
+"Other cities outside the EU" = ["€175", "€43"]
+
+# ---------------------------------------------------------------------------------------------
+# IT and Security
+# ---------------------------------------------------------------------------------------------
+
+[it_support]
+documents = ["IT-001"]
+hours = "08:00 to 18:00"
+urgent_answer_within = "1 hour"
+normal_answer_within = "1 working day"
+loan_laptop_within = "1 working day"
+replace_standard_laptop_after = "4 years"
+replace_engineering_laptop_after = "3 years"
+order_special_equipment = "10 working days"
+
+[access_requests]
+documents = ["IT-002"]
+setup_within = "2 working days"
+removed_when_unused_for = "90 days"
+ends_after_team_change = "30 days"
+review_months = ["March", "September"]
+emergency_access_up_to = "24 hours"
+
+# System = [owner, longest duration of access]
+[access_requests.systems]
+"Analytics dashboard" = ["Product", "no limit"]
+"Billing system" = ["Finance", "12 months"]
+"Customer database" = ["Engineering", "30 days"]
+"Source code repository" = ["Engineering", "no limit"]
+"Support ticket system" = ["Customer Support", "no limit"]
+"CRM system" = ["Sales", "12 months"]
+
+[security_policy]
+documents = ["SEC-001"]
+contact = "security@brackenlane.example"
+# Lost devices have a shorter deadline, see laptop_security.
+report_other_incidents = "same day"
+training_every = "12 months"
+visitor_badge_return = "same day"
+
+[authentication]
+documents = ["SEC-002"]
+minimum_length = "14 characters"
+lockout_after_attempts = 10
+lockout_duration = "30 minutes"
+sign_in_again_after = "12 hours"
+service_account_length = "32 characters"
+service_account_rotation = "180 days"
+temporary_code_valid = "24 hours"
+
+[data_classes]
+documents = ["SEC-003"]
+customer_logs = "Restricted"
+customer_api_keys = "Restricted"
+salary_data = "Confidential"
+policies = "Internal"
+customer_logs_deleted_after = "30 days"
+leaked_key_revoked_within = "1 hour"
+class_review_every = "12 months"
+
+[ai_tools]
+documents = ["SEC-004"]
+public_data = "allowed in approved tools"
+internal_data = "allowed in approved tools"
+confidential_data = "written approval from the Security team"
+restricted_data = "never allowed"
+report_mistake = "same day"
+new_tool_decision_within = "15 working days"
+transcripts_deleted_after = "60 days"
+
+# ---------------------------------------------------------------------------------------------
+# Customer Support
+# ---------------------------------------------------------------------------------------------
+
+# Every table row is [Starter, Business, Enterprise].
+[support]
+documents = ["SUP-001"]
+plans = ["Starter", "Business", "Enterprise"]
+starter_hours = "09:00 to 17:00"
+missed_targets_reported_after = 3
+availability = ["no commitment", "99.9%", "99.95%"]
+service_credit = ["none", "10%", "15%"]
+credit_request_within = "30 days"
+
+[support.first_response]
+"Severity 1" = ["8 business hours", "1 hour", "15 minutes"]
+"Severity 2" = ["1 business day", "4 hours", "1 hour"]
+"Severity 3" = ["3 business days", "1 business day", "8 business hours"]
+"Severity 4" = ["5 business days", "3 business days", "2 business days"]
+
+[support.update_interval]
+"Severity 1" = ["every business day", "every 2 hours", "every 30 minutes"]
+"Severity 2" = ["every 2 business days", "every 8 hours", "every 2 hours"]
+"Severity 3" = ["weekly", "every 3 business days", "every business day"]
+
+# ---------------------------------------------------------------------------------------------
+# Engineering, visible to Software Engineers only
+# ---------------------------------------------------------------------------------------------
+
+[architecture]
+documents = ["ENG-101"]
+monitored_endpoints = "48,000"
+checks_per_day = "60 million"
+shortest_check_interval = "30 seconds"
+servers_per_service = 3
+data_centers = 2
+queue_keeps_messages_for = "24 hours"
+database_replicas = 2
+full_backup_time = "02:00 UTC"
+backups_kept_for = "35 days"
+check_results_kept_for = "13 months"
+recovery_tests_per_year = 2
+
+# Service = [recovery time objective (RTO), recovery point objective (RPO)]
+[architecture.recovery]
+"Public API" = ["1 hour", "15 minutes"]
+"Check service" = ["2 hours", "1 hour"]
+"Alert service" = ["30 minutes", "5 minutes"]
+"PostgreSQL database" = ["1 hour", "5 minutes"]
+
+[architecture.api_requests_per_minute]
+"Starter" = "60"
+"Business" = "300"
+"Enterprise" = "1,200"
+
+[development_setup]
+documents = ["ENG-102"]
+memory = "16 GB"
+disk = "40 GB"
+setup_time = "25 minutes"
+setup_command = "make bootstrap"
+test_command = "make test"
+local_database_port = 5432
+certificate_valid = "90 days"
+
+[deployment_2025]
+documents = ["ENG-103"]
+reviewers = 1
+rollout = "all production servers at the same time"
+days = "Monday to Friday"
+hours = "09:00 to 17:00"
+watch_after_release = "15 minutes"
+
+[deployment_2026]
+documents = ["ENG-104"]
+reviewers = 2
+stages = ["5%", "25%", "100%"]
+wait_between_stages = "30 minutes"
+wait_for_urgent_fix = "10 minutes"
+error_rate_limit = "1%"
+alert_delay_limit = "60 seconds"
+days = "Monday to Thursday"
+hours = "09:00 to 16:00"
+rollback_finished_within = "10 minutes"
+freeze_from = "18 December 2026"
+freeze_until = "3 January 2027"
+
+[on_call]
+documents = ["ENG-105"]
+handover = "Monday at 10:00"
+engineers_on_call = 2
+acknowledge_within = "15 minutes"
+engineering_manager_after = "30 minutes"
+cto_after = "60 minutes"
+first_status_message_within = "20 minutes"
+incident_report_within = "5 working days"
+new_engineers_join_after = "3 months"
+shadowing = "1 week"
+
+[incident_report]
+documents = ["ENG-106"]
+date = "2026-03-17"
+report_date = "2026-03-24"
+severity = "SEV1"
+faulty_release = "4.18"
+restored_release = "4.17"
+affected_customers = "312"
+delayed_alerts = "1,846"
+longest_delay = "47 minutes"
+minutes_to_cause = "9 minutes"
+minutes_to_rollback = "31 minutes"
+
+# Berlin time
+[incident_report.timeline]
+deployed = "14:05"
+page_sent = "14:08"
+acknowledged = "14:12"
+cause_found = "14:21"
+status_message = "14:24"
+service_restored = "14:52"
+backlog_cleared = "14:58"
+
+# Follow-up action = due date
+[incident_report.actions]
+"Staged rollout for every production release" = "2026-04-15"
+"Mandatory rollback step in the release notes" = "2026-04-15"
+"Update of the on-call procedure" = "2026-04-20"
+"Automatic check of queue settings on staging" = "2026-05-15"
+
+[database_decision]
+documents = ["ENG-107"]
+decision_date = "2025-05-20"
+old_database = "MySQL 8.0"
+size = "1.8 TB"
+effort = "14 person-weeks"
+planned_weekend = "18 and 19 October 2025"
+planned_downtime = "2 hours"
+old_copy_kept_for = "30 days"
+options_compared = 3
