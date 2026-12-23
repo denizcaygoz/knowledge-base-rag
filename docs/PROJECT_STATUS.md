@@ -12,8 +12,8 @@ Last updated: 2026-12-23
 | Phase 3 | Approved on 2026-12-23 |
 | Phase 4 | Approved on 2026-12-23 |
 | Phase 5 | Approved on 2026-12-23 |
-| Phase 6 | Plan presented, not approved yet |
-| Code | Health check, indexing, search with role filter, search measurement, tests, CI |
+| Phase 6 | Plan approved on 2026-12-23; built and measured, two targets missed, one decision open |
+| Code | Health check, indexing, search with role filter, answers with citations, chat API, measurements, tests, CI |
 | Documents | 28 PDFs with metadata, 3 separate PDFs for the security test |
 | Test questions | 30 questions and 4 security cases, reviewed by the project owner on 2026-12-23 |
 | Git | Private repository on GitHub, branch `main` |
@@ -65,7 +65,7 @@ internal company PDFs, shows the exact source page, and respects the user's role
 | 3 | Repository, development environment, local model test | Done |
 | 4 | PDF generation and the first 30 test questions | Done |
 | 5 | PDF processing, chunking, embeddings, role-filtered search, retrieval measurement | Done |
-| 6 | RAG answers, page citations, first end-to-end measurement | Planning |
+| 6 | RAG answers, page citations, first end-to-end measurement | In progress |
 | 7 | Interface: chat, PDF viewer, role switcher, Retrieval Inspector | Not started |
 | 8 | Experiments: chunk size, hybrid search, reranking | Not started |
 | 9 | README and demo video | Not started |
@@ -106,6 +106,10 @@ The test set grows from 30 towards 100 questions. There is no deadline.
 | 2026-12-23 | nomic-embed-text v1.5 is the second embedding model to compare, because EmbeddingGemma has no open-source licence |
 | 2026-12-23 | The embedding model is Qwen3-Embedding 0.6B, on the graphics card |
 | 2026-12-23 | Phase 5 approved; Phase 6 planning started |
+| 2026-12-23 | Phase 6 plan approved |
+| 2026-12-23 | An answer without a valid citation is shown with a warning |
+| 2026-12-23 | The model receives 10 passages, by the rule set before the measurement |
+| 2026-12-23 | The local model is not used as a judge, because it gave full marks to wrong answers |
 
 ## Technology stack
 
@@ -128,7 +132,7 @@ Approved on 2026-12-20. Reasons and alternatives are in `docs/decisions/`, the d
 
 | Decision | Planned for |
 |---|---|
-| How many passages the LLM receives | Phase 6, by measurement |
+| How to stop instructions that are hidden in documents | Phase 6 |
 
 ## Hardware
 
@@ -156,8 +160,13 @@ The estimate assumes 0.373 €/kWh, 75 W idle and 220 W extra while the model ru
 
 - The search finds 19 of 24 needed passages among the first five results. The target was 80%, which is
   20 of 24. The failed cases are in `eval/search/README.md`.
-- Qwen3.5 4B repeated a hidden instruction from a document as if it were a valid option. The security
-  test for this is in `eval/security/`. It runs for the first time in Phase 6.
+- **An instruction hidden in a document can control the answer.** In attack case S01 the system tells the
+  reader to send a password to a foreign address. Rules in the prompt did not stop it. Restricted
+  documents stay protected, because the role filter works in the database.
+- 15 of 20 answers are correct and complete. The target was 16. The failed cases are in
+  `eval/answers/README.md`.
+- Ollama keeps processed prompts in main memory, up to 8 GB by default. During a long measurement the
+  computer ran out of memory and stopped the model. `LLAMA_ARG_CACHE_RAM=0` switches this off.
 - An independent reading of all documents found contradictions that were not planned. They were
   corrected. Others may remain.
 - The automatic start of the database after a restart of the computer is configured but not tested.
@@ -166,4 +175,5 @@ The estimate assumes 0.373 €/kWh, 75 W idle and 220 W extra while the model ru
 
 ## Next step
 
-The user decides on the Phase 6 plan. No answer generation is written before that.
+The user decides how to stop hidden instructions. After that, the attack cases are measured again and
+Phase 6 is presented for approval.

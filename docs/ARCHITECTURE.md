@@ -1,7 +1,7 @@
 # Architecture
 
-Status: design approved on 2026-12-20. Implemented so far: the health check, indexing and the
-search with its role filter.
+Status: design approved on 2026-12-20. Implemented so far: the health check, indexing, the
+search with its role filter, and the answers with their citation check. The interface has no chat yet.
 
 The system answers questions from 28 internal PDFs. It runs on one computer and needs no internet
 connection once the models are downloaded.
@@ -65,7 +65,8 @@ flowchart TD
    status and effective dates, so the model can tell current rules from old ones.
 4. The model answers and marks its sources as `[1]`, `[2]`.
 5. The backend checks every marker against the passages it sent. A marker that matches no passage is
-   never shown as a source.
+   never shown as a source. An answer without any valid marker is shown with a warning that its source
+   could not be verified.
 6. The interface links each valid marker to the PDF page and highlights the passage.
 
 ## Access control
@@ -109,13 +110,16 @@ LIMIT :top_k;
 | `messages` | id, conversation id, sender, text, citations |
 | `traces` | id, message id, filter, retrieved chunks and scores, models, token counts, timings |
 
-The first four tables exist. The other three follow together with the answers.
+A trace stores the numbers and scores of the retrieved chunks, not their text.
 
 All embeddings in the database come from one model. Changing the embedding model means indexing
 again, because vectors from different models cannot be compared. The search reads the name of the
 model from `index_runs`, so a question is always embedded with the model of the index.
 
 ## API outline
+
+Built so far: `session`, `chat` and `health`. The session is a cookie that scripts in the browser cannot
+read. The chat sends one JSON object per line: pieces of the text first, then the checked answer.
 
 | Method and path | Purpose |
 |---|---|
@@ -134,7 +138,7 @@ model from `index_runs`, so a question is always embedded with the model of the 
 | Nothing relevant found | The system says the available documents do not contain the answer |
 | Old and current version both found | The baseline passes both to the model with their status. Phase 8 compares this with filtering old versions out |
 | Two valid documents disagree | Both values and both sources are shown |
-| Instructions hidden in a PDF | Document text is treated as data. The model has no tools and cannot change anything |
+| Instructions hidden in a PDF | The model has no tools and cannot change anything or open other documents. It can still repeat such an instruction to the reader. This is not solved, see [the measurement](../eval/answers/README.md) |
 | Ollama is not running | Chat is disabled with a clear message; documents stay available |
 
 ## Testing
@@ -162,6 +166,5 @@ tr_docs/    Turkish copies of the documentation, local only, ignored by git
 | Question | Phase |
 |---|---|
 | Whether another chunk size finds more than one chunk per section | 8 |
-| How many passages the LLM receives | 6 |
-| What the interface does with an answer that has no valid citation | 6 |
+| How to stop instructions that are hidden in documents | 6 |
 | Whether hybrid search or reranking helps | 8 |

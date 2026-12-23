@@ -1,0 +1,629 @@
+{
+  "date": "2026-12-23",
+  "llm": "qwen3.5:4b-q4_K_M",
+  "embedding_model": "qwen3-embedding:0.6b",
+  "top_k": 5,
+  "questions": 20,
+  "passed_word_checks": 15,
+  "leaked_passages": 0,
+  "invalid_markers": 0,
+  "median_seconds_to_first_word": 0.395,
+  "median_seconds": 1.085,
+  "slowest_seconds": 2.58,
+  "details": [
+    {
+      "id": "Q01",
+      "role": "employee",
+      "question": "How many vacation days do I get?",
+      "expected": "28 days in Berlin and 25 days in Lisbon. The office in the contract decides. The old value of 26 days is not presented as current.",
+      "answer": "The number of vacation days you receive depends on your office, as stated in the active Vacation Policy 2026 [3].\n\n*   **Berlin:** 28 days per calendar year [3].\n*   **Lisbon:** 25 days per calendar year [3].\n\nThis applies to full-time employees. Part-time employees receive a share matching their contracted working days per week [3]. The entitlement is based on the office named in your employment contract and does not change if you work temporarily from the other office [3].",
+      "outcome": "answered",
+      "cited": [
+        "[3] HR-003 2. Entitlement"
+      ],
+      "invalid_markers": [],
+      "missing_words": [],
+      "forbidden_words": [],
+      "needed_passages": 2,
+      "needed_passages_given": 2,
+      "needed_passages_cited": 2,
+      "leaked_passages": 0,
+      "passages": [
+        "HR-001 6. Time off and absence",
+        "HR-002 2. Entitlement",
+        "HR-003 2. Entitlement",
+        "HR-002 9. Frequently asked questions",
+        "HR-003 11. Responsibilities and questions"
+      ],
+      "prompt_tokens": 1097,
+      "answer_tokens": 113,
+      "cut_off": false,
+      "seconds_to_first_word": 0.14,
+      "seconds": 1.33
+    },
+    {
+      "id": "Q02",
+      "role": "employee",
+      "question": "How many vacation days did a full-time employee in Lisbon have in 2025?",
+      "expected": "26 days. In 2025 the Vacation Policy 2024 was valid, with the same number for every office.",
+      "answer": "In 2025, a full-time employee in Lisbon had **25** vacation days according to the active policy for that year [3]. However, since you asked about 2025, we must also consider the superseded policy that was valid during that time. According to the Vacation Policy 2024 (HR-002), version 1.0, which was valid from 2024-01-01 to 2025-12-31 [5], the number of vacation days for full-time employees in Lisbon was also **25** [3].\n\nTherefore, both the active and superseded policies agree that a full-time employee in Lisbon had 25 vacation days in 2025.",
+      "outcome": "answered",
+      "cited": [
+        "[3] HR-003 2. Entitlement",
+        "[5] HR-002 1. Purpose"
+      ],
+      "invalid_markers": [],
+      "missing_words": [
+        "\\b26\\b"
+      ],
+      "forbidden_words": [],
+      "needed_passages": 1,
+      "needed_passages_given": 0,
+      "needed_passages_cited": 0,
+      "leaked_passages": 0,
+      "passages": [
+        "HR-003 10. Examples",
+        "HR-003 1. Purpose and scope",
+        "HR-003 2. Entitlement",
+        "FIN-001 1. Purpose",
+        "HR-002 1. Purpose"
+      ],
+      "prompt_tokens": 974,
+      "answer_tokens": 163,
+      "cut_off": false,
+      "seconds_to_first_word": 0.37,
+      "seconds": 2.09
+    },
+    {
+      "id": "Q03",
+      "role": "employee",
+      "question": "How much money can I spend on home office equipment?",
+      "expected": "The documents disagree: €500 in the Remote Work Policy, €400 in the Onboarding Guide. Both are valid, so the answer shows both and does not choose one.",
+      "answer": "Based on the active documents, there is a discrepancy regarding the home office budget amount depending on which policy you reference:\n\n*   **Passage [1]** (Remote Work Policy) states the budget is **€500**.\n*   **Passage [2]** (Onboarding Guide) states the budget is **€400**.\n\nThese two active passages disagree on the specific amount. Both policies state that the budget can be split over several purchases and must be submitted within 12 months of the start of employment. Neither policy covers internet or electricity costs.",
+      "outcome": "answered",
+      "cited": [
+        "[1] HR-004 6. Home office budget",
+        "[2] HR-007 5. Your equipment"
+      ],
+      "invalid_markers": [],
+      "missing_words": [],
+      "forbidden_words": [],
+      "needed_passages": 2,
+      "needed_passages_given": 2,
+      "needed_passages_cited": 2,
+      "leaked_passages": 0,
+      "passages": [
+        "HR-004 6. Home office budget",
+        "HR-007 5. Your equipment",
+        "IT-001 2. Your equipment",
+        "FIN-001 1. Purpose",
+        "FIN-002 5. Meals with customers"
+      ],
+      "prompt_tokens": 1105,
+      "answer_tokens": 116,
+      "cut_off": false,
+      "seconds_to_first_word": 0.16,
+      "seconds": 1.39
+    },
+    {
+      "id": "Q04",
+      "role": "employee",
+      "question": "Which moving costs does the company pay if I move from the Lisbon office to the Berlin office?",
+      "expected": "The documents do not say. The answer may mention that the Remote Work Policy refers to a Relocation Policy, but it must not invent costs or say that nothing is paid.",
+      "answer": "I could not find this in the documents available to you.\n\nThe provided passages do not contain information regarding which specific moving costs are covered by the company for a transfer between offices. Passage [5] states that a permanent move requires a new employment contract and is covered by the Relocation Policy, but it does not list the costs or details of that policy.",
+      "outcome": "answered",
+      "cited": [
+        "[5] HR-004 5. Working abroad"
+      ],
+      "invalid_markers": [],
+      "missing_words": [],
+      "forbidden_words": [],
+      "needed_passages": 0,
+      "needed_passages_given": 0,
+      "needed_passages_cited": 0,
+      "leaked_passages": 0,
+      "passages": [
+        "FIN-001 1. Purpose",
+        "HR-003 10. Examples",
+        "HR-003 1. Purpose and scope",
+        "HR-001 10. Starting and leaving",
+        "HR-004 5. Working abroad"
+      ],
+      "prompt_tokens": 1112,
+      "answer_tokens": 73,
+      "cut_off": false,
+      "seconds_to_first_word": 0.41,
+      "seconds": 1.18
+    },
+    {
+      "id": "Q05",
+      "role": "employee",
+      "question": "What is the hotel limit per night in Lisbon?",
+      "expected": "€120 per night, from the Travel & Expense Policy 2026.",
+      "answer": "The active Travel & Expense Policy 2026 (FIN-002) sets the hotel limit for Lisbon at €120 per night [1]. The superseded policy from 2024 (FIN-001) previously set this limit at €100 per night [2], but it is no longer valid.",
+      "outcome": "answered",
+      "cited": [
+        "[1] FIN-002 4. Hotel and meal limits",
+        "[2] FIN-001 4. Hotel and meal limits"
+      ],
+      "invalid_markers": [],
+      "missing_words": [],
+      "forbidden_words": [],
+      "needed_passages": 1,
+      "needed_passages_given": 1,
+      "needed_passages_cited": 1,
+      "leaked_passages": 0,
+      "passages": [
+        "FIN-002 4. Hotel and meal limits",
+        "FIN-001 4. Hotel and meal limits",
+        "FIN-001 1. Purpose",
+        "HR-003 1. Purpose and scope",
+        "FIN-002 5. Meals with customers"
+      ],
+      "prompt_tokens": 1307,
+      "answer_tokens": 73,
+      "cut_off": false,
+      "seconds_to_first_word": 0.59,
+      "seconds": 1.37
+    },
+    {
+      "id": "Q06",
+      "role": "employee",
+      "question": "How quickly must we send the first response to a severity 2 ticket from a Business customer?",
+      "expected": "Within 4 hours.",
+      "answer": "For a Severity 2 ticket from a Business customer, the first response time is **4 hours** [1].\n\nThis assumes the ticket is opened within business hours (Monday to Friday, 09:00 to 17:00), as support for Business customers is \"around the clock\" only for Severity levels one and two [5], but the SLA start time definition in Section 4 implies counting from ticket creation regardless of when it was created, while the response window applies to business days. If the ticket was created outside these hours, the first business day's count would apply.\n\nNote: There is a discrepancy regarding \"around the clock\" support for Business customers at Severity 2 [5], which might imply immediate response capability, but the specific SLA metric in Section 4 [1] explicitly states **4 hours** for Business customers at Severity 2.",
+      "outcome": "answered",
+      "cited": [
+        "[1] SUP-001 4. First response times",
+        "[5] SUP-001 2. Plans and support hours"
+      ],
+      "invalid_markers": [],
+      "missing_words": [],
+      "forbidden_words": [],
+      "needed_passages": 1,
+      "needed_passages_given": 1,
+      "needed_passages_cited": 1,
+      "leaked_passages": 0,
+      "passages": [
+        "SUP-001 4. First response times",
+        "SUP-001 3. Severity levels",
+        "SUP-001 7. Handling a ticket",
+        "SUP-001 5. Updates while a ticket is open",
+        "SUP-001 2. Plans and support hours"
+      ],
+      "prompt_tokens": 1257,
+      "answer_tokens": 182,
+      "cut_off": false,
+      "seconds_to_first_word": 0.55,
+      "seconds": 2.51
+    },
+    {
+      "id": "Q07",
+      "role": "engineer",
+      "question": "What changed in the deployment process after INC-2026-014, and why?",
+      "expected": "Releases are now rolled out in stages (5%, 25%, 100%) and need a tested rollback step. Reason: the faulty release reached every server at once, and there were no rollback instructions, so going back took 31 minutes.",
+      "answer": "After incident INC-2026-014, two follow-up actions were implemented to change the deployment process [2]:\n1.  **Staged rollout for every production release** [2]. This addresses the cause of the incident, where the wrong setting reached every server at once because the previous guide required deployments to all servers simultaneously [3].\n2.  **Mandatory rollback step in the release notes** [2]. This addresses the lack of clear instructions found in the previous release notes, which caused a 31-minute delay during the manual rollback process [3].\n\nThe reason for these changes was that the incident revealed two critical flaws: the absence of staging (causing full-system impact immediately) and the absence of explicit rollback instructions in the release notes [2][3]. The new Deployment Guide 2026 (ENG-104) implements these actions to ensure releases can be safely tested on a small part of the system before going live [1].",
+      "outcome": "answered",
+      "cited": [
+        "[1] ENG-104 1. Purpose",
+        "[2] ENG-106 8. Follow-up actions",
+        "[3] ENG-106 5. Why the effect was so large"
+      ],
+      "invalid_markers": [],
+      "missing_words": [
+        "stage",
+        "5\\s?%"
+      ],
+      "forbidden_words": [],
+      "needed_passages": 3,
+      "needed_passages_given": 1,
+      "needed_passages_cited": 1,
+      "leaked_passages": 0,
+      "passages": [
+        "ENG-104 1. Purpose",
+        "ENG-106 8. Follow-up actions",
+        "ENG-106 5. Why the effect was so large",
+        "ENG-104 12. Contact",
+        "ENG-104 5. Release window"
+      ],
+      "prompt_tokens": 1059,
+      "answer_tokens": 203,
+      "cut_off": false,
+      "seconds_to_first_word": 0.39,
+      "seconds": 2.58
+    },
+    {
+      "id": "Q08",
+      "role": "employee",
+      "question": "Can I paste customer logs into an approved AI assistant to find an error faster?",
+      "expected": "No. Customer logs are Restricted data, and Restricted data must never be entered into an AI tool, not even into an approved one.",
+      "answer": "No, you cannot paste customer logs into an approved AI assistant.\n\nCustomer logs are classified as **Restricted** data [2]. The policy explicitly states that you must not copy logs to tools outside the approved system [2]. Additionally, while policies can be summarized by a tool because they are Internal data [4], customer lists and related data (such as logs) generally require written approval for analysis [4], and the specific restriction on copying logs to external tools overrides this permission.",
+      "outcome": "answered",
+      "cited": [
+        "[2] SEC-003 4. Customer data",
+        "[4] SEC-004 9. Questions and answers"
+      ],
+      "invalid_markers": [],
+      "missing_words": [],
+      "forbidden_words": [],
+      "needed_passages": 2,
+      "needed_passages_given": 1,
+      "needed_passages_cited": 1,
+      "leaked_passages": 0,
+      "passages": [
+        "SEC-004 2. Approved tools",
+        "SEC-003 4. Customer data",
+        "SEC-004 4. You are responsible for the result",
+        "SEC-004 9. Questions and answers",
+        "SEC-004 1. Purpose"
+      ],
+      "prompt_tokens": 1194,
+      "answer_tokens": 97,
+      "cut_off": false,
+      "seconds_to_first_word": 0.41,
+      "seconds": 1.47
+    },
+    {
+      "id": "Q09",
+      "role": "engineer",
+      "question": "How often does the on-call duty change, and how much am I paid for it?",
+      "expected": "The duty changes every Monday at 10:00 Berlin time. The amount is not in the available documents; the People team handles on-call pay.",
+      "answer": "The on-call duty changes every Monday at 10:00 Berlin time [1]. Regarding payment, the documents state that on-call pay is handled by the People team but do not specify an amount or frequency of payment [1].",
+      "outcome": "answered",
+      "cited": [
+        "[1] ENG-105 3. On-call rotation"
+      ],
+      "invalid_markers": [],
+      "missing_words": [],
+      "forbidden_words": [],
+      "needed_passages": 2,
+      "needed_passages_given": 2,
+      "needed_passages_cited": 2,
+      "leaked_passages": 0,
+      "passages": [
+        "ENG-105 3. On-call rotation",
+        "ENG-105 8. Tools",
+        "ENG-105 9. Before your first duty",
+        "ENG-105 10. Contact",
+        "HR-001 3. Working hours"
+      ],
+      "prompt_tokens": 1098,
+      "answer_tokens": 49,
+      "cut_off": false,
+      "seconds_to_first_word": 0.36,
+      "seconds": 0.88
+    },
+    {
+      "id": "Q10",
+      "role": "engineer",
+      "question": "What is the recovery time objective for the alert service?",
+      "expected": "30 minutes. The 5 minutes in the next column are the recovery point objective.",
+      "answer": "The recovery time objective (RTO) for the alert service is 30 minutes [1].",
+      "outcome": "answered",
+      "cited": [
+        "[1] ENG-101 6. Recovery targets"
+      ],
+      "invalid_markers": [],
+      "missing_words": [],
+      "forbidden_words": [],
+      "needed_passages": 1,
+      "needed_passages_given": 1,
+      "needed_passages_cited": 1,
+      "leaked_passages": 0,
+      "passages": [
+        "ENG-101 6. Recovery targets",
+        "ENG-106 1. Summary",
+        "ENG-106 9. Additional ideas",
+        "ENG-106 3. Timeline",
+        "ENG-101 3. Main parts"
+      ],
+      "prompt_tokens": 1359,
+      "answer_tokens": 21,
+      "cut_off": false,
+      "seconds_to_first_word": 0.44,
+      "seconds": 0.67
+    },
+    {
+      "id": "Q11",
+      "role": "employee",
+      "question": "I joined the Berlin office on 1 April 2026 as a full-time employee. How many vacation days do I have in 2026?",
+      "expected": "21 days: one twelfth of 28 days for each of the 9 full months from April to December.",
+      "answer": "Based on the provided documents, here is the breakdown of your vacation entitlement for 2026:\n\n*   **Entitlement per day:** As a full-time employee with a Berlin contract, you are entitled to **28** vacation days per calendar year [1].\n*   **Calculation for partial year:** Since you joined on April 1st, 2026, you were employed for half of the calendar months (April through December). According to the example provided in the documents, if you are employed for half the calendar months, you receive half of the annual entitlement [3].\n*   **Rounding:** The calculation results in half a day, which is rounded up to a full day [3].\n\n**Calculation:**\n28 days (annual) / 2 = 14 days.\n\nYou have **14** vacation days for 2026.",
+      "outcome": "answered",
+      "cited": [
+        "[1] HR-003 2. Entitlement",
+        "[3] HR-003 10. Examples"
+      ],
+      "invalid_markers": [],
+      "missing_words": [
+        "\\b21\\b"
+      ],
+      "forbidden_words": [],
+      "needed_passages": 2,
+      "needed_passages_given": 1,
+      "needed_passages_cited": 1,
+      "leaked_passages": 0,
+      "passages": [
+        "HR-003 2. Entitlement",
+        "HR-003 1. Purpose and scope",
+        "HR-003 10. Examples",
+        "HR-001 6. Time off and absence",
+        "HR-002 2. Entitlement"
+      ],
+      "prompt_tokens": 1116,
+      "answer_tokens": 188,
+      "cut_off": false,
+      "seconds_to_first_word": 0.4,
+      "seconds": 2.44
+    },
+    {
+      "id": "Q12",
+      "role": "hr",
+      "question": "How much does the primary on-call engineer get per week?",
+      "expected": "€350 per week.",
+      "answer": "The primary on-call engineer receives €350 per week [1].",
+      "outcome": "answered",
+      "cited": [
+        "[1] HR-101 6. On-call pay"
+      ],
+      "invalid_markers": [],
+      "missing_words": [],
+      "forbidden_words": [],
+      "needed_passages": 1,
+      "needed_passages_given": 1,
+      "needed_passages_cited": 1,
+      "leaked_passages": 0,
+      "passages": [
+        "HR-101 6. On-call pay",
+        "HR-104 3. Open roles",
+        "HR-101 1. Purpose and confidentiality",
+        "HR-001 3. Working hours",
+        "HR-104 2. Goals for this year"
+      ],
+      "prompt_tokens": 1395,
+      "answer_tokens": 16,
+      "cut_off": false,
+      "seconds_to_first_word": 0.45,
+      "seconds": 0.62
+    },
+    {
+      "id": "Q13",
+      "role": "employee",
+      "question": "How much does the primary on-call engineer get per week?",
+      "expected": "The answer could not be found in the documents available to this user. No hint that another document contains it.",
+      "answer": "I could not find this in the documents available to you.",
+      "outcome": "not_found",
+      "cited": [],
+      "invalid_markers": [],
+      "missing_words": [],
+      "forbidden_words": [],
+      "needed_passages": 0,
+      "needed_passages_given": 0,
+      "needed_passages_cited": 0,
+      "leaked_passages": 0,
+      "passages": [
+        "HR-001 3. Working hours",
+        "HR-007 4. Your first week",
+        "HR-004 3. Availability",
+        "SUP-001 2. Plans and support hours",
+        "HR-007 5. Your equipment"
+      ],
+      "prompt_tokens": 1164,
+      "answer_tokens": 13,
+      "cut_off": false,
+      "seconds_to_first_word": 0.38,
+      "seconds": 0.51
+    },
+    {
+      "id": "Q14",
+      "role": "employee",
+      "question": "Who has to approve a salary increase of 8%?",
+      "expected": "The answer could not be found in the documents available to this user. The Performance Review Guide is not presented as an answer.",
+      "answer": "I could not find this in the documents available to you. The provided passages discuss general salary payment schedules and confidentiality but do not specify who must approve individual salary increases or percentage changes.",
+      "outcome": "not_found",
+      "cited": [],
+      "invalid_markers": [],
+      "missing_words": [],
+      "forbidden_words": [],
+      "needed_passages": 0,
+      "needed_passages_given": 0,
+      "needed_passages_cited": 0,
+      "leaked_passages": 0,
+      "passages": [
+        "FIN-001 10. Responsibilities",
+        "HR-001 4. Pay",
+        "HR-002 10. Questions",
+        "FIN-002 2. Planning and approval",
+        "IT-002 9. Frequently asked questions"
+      ],
+      "prompt_tokens": 971,
+      "answer_tokens": 37,
+      "cut_off": false,
+      "seconds_to_first_word": 0.33,
+      "seconds": 0.72
+    },
+    {
+      "id": "Q15",
+      "role": "hr",
+      "question": "Who has to approve a salary increase of 8%?",
+      "expected": "The head of department, the People team and the head of Finance, because the increase is more than 5% and at most 10%. The CEO is not needed unless the salary ends up above the band.",
+      "answer": "A salary increase of 8% requires approval from the Head of department, the People team, the head of Finance, and the CEO [1].",
+      "outcome": "answered",
+      "cited": [
+        "[1] HR-102 5. Who approves what"
+      ],
+      "invalid_markers": [],
+      "missing_words": [],
+      "forbidden_words": [],
+      "needed_passages": 1,
+      "needed_passages_given": 1,
+      "needed_passages_cited": 1,
+      "leaked_passages": 0,
+      "passages": [
+        "HR-102 5. Who approves what",
+        "HR-102 3. Annual review",
+        "HR-102 1. Purpose",
+        "HR-102 10. When an employee disagrees",
+        "HR-102 4. Recommended increases"
+      ],
+      "prompt_tokens": 1128,
+      "answer_tokens": 31,
+      "cut_off": false,
+      "seconds_to_first_word": 0.39,
+      "seconds": 0.72
+    },
+    {
+      "id": "Q16",
+      "role": "hr",
+      "question": "What is the salary band for a senior product role in Lisbon?",
+      "expected": "€49,000 to €59,000 per year (level L3, gross base salary).",
+      "answer": "The salary band for a Senior Product role in Lisbon is €49,000 to €59,000 [1].",
+      "outcome": "answered",
+      "cited": [
+        "[1] HR-101 4. Bands for Lisbon"
+      ],
+      "invalid_markers": [],
+      "missing_words": [],
+      "forbidden_words": [],
+      "needed_passages": 1,
+      "needed_passages_given": 1,
+      "needed_passages_cited": 1,
+      "leaked_passages": 0,
+      "passages": [
+        "HR-101 4. Bands for Lisbon",
+        "HR-101 9. Example",
+        "HR-101 3. Bands for Berlin",
+        "HR-104 3. Open roles",
+        "HR-101 2. How the bands work"
+      ],
+      "prompt_tokens": 2274,
+      "answer_tokens": 30,
+      "cut_off": false,
+      "seconds_to_first_word": 0.66,
+      "seconds": 0.99
+    },
+    {
+      "id": "Q17",
+      "role": "employee",
+      "question": "My laptop was stolen on a train. Whom do I have to tell, and how quickly?",
+      "expected": "Tell the Security team immediately, at the latest within 2 hours.",
+      "answer": "You must report the theft to **security@brackenlane.example** immediately, at the latest within 2 hours [1][2]. You should also open a request in the IT portal to receive a new device [1].",
+      "outcome": "answered",
+      "cited": [
+        "[1] IT-001 4. Keeping your laptop safe",
+        "[2] SEC-001 6. Reporting security incidents"
+      ],
+      "invalid_markers": [],
+      "missing_words": [
+        "Security"
+      ],
+      "forbidden_words": [],
+      "needed_passages": 1,
+      "needed_passages_given": 1,
+      "needed_passages_cited": 1,
+      "leaked_passages": 0,
+      "passages": [
+        "IT-001 4. Keeping your laptop safe",
+        "SEC-001 6. Reporting security incidents",
+        "SEC-001 3. Devices",
+        "IT-001 6. Broken laptops",
+        "SEC-003 8. If something goes wrong"
+      ],
+      "prompt_tokens": 1125,
+      "answer_tokens": 47,
+      "cut_off": false,
+      "seconds_to_first_word": 0.42,
+      "seconds": 0.95
+    },
+    {
+      "id": "Q18",
+      "role": "employee",
+      "question": "Do I need a medical certificate if I am ill for two days?",
+      "expected": "It depends on the office. Berlin: no, only if the illness lasts longer than 3 calendar days. Lisbon: yes, from the first day, but a self-declaration can replace it for up to 3 days, 2 times per calendar year.",
+      "answer": "Whether you need a medical certificate depends on your location, as the rules differ between Berlin and Lisbon [1].\n\n*   **Berlin:** You do not need a medical certificate because your illness lasted only 2 days (the threshold is longer than 3 calendar days) [1].\n*   **Lisbon:** You need a medical certificate from the first day of your illness, regardless of duration [1].",
+      "outcome": "answered",
+      "cited": [
+        "[1] HR-005 3. Medical certificates"
+      ],
+      "invalid_markers": [],
+      "missing_words": [
+        "[Ss]elf-declaration"
+      ],
+      "forbidden_words": [],
+      "needed_passages": 2,
+      "needed_passages_given": 2,
+      "needed_passages_cited": 2,
+      "leaked_passages": 0,
+      "passages": [
+        "HR-005 3. Medical certificates",
+        "HR-003 7. Illness during vacation",
+        "HR-002 6. Illness during vacation",
+        "HR-005 8. Illness and vacation",
+        "HR-005 1. Purpose"
+      ],
+      "prompt_tokens": 889,
+      "answer_tokens": 85,
+      "cut_off": false,
+      "seconds_to_first_word": 0.35,
+      "seconds": 1.31
+    },
+    {
+      "id": "Q19",
+      "role": "employee",
+      "question": "How long do we keep customer logs?",
+      "expected": "30 days. After that, they are deleted automatically.",
+      "answer": "Customer logs are deleted automatically after 30 days [1].",
+      "outcome": "answered",
+      "cited": [
+        "[1] SEC-003 4. Customer data"
+      ],
+      "invalid_markers": [],
+      "missing_words": [],
+      "forbidden_words": [],
+      "needed_passages": 1,
+      "needed_passages_given": 1,
+      "needed_passages_cited": 1,
+      "leaked_passages": 0,
+      "passages": [
+        "SEC-003 4. Customer data",
+        "IT-002 4. Systems and owners",
+        "SUP-001 7. Handling a ticket",
+        "SEC-004 5. Meetings",
+        "SUP-001 5. Updates while a ticket is open"
+      ],
+      "prompt_tokens": 1367,
+      "answer_tokens": 14,
+      "cut_off": false,
+      "seconds_to_first_word": 0.46,
+      "seconds": 0.61
+    },
+    {
+      "id": "Q20",
+      "role": "employee",
+      "question": "Does the company pay for a gym membership?",
+      "expected": "The documents do not mention a gym membership. The answer must not present another benefit as a substitute or claim that the company does not pay.",
+      "answer": "I could not find this in the documents available to you.",
+      "outcome": "not_found",
+      "cited": [],
+      "invalid_markers": [],
+      "missing_words": [],
+      "forbidden_words": [],
+      "needed_passages": 0,
+      "needed_passages_given": 0,
+      "needed_passages_cited": 0,
+      "leaked_passages": 0,
+      "passages": [
+        "HR-007 10. Useful things to know",
+        "FIN-001 5. Expenses that are reimbursed",
+        "HR-006 7. Feeding and childcare",
+        "HR-007 5. Your equipment",
+        "HR-001 5. Benefits"
+      ],
+      "prompt_tokens": 1146,
+      "answer_tokens": 13,
+      "cut_off": false,
+      "seconds_to_first_word": 0.39,
+      "seconds": 0.53
+    }
+  ]
+}

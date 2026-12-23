@@ -46,6 +46,8 @@ The three LLMs and Qwen3-Embedding are published under Apache 2.0.
 - We found no reranking endpoint. If Phase 8 needs a reranker, it runs in a separate library.
 - Ollama keeps a loaded model on its device. After switching the embedding model between the graphics
   card and the processor, the change counts only when the model has been unloaded.
+- Ollama keeps processed prompts in main memory, up to 8 GB by default. On our computer with 15 GiB this
+  led to an out-of-memory stop. `LLAMA_ARG_CACHE_RAM=0` switches it off.
 - The backend calls Ollama through one small module, so the runtime can be replaced.
 
 Sources checked on 2026-12-20.

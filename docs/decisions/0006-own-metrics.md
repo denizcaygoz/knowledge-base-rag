@@ -30,6 +30,8 @@ Write the metrics in plain Python and run them with one command. Grade answer qu
 
 - We learn how each metric works, and the code-based ones give the same result for the same output.
 - Hand grading takes time and limits how many configurations we can compare.
-- In Phase 6 we try a local LLM as a judge and compare its scores with the hand grades. We use it
-  only if the two agree well enough.
+- We tried the local LLM as a judge on 2026-12-23 and do not use it. It gave full marks to 39 of 40
+  answers, including clearly wrong ones. See `eval/answers/README.md`.
+- The first grades came from two AI graders who worked separately, not from a person. The lower grade
+  counts.
 - Every result records the sample size, dataset version, model, settings and failed cases.
