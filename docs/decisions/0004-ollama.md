@@ -29,7 +29,7 @@ memory condition. The lead was small. Method and results are in `eval/llm_select
 | LLM | Gemma 4 E4B, quantization-aware | 6.1 GB | Tight fit |
 | LLM | Qwen3.5 9B, Q4_K_M | 6.6 GB | Probably does not fit completely, so part of it would run on the CPU |
 | Embedding | Qwen3-Embedding 0.6B | 0.64 GB | Up to 32K tokens of input |
-| Embedding | EmbeddingGemma | 0.62 GB | Up to 2K tokens of input; licence not verified yet |
+| Embedding | EmbeddingGemma | 0.62 GB | Up to 2K tokens of input; published under Google's own Gemma terms, not an open-source licence |
 
 The three LLMs are published under Apache 2.0. The embedding models
 are measured in Phase 5.

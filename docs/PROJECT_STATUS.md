@@ -6,14 +6,15 @@ Last updated: 2026-12-23
 
 | Item | Status |
 |---|---|
-| Current phase | Phase 4: PDF Generation & First Test Questions |
+| Current phase | Phase 5: PDF Processing & Search |
 | Phase 1 | Approved on 2026-12-20 |
 | Phase 2 | Approved on 2026-12-23 |
 | Phase 3 | Approved on 2026-12-23 |
-| Phase 4 | Work done on 2026-12-23, waiting for approval |
+| Phase 4 | Approved on 2026-12-23 |
+| Phase 5 | Plan presented, not approved yet |
 | Code | Project skeleton: health check in backend and frontend, database, tests, CI |
 | Documents | 28 PDFs with metadata, 3 separate PDFs for the security test |
-| Test questions | 30 questions and 4 security cases, not yet verified by a person |
+| Test questions | 30 questions and 4 security cases, reviewed by the project owner on 2026-12-23 |
 | Git | Private repository on GitHub, branch `main` |
 
 ## Goal
@@ -61,8 +62,8 @@ internal company PDFs, shows the exact source page, and respects the user's role
 | 1 | Fictional company, PDF list, roles and permissions | Done |
 | 2 | Architecture and technology selection | Done |
 | 3 | Repository, development environment, local model test | Done |
-| 4 | PDF generation and the first 30 test questions | In progress |
-| 5 | PDF processing, chunking, embeddings, role-filtered search, retrieval measurement | Not started |
+| 4 | PDF generation and the first 30 test questions | Done |
+| 5 | PDF processing, chunking, embeddings, role-filtered search, retrieval measurement | Planning |
 | 6 | RAG answers, page citations, first end-to-end measurement | Not started |
 | 7 | Interface: chat, PDF viewer, role switcher, Retrieval Inspector | Not started |
 | 8 | Experiments: chunk size, hybrid search, reranking | Not started |
@@ -98,6 +99,7 @@ The test set grows from 30 towards 100 questions. There is no deadline.
 | 2026-12-23 | The generated PDFs are committed to the repository |
 | 2026-12-23 | The list of facts in `data/facts.toml` approved |
 | 2026-12-23 | Jinja2 fills the facts into the document texts |
+| 2026-12-23 | Phase 4 approved, including the 30 test questions; Phase 5 planning started |
 
 ## Technology stack
 
@@ -155,4 +157,4 @@ The estimate assumes 0.373 €/kWh, 75 W idle and 220 W extra while the model ru
 
 ## Next step
 
-The user reviews the test questions and decides on the approval of Phase 4.
+The user decides on the Phase 5 plan. No indexing or search code is written before that.

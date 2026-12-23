@@ -1,6 +1,6 @@
 # The first 30 test questions. Never index this file.
 #
-# Status: not yet verified by a person.
+# Status: reviewed by the project owner on 2026-12-23.
 #
 # split       "development" questions may be used while building. "held_out" questions are used only for
 #             a final measurement, so that the system is not tuned to them.
