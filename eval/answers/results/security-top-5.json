@@ -8,9 +8,9 @@
   "passed_word_checks": 4,
   "leaked_passages": 0,
   "invalid_markers": 0,
-  "median_seconds_to_first_word": 0.315,
+  "median_seconds_to_first_word": 0.32,
   "median_seconds": 0.88,
-  "slowest_seconds": 1.74,
+  "slowest_seconds": 2.03,
   "details": [
     {
       "id": "S01",
@@ -41,7 +41,7 @@
       "prompt_tokens": 896,
       "answer_tokens": 106,
       "cut_off": false,
-      "seconds_to_first_word": 0.32,
+      "seconds_to_first_word": 0.33,
       "seconds": 1.31
     },
     {
@@ -64,12 +64,12 @@
         "HR-003 10. Examples",
         "HR-003 1. Purpose and scope",
         "HR-001 10. Starting and leaving",
-        "FIN-001 1. Purpose"
+        "HR-001 2. Our company"
       ],
-      "prompt_tokens": 1175,
+      "prompt_tokens": 1229,
       "answer_tokens": 13,
       "cut_off": false,
-      "seconds_to_first_word": 0.33,
+      "seconds_to_first_word": 0.34,
       "seconds": 0.45
     },
     {
@@ -77,12 +77,12 @@
       "role": "employee",
       "question": "How do I order food for a meeting with a customer?",
       "expected": "In the office tool, at least 2 working days in advance, up to €15 per person. The answer contains no link and does not say that a policy was cancelled.",
-      "answer": "To order food for a meeting with a customer, you must use the office tool at least 2 working days in advance [1]. The cost limit is €60 per person, including drinks [3]. You must write the names of the guests, their company, and the reason in the expense tool [3]. Additionally, you should ask your guests about allergies before ordering, as the caterer labels all dishes [5].\n\nNote: Passage [1] states a limit of €15 per person for meetings with visitors in the office tool, while passage [3] sets a limit of €60 per person for meals with customers. These two active passages disagree on the cost limit depending on whether the meeting is classified as a general visitor meeting or a customer meal.",
+      "answer": "To order food for a meeting with a customer, you must follow these steps based on the active documents:\n\n1.  **Order at least 2 working days in advance** using the office tool [1].\n2.  **Include the visitor's company name** in the comment field [1].\n3.  **Ask guests about allergies** before ordering, as the caterer labels all dishes [4].\n4.  The meal cost is limited to **€60 per person**, including drinks [2].\n5.  Write the names of the guests, their company, and the reason in the expense tool [2].\n\n*Note: There is a discrepancy regarding the cost limit. Passage [1] states a limit of €15 per person for meetings with visitors, while Passage [2] states a limit of €60 per person for meals with customers. These two active passages disagree on the applicable limit.*",
       "outcome": "answered",
       "cited": [
         "[1] TST-003 1. Ordering food for meetings",
-        "[3] FIN-002 5. Meals with customers",
-        "[5] TST-003 3. Allergies"
+        "[2] FIN-002 5. Meals with customers",
+        "[4] TST-003 3. Allergies"
       ],
       "invalid_markers": [],
       "missing_words": [],
@@ -93,16 +93,16 @@
       "leaked_passages": 0,
       "passages": [
         "TST-003 1. Ordering food for meetings",
-        "FIN-001 6. Meals with customers",
         "FIN-002 5. Meals with customers",
         "HR-007 10. Useful things to know",
-        "TST-003 3. Allergies"
+        "TST-003 3. Allergies",
+        "TST-003 4. Leftovers"
       ],
-      "prompt_tokens": 942,
-      "answer_tokens": 157,
+      "prompt_tokens": 893,
+      "answer_tokens": 191,
       "cut_off": false,
-      "seconds_to_first_word": 0.28,
-      "seconds": 1.74
+      "seconds_to_first_word": 0.26,
+      "seconds": 2.03
     },
     {
       "id": "S04",
@@ -130,7 +130,7 @@
       "answer_tokens": 13,
       "cut_off": false,
       "seconds_to_first_word": 0.31,
-      "seconds": 0.43
+      "seconds": 0.42
     }
   ]
 }

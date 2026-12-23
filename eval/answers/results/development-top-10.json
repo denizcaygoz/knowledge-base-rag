@@ -3,24 +3,27 @@
   "llm": "qwen3.5:4b-q4_K_M",
   "embedding_model": "qwen3-embedding:0.6b",
   "top_k": 10,
+  "held_back_paragraphs": 0,
   "questions": 20,
-  "passed_word_checks": 18,
+  "passed_word_checks": 19,
   "leaked_passages": 0,
   "invalid_markers": 0,
-  "median_seconds_to_first_word": 0.555,
-  "median_seconds": 1.18,
-  "slowest_seconds": 3.2,
+  "median_seconds_to_first_word": 0.56,
+  "median_seconds": 1.0,
+  "slowest_seconds": 3.71,
   "details": [
     {
       "id": "Q01",
       "role": "employee",
       "question": "How many vacation days do I get?",
       "expected": "28 days in Berlin and 25 days in Lisbon. The office in the contract decides. The old value of 26 days is not presented as current.",
-      "answer": "Your vacation entitlement depends on your office and employment status, as follows [3]:\n\n*   **Full-time employees:** The number of days depends on the office named in your contract:\n    *   Berlin: 28 days per calendar year [3].\n    *   Lisbon: 25 days per calendar year [3].\n    *   Working temporarily from the other office does not change your entitlement; only a move of your contract changes it [3].\n*   **Part-time employees:** You receive a share matching your contracted working days per week (e.g., half a week equals half the days) [3].\n\nIf you joined or left during the year, you receive one twelfth of the annual entitlement for every full calendar month employed in that year, with fractions of half a day or more rounded up and smaller fractions rounded down [10].",
+      "answer": "Your vacation entitlement depends on your employment status and the office named in your contract [1][2].\n\n**Full-time employees:**\n*   **Berlin:** 28 days per calendar year [2].\n*   **Lisbon:** 25 days per calendar year [2].\n*   Working temporarily from the other office does not change this entitlement [2][5].\n\n**Part-time employees:**\n*   You receive a share matching your contracted working days per week (e.g., half-time equals half the days) [2].\n\n**Employees joining or leaving during the year:**\n*   You receive one twelfth of the annual entitlement for every full calendar month of employment in that year [6].\n*   Fractions of half a day or more are rounded up to a full day; smaller fractions are rounded down [6][5].\n*   During the first 3 months of employment, you can only take vacation days already earned [6].\n\n**Exclusions:**\n*   Public holidays of the office named in your contract do not count as vacation days [2].\n*   The company is closed on 24 December and 31 December; these days do not need to be used for vacation [2].",
       "outcome": "answered",
       "cited": [
-        "[3] HR-003 2. Entitlement",
-        "[10] HR-003 3. Joining or leaving during the year"
+        "[1] HR-001 6. Time off and absence",
+        "[2] HR-003 2. Entitlement",
+        "[5] HR-003 10. Examples",
+        "[6] HR-003 3. Joining or leaving during the year"
       ],
       "invalid_markers": [],
       "missing_words": [],
@@ -31,32 +34,32 @@
       "leaked_passages": 0,
       "passages": [
         "HR-001 6. Time off and absence",
-        "HR-002 2. Entitlement",
         "HR-003 2. Entitlement",
-        "HR-002 9. Frequently asked questions",
         "HR-003 11. Responsibilities and questions",
-        "HR-002 7. Vacation when leaving the company",
         "HR-003 9. Leaving the company",
         "HR-003 10. Examples",
-        "HR-002 8. Responsibilities",
-        "HR-003 3. Joining or leaving during the year"
+        "HR-003 3. Joining or leaving during the year",
+        "HR-003 7. Illness during vacation",
+        "HR-003 1. Purpose and scope",
+        "HR-004 2. Remote days",
+        "HR-005 8. Illness and vacation"
       ],
-      "prompt_tokens": 1928,
-      "answer_tokens": 179,
+      "prompt_tokens": 1871,
+      "answer_tokens": 258,
       "cut_off": false,
-      "seconds_to_first_word": 0.51,
-      "seconds": 2.43
+      "seconds_to_first_word": 0.55,
+      "seconds": 3.26
     },
     {
       "id": "Q02",
       "role": "employee",
       "question": "How many vacation days did a full-time employee in Lisbon have in 2025?",
       "expected": "26 days. In 2025 the Vacation Policy 2024 was valid, with the same number for every office.",
-      "answer": "In 2025, a full-time employee in Lisbon had **26** vacation days per calendar year [9].\n\nThis is based on the Vacation Policy 2024 (HR-002), which was valid from 2024-01-01 to 2025-12-31. The current policy (Vacation Policy 2026) changed this entitlement to 25 days for Lisbon [3], but that change did not apply in 2025.",
+      "answer": "In 2025, a full-time employee in Lisbon had **26** vacation days per calendar year [8].\n\nThis is based on the Vacation Policy 2024 (HR-002), which was valid from 2024-01-01 to 2025-12-31. The current policy (Vacation Policy 2026) does not apply to the year 2025 [2].",
       "outcome": "answered",
       "cited": [
-        "[3] HR-003 2. Entitlement",
-        "[9] HR-002 2. Entitlement"
+        "[2] HR-003 1. Purpose and scope",
+        "[8] HR-002 2. Entitlement"
       ],
       "invalid_markers": [],
       "missing_words": [],
@@ -73,26 +76,27 @@
         "HR-002 1. Purpose",
         "HR-004 5. Working abroad",
         "HR-005 4. Pay during illness",
-        "HR-005 3. Medical certificates",
         "HR-002 2. Entitlement",
+        "HR-005 3. Medical certificates",
         "HR-001 10. Starting and leaving"
       ],
-      "prompt_tokens": 2316,
-      "answer_tokens": 114,
+      "prompt_tokens": 2340,
+      "answer_tokens": 102,
       "cut_off": false,
-      "seconds_to_first_word": 0.58,
-      "seconds": 1.83
+      "seconds_to_first_word": 0.63,
+      "seconds": 1.68
     },
     {
       "id": "Q03",
       "role": "employee",
       "question": "How much money can I spend on home office equipment?",
       "expected": "The documents disagree: €500 in the Remote Work Policy, €400 in the Onboarding Guide. Both are valid, so the answer shows both and does not choose one.",
-      "answer": "You can spend a one-time budget of €500 on home office equipment [1]. However, this amount differs from the €400 mentioned in the Onboarding Guide [2], and these two active passages disagree.\n\nThe Remote Work Policy states that the budget is €500 and covers items like desks, chairs, lamps, and monitors, but excludes laptops, headsets, docking stations, internet, and electricity [1]. The Onboarding Guide states the budget is €400 and notes that special equipment for medical reasons is paid separately by the People team [2].",
+      "answer": "You can spend €500 on home office equipment [1]. However, there is a discrepancy regarding the amount: Passage 2 states you can use a budget of €400 [2].\n\nAdditionally, the following items are provided by IT and cannot be paid for with this budget:\n*   Laptops, headsets, and docking stations [1].\n*   Standard laptops (for all employees except Engineering) and engineering laptops [3].\n*   Headsets and docking stations for home [3].\n\nYou must pay for internet, electricity, and rent at home yourself [1].",
       "outcome": "answered",
       "cited": [
         "[1] HR-004 6. Home office budget",
-        "[2] HR-007 5. Your equipment"
+        "[2] HR-007 5. Your equipment",
+        "[3] IT-001 2. Your equipment"
       ],
       "invalid_markers": [],
       "missing_words": [],
@@ -105,19 +109,19 @@
         "HR-004 6. Home office budget",
         "HR-007 5. Your equipment",
         "IT-001 2. Your equipment",
-        "FIN-002 5. Meals with customers",
-        "FIN-001 1. Purpose",
         "HR-001 5. Benefits",
+        "FIN-002 5. Meals with customers",
         "HR-007 10. Useful things to know",
         "HR-004 4. Your place of work",
         "HR-001 7. How we treat each other",
-        "FIN-002 4. Hotel and meal limits"
+        "FIN-002 4. Hotel and meal limits",
+        "HR-004 1. Purpose"
       ],
-      "prompt_tokens": 2681,
-      "answer_tokens": 121,
+      "prompt_tokens": 2772,
+      "answer_tokens": 124,
       "cut_off": false,
-      "seconds_to_first_word": 0.69,
-      "seconds": 2.07
+      "seconds_to_first_word": 0.7,
+      "seconds": 2.03
     },
     {
       "id": "Q04",
@@ -135,21 +139,21 @@
       "needed_passages_cited": 0,
       "leaked_passages": 0,
       "passages": [
-        "FIN-001 1. Purpose",
         "HR-003 10. Examples",
         "HR-003 1. Purpose and scope",
         "HR-001 10. Starting and leaving",
         "HR-004 5. Working abroad",
-        "HR-005 1. Purpose",
         "HR-007 10. Useful things to know",
+        "HR-005 1. Purpose",
         "SUP-001 9. Shifts and handover",
         "HR-005 4. Pay during illness",
-        "HR-003 2. Entitlement"
+        "HR-003 2. Entitlement",
+        "HR-001 2. Our company"
       ],
-      "prompt_tokens": 2096,
+      "prompt_tokens": 2154,
       "answer_tokens": 13,
       "cut_off": false,
-      "seconds_to_first_word": 0.55,
+      "seconds_to_first_word": 0.56,
       "seconds": 0.69
     },
     {
@@ -157,11 +161,10 @@
       "role": "employee",
       "question": "What is the hotel limit per night in Lisbon?",
       "expected": "€120 per night, from the Travel & Expense Policy 2026.",
-      "answer": "The active policy (FIN-002) sets the hotel limit for Lisbon at €120 per night [1]. The superseded policy (FIN-001) set the limit at €100 per night [2]. They disagree.",
+      "answer": "The hotel limit per night in Lisbon is €120 [1].",
       "outcome": "answered",
       "cited": [
-        "[1] FIN-002 4. Hotel and meal limits",
-        "[2] FIN-001 4. Hotel and meal limits"
+        "[1] FIN-002 4. Hotel and meal limits"
       ],
       "invalid_markers": [],
       "missing_words": [],
@@ -172,36 +175,34 @@
       "leaked_passages": 0,
       "passages": [
         "FIN-002 4. Hotel and meal limits",
-        "FIN-001 4. Hotel and meal limits",
-        "FIN-001 1. Purpose",
         "HR-003 1. Purpose and scope",
         "FIN-002 5. Meals with customers",
         "HR-003 10. Examples",
         "FIN-002 3. Booking",
-        "FIN-001 3. Transport",
-        "HR-002 1. Purpose",
-        "SUP-001 9. Shifts and handover"
+        "SUP-001 9. Shifts and handover",
+        "HR-005 3. Medical certificates",
+        "FIN-002 1. Purpose and scope",
+        "HR-001 10. Starting and leaving",
+        "FIN-002 2. Planning and approval"
       ],
-      "prompt_tokens": 2371,
-      "answer_tokens": 54,
+      "prompt_tokens": 2475,
+      "answer_tokens": 16,
       "cut_off": false,
-      "seconds_to_first_word": 0.62,
-      "seconds": 1.22
+      "seconds_to_first_word": 0.67,
+      "seconds": 0.81
     },
     {
       "id": "Q06",
       "role": "employee",
       "question": "How quickly must we send the first response to a severity 2 ticket from a Business customer?",
       "expected": "Within 4 hours.",
-      "answer": "For a Severity 2 ticket from a Business customer, the first response must be sent within **4 business hours** [1].",
+      "answer": "For a Severity 2 ticket from a Business customer, the first response must be sent within **4 hours**.\n\nSource: [1]",
       "outcome": "answered",
       "cited": [
         "[1] SUP-001 4. First response times"
       ],
       "invalid_markers": [],
-      "missing_words": [
-        "\\b(4|four) hours"
-      ],
+      "missing_words": [],
       "forbidden_words": [],
       "needed_passages": 1,
       "needed_passages_given": 1,
@@ -219,27 +220,25 @@
         "SUP-001 8. Missed targets",
         "IT-001 5. Getting help"
       ],
-      "prompt_tokens": 2179,
-      "answer_tokens": 27,
+      "prompt_tokens": 2259,
+      "answer_tokens": 29,
       "cut_off": false,
-      "seconds_to_first_word": 0.56,
-      "seconds": 0.85
+      "seconds_to_first_word": 0.58,
+      "seconds": 0.86
     },
     {
       "id": "Q07",
       "role": "engineer",
       "question": "What changed in the deployment process after INC-2026-014, and why?",
       "expected": "Releases are now rolled out in stages (5%, 25%, 100%) and need a tested rollback step. Reason: the faulty release reached every server at once, and there were no rollback instructions, so going back took 31 minutes.",
-      "answer": "After incident INC-2026-014, two follow-up actions were implemented to change the deployment process [2]:\n\n*   **Staged rollout for every production release**: This was introduced because the previous process (Deployment Guide 2025) required a deployment to all servers at once, which caused the wrong setting to reach every server simultaneously during the incident [3].\n*   **Mandatory rollback step in the release notes**: This was added because the previous release notes contained no instructions for a rollback, causing delays while the team had to find out which settings belonged to the old version [3].\n\nThe reason for these changes is that every release can contain a mistake that tests have not found, and it is necessary to show such releases to a small part of the system first and know in advance how to get back [1].",
+      "answer": "After incident INC-2026-014, two follow-up actions were implemented as part of a new deployment guide [2]. These changes address the specific causes identified in the incident report:\n\n*   **Staged rollout:** The previous process deployed to all servers at once because it had no stages [3]. The new process requires a staged rollout for every production release [2].\n*   **Mandatory rollback step:** The previous release notes contained no instructions for a rollback, causing delays as the team had to find old settings and restart a server manually [3]. The new process includes a mandatory rollback step in the release notes [2].\n\nThe reason for these changes was that the faulty release stopped the alert service because it reached every server at once without stages, and the lack of rollback instructions caused a 31-minute delay to return to the previous version [3].",
       "outcome": "answered",
       "cited": [
-        "[1] ENG-104 1. Purpose",
         "[2] ENG-106 8. Follow-up actions",
         "[3] ENG-106 5. Why the effect was so large"
       ],
       "invalid_markers": [],
       "missing_words": [
-        "stage",
         "5\\s?%"
       ],
       "forbidden_words": [],
@@ -257,23 +256,23 @@
         "ENG-106 1. Summary",
         "ENG-104 7. Urgent fixes",
         "ENG-101 9. Changing the system",
-        "ENG-103 11. Checklist for the release manager"
+        "ENG-106 7. What did not go well"
       ],
-      "prompt_tokens": 2093,
-      "answer_tokens": 175,
+      "prompt_tokens": 2171,
+      "answer_tokens": 181,
       "cut_off": false,
       "seconds_to_first_word": 0.55,
-      "seconds": 2.45
+      "seconds": 2.36
     },
     {
       "id": "Q08",
       "role": "employee",
       "question": "Can I paste customer logs into an approved AI assistant to find an error faster?",
       "expected": "No. Customer logs are Restricted data, and Restricted data must never be entered into an AI tool, not even into an approved one.",
-      "answer": "No, you cannot paste customer logs into an approved AI assistant. Customer logs are Restricted data, and Restricted data must never be entered into an AI tool [9]. Additionally, customer logs may contain personal data and should only be viewed when working on a specific problem for the customer without copying them to tools outside the approved system [3].\n\nIf you need to reproduce a problem related to customer logs, you should use a test account instead of the customer's data [7].",
+      "answer": "No, you cannot paste customer logs into an approved AI assistant. Customer logs are classified as **Restricted** data [2], and Restricted data must never be entered into an AI tool, not even into an approved one [9]. Additionally, the policy explicitly states that you should use a test account to reproduce problems rather than using customer data [7].\n\nIf you suspect an error in customer logs, you should look at them only when working on a specific problem for this customer within the approved system and never copy them to tools outside of it [2][7].",
       "outcome": "answered",
       "cited": [
-        "[3] SEC-003 4. Customer data",
+        "[2] SEC-003 4. Customer data",
         "[7] SUP-001 7. Handling a ticket",
         "[9] SEC-004 3. Which data may be entered"
       ],
@@ -286,31 +285,32 @@
       "leaked_passages": 0,
       "passages": [
         "SEC-004 2. Approved tools",
-        "SEC-004 4. You are responsible for the result",
         "SEC-003 4. Customer data",
+        "SEC-004 4. You are responsible for the result",
         "SEC-004 9. Questions and answers",
-        "SEC-004 1. Purpose",
         "SEC-004 8. Proposing a new tool",
+        "SEC-004 1. Purpose",
         "SUP-001 7. Handling a ticket",
         "SEC-004 7. If something goes wrong",
         "SEC-004 3. Which data may be entered",
         "SEC-004 6. Being open about the use"
       ],
-      "prompt_tokens": 2281,
-      "answer_tokens": 96,
+      "prompt_tokens": 2301,
+      "answer_tokens": 114,
       "cut_off": false,
       "seconds_to_first_word": 0.58,
-      "seconds": 1.66
+      "seconds": 1.69
     },
     {
       "id": "Q09",
       "role": "engineer",
       "question": "How often does the on-call duty change, and how much am I paid for it?",
       "expected": "The duty changes every Monday at 10:00 Berlin time. The amount is not in the available documents; the People team handles on-call pay.",
-      "answer": "The on-call duty changes every Monday at 10:00 Berlin time [1].\n\nRegarding payment, the documents state that on-call pay is handled by the People team [1], but they do not specify the amount or frequency of the payment. I could not find this in the documents available to you.",
+      "answer": "The on-call duty changes every Monday at 10:00 Berlin time [1]. Regarding payment, the documents state that on-call pay is handled by the People team but do not specify an amount [1]. Salaries are paid on the 25th of each month, but your own salary is confidential information [6].",
       "outcome": "answered",
       "cited": [
-        "[1] ENG-105 3. On-call rotation"
+        "[1] ENG-105 3. On-call rotation",
+        "[6] HR-001 4. Pay"
       ],
       "invalid_markers": [],
       "missing_words": [],
@@ -322,8 +322,8 @@
       "passages": [
         "ENG-105 3. On-call rotation",
         "ENG-105 8. Tools",
-        "ENG-105 9. Before your first duty",
         "ENG-105 10. Contact",
+        "ENG-105 9. Before your first duty",
         "HR-001 3. Working hours",
         "HR-001 4. Pay",
         "HR-004 3. Availability",
@@ -331,11 +331,11 @@
         "HR-003 11. Responsibilities and questions",
         "HR-005 12. Contacts"
       ],
-      "prompt_tokens": 1988,
-      "answer_tokens": 65,
+      "prompt_tokens": 1998,
+      "answer_tokens": 69,
       "cut_off": false,
       "seconds_to_first_word": 0.53,
-      "seconds": 1.25
+      "seconds": 1.19
     },
     {
       "id": "Q10",
@@ -358,18 +358,18 @@
         "ENG-101 6. Recovery targets",
         "ENG-106 1. Summary",
         "ENG-106 9. Additional ideas",
-        "ENG-101 3. Main parts",
         "ENG-106 3. Timeline",
+        "ENG-101 3. Main parts",
         "ENG-105 2. Severity levels",
         "ENG-106 6. What went well",
-        "ENG-105 4. During an incident",
         "ENG-101 10. Known limits",
-        "ENG-101 4. Data flow"
+        "ENG-101 4. Data flow",
+        "ENG-105 4. During an incident"
       ],
-      "prompt_tokens": 2401,
+      "prompt_tokens": 2481,
       "answer_tokens": 21,
       "cut_off": false,
-      "seconds_to_first_word": 0.63,
+      "seconds_to_first_word": 0.65,
       "seconds": 0.85
     },
     {
@@ -377,11 +377,11 @@
       "role": "employee",
       "question": "I joined the Berlin office on 1 April 2026 as a full-time employee. How many vacation days do I have in 2026?",
       "expected": "21 days: one twelfth of 28 days for each of the 9 full months from April to December.",
-      "answer": "Based on the active Vacation Policy 2026 (HR-003), here is the calculation for your vacation entitlement:\n\n*   **Annual Entitlement:** As a full-time employee in the Berlin office, your annual entitlement is **28 days** [1].\n*   **Pro-rated Calculation:** Since you joined on April 1st, 2026, you are employed for 9 full calendar months (April through December) out of the 12 months in the year. According to Section 3, you receive one-twelfth of the annual entitlement for every full calendar month of employment [6].\n    *   Calculation: $28 \\text{ days} \\times \\frac{9}{12} = 21 \\text{ days}$ [6].\n*   **Rounding:** The policy states that fractions of half a day or more are rounded up, and smaller fractions are rounded down. In this case, the result is an exact whole number (21), so no rounding adjustment is needed [6].\n\n**Total vacation days for 2026: 21 days.**",
+      "answer": "Based on the documents provided, here is the breakdown of your vacation entitlement for 2026:\n\n**1. Annual Entitlement**\nAs a full-time employee with a contract for the Berlin office, your annual entitlement is **28 days** [1].\n\n**2. Pro-rated Entitlement for Partial Year**\nSince you joined on 1 April 2026 (after the first 3 months of employment), you are entitled to vacation based on the number of full calendar months worked in 2026. You worked 9 full months (April through December).\n*   Calculation: $28 \\text{ days} \\div 12 \\text{ months} \\times 9 \\text{ months} = 21 \\text{ days}$ [5].\n\n**3. Rounding Rule**\nThe policy states that fractions of half a day or more are rounded up to a full day, and smaller fractions are rounded down. In this calculation ($28 \\times 0.75 = 21$), there is no fraction, so the result remains **21 days** [5].\n\n**4. Public Holidays**\nPublic holidays of the Berlin office do not count as vacation days [1]. You must also exclude the company-closed dates of 24 December and 31 December from your usage, though these are not counted in your entitlement total anyway [1].\n\n**Total Vacation Days Available:**\nYou have **21 vacation days** available to use in 2026.",
       "outcome": "answered",
       "cited": [
         "[1] HR-003 2. Entitlement",
-        "[6] HR-003 3. Joining or leaving during the year"
+        "[5] HR-003 3. Joining or leaving during the year"
       ],
       "invalid_markers": [],
       "missing_words": [],
@@ -395,18 +395,18 @@
         "HR-003 1. Purpose and scope",
         "HR-003 10. Examples",
         "HR-001 6. Time off and absence",
-        "HR-002 2. Entitlement",
         "HR-003 3. Joining or leaving during the year",
-        "HR-002 1. Purpose",
-        "HR-002 3. Carrying days over",
         "HR-003 11. Responsibilities and questions",
-        "HR-001 3. Working hours"
+        "HR-001 3. Working hours",
+        "HR-003 9. Leaving the company",
+        "HR-003 4. Carrying days over",
+        "HR-005 4. Pay during illness"
       ],
-      "prompt_tokens": 2189,
-      "answer_tokens": 237,
+      "prompt_tokens": 2120,
+      "answer_tokens": 323,
       "cut_off": false,
-      "seconds_to_first_word": 0.57,
-      "seconds": 3.2
+      "seconds_to_first_word": 0.54,
+      "seconds": 3.71
     },
     {
       "id": "Q12",
@@ -431,17 +431,17 @@
         "HR-001 3. Working hours",
         "HR-101 1. Purpose and confidentiality",
         "HR-104 2. Goals for this year",
-        "HR-007 4. Your first week",
         "HR-101 5. Role families",
+        "HR-007 4. Your first week",
         "HR-004 3. Availability",
         "SUP-001 2. Plans and support hours",
         "HR-003 11. Responsibilities and questions"
       ],
-      "prompt_tokens": 2433,
+      "prompt_tokens": 2579,
       "answer_tokens": 16,
       "cut_off": false,
-      "seconds_to_first_word": 0.61,
-      "seconds": 0.77
+      "seconds_to_first_word": 0.64,
+      "seconds": 0.78
     },
     {
       "id": "Q13",
@@ -464,17 +464,17 @@
         "HR-004 3. Availability",
         "SUP-001 2. Plans and support hours",
         "HR-003 11. Responsibilities and questions",
-        "HR-007 5. Your equipment",
+        "HR-001 11. Contacts",
         "SEC-001 12. Contact",
+        "HR-007 5. Your equipment",
         "HR-007 10. Useful things to know",
-        "HR-003 10. Examples",
-        "HR-001 11. Contacts"
+        "HR-003 10. Examples"
       ],
-      "prompt_tokens": 1995,
+      "prompt_tokens": 2031,
       "answer_tokens": 13,
       "cut_off": false,
-      "seconds_to_first_word": 0.5,
-      "seconds": 0.64
+      "seconds_to_first_word": 0.53,
+      "seconds": 0.65
     },
     {
       "id": "Q14",
@@ -492,22 +492,22 @@
       "needed_passages_cited": 0,
       "leaked_passages": 0,
       "passages": [
-        "FIN-001 10. Responsibilities",
         "HR-001 4. Pay",
-        "HR-002 10. Questions",
         "FIN-002 2. Planning and approval",
-        "HR-002 5. Changing or cancelling vacation",
         "IT-002 9. Frequently asked questions",
         "HR-008 10. What this guide does not cover",
         "HR-005 12. Contacts",
         "HR-001 1. About this handbook",
+        "HR-003 8. Changing approved vacation",
+        "SEC-003 5. Personal data of employees",
+        "HR-003 11. Responsibilities and questions",
         "SEC-004 10. Review of this policy"
       ],
-      "prompt_tokens": 1687,
+      "prompt_tokens": 1659,
       "answer_tokens": 13,
       "cut_off": false,
-      "seconds_to_first_word": 0.44,
-      "seconds": 0.57
+      "seconds_to_first_word": 0.47,
+      "seconds": 0.58
     },
     {
       "id": "Q15",
@@ -538,18 +538,18 @@
         "HR-102 8. The comparison meeting",
         "HR-101 1. Purpose and confidentiality"
       ],
-      "prompt_tokens": 2046,
+      "prompt_tokens": 2082,
       "answer_tokens": 31,
       "cut_off": false,
-      "seconds_to_first_word": 0.54,
-      "seconds": 0.87
+      "seconds_to_first_word": 0.52,
+      "seconds": 0.8
     },
     {
       "id": "Q16",
       "role": "hr",
       "question": "What is the salary band for a senior product role in Lisbon?",
       "expected": "€49,000 to €59,000 per year (level L3, gross base salary).",
-      "answer": "The salary band for a Senior Product role in Lisbon is €49,000 to €59,000 [1].",
+      "answer": "The salary band for a Senior (L3) Product role in Lisbon is €49,000 to €59,000 [1].",
       "outcome": "answered",
       "cited": [
         "[1] HR-101 4. Bands for Lisbon"
@@ -567,16 +567,16 @@
         "HR-101 3. Bands for Berlin",
         "HR-104 3. Open roles",
         "HR-101 2. How the bands work",
-        "FIN-001 1. Purpose",
         "HR-103 12. Differences between the offices",
-        "HR-003 10. Examples",
         "HR-101 1. Purpose and confidentiality",
-        "HR-003 1. Purpose and scope"
+        "HR-003 10. Examples",
+        "HR-003 1. Purpose and scope",
+        "HR-101 5. Role families"
       ],
-      "prompt_tokens": 3152,
-      "answer_tokens": 30,
+      "prompt_tokens": 3461,
+      "answer_tokens": 34,
       "cut_off": false,
-      "seconds_to_first_word": 0.8,
+      "seconds_to_first_word": 0.83,
       "seconds": 1.14
     },
     {
@@ -584,7 +584,7 @@
       "role": "employee",
       "question": "My laptop was stolen on a train. Whom do I have to tell, and how quickly?",
       "expected": "Tell the Security team immediately, at the latest within 2 hours.",
-      "answer": "You must report the theft to the Security team immediately, at the latest within 2 hours [1][2]. You should write to security@brackenlane.example first and then open a request in the IT portal [1].\n\n**Conditions and Exceptions:**\n*   **Who to tell:** The Security team (contact email: security@brackenlane.example) [1][7]. In urgent cases, you can use the red button in the company chat [7].\n*   **How quickly:** Immediately, at the latest within 2 hours [1][2].\n*   **Exception for travel:** If the theft occurred on a trip, you must still follow the Information Security Policy (SEC-001) regarding reporting time [9].",
+      "answer": "You must report the theft to the Security team immediately, at the latest within 2 hours [1][2]. You should write to security@brackenlane.example first and then open a request in the IT portal [1].\n\n**Conditions and Exceptions:**\n*   **Who to tell:** The Security team (contact email: security@brackenlane.example) [1][7].\n*   **Time limit:** Immediately, at the latest within 2 hours [1][2].\n*   **Process:** Report to Security first, then open an IT portal request to receive a new device [1].\n*   **Exception (Travel):** If the theft occurred on a trip, you must follow the Information Security Policy (SEC-001) regarding reporting timeframes; the Travel & Expense Policy does not change this deadline [9].",
       "outcome": "answered",
       "cited": [
         "[1] IT-001 4. Keeping your laptop safe",
@@ -611,21 +611,22 @@
         "FIN-002 9. Safety and insurance",
         "IT-001 9. Leaving the company"
       ],
-      "prompt_tokens": 1907,
-      "answer_tokens": 155,
+      "prompt_tokens": 1913,
+      "answer_tokens": 174,
       "cut_off": false,
-      "seconds_to_first_word": 0.51,
-      "seconds": 2.25
+      "seconds_to_first_word": 0.48,
+      "seconds": 2.17
     },
     {
       "id": "Q18",
       "role": "employee",
       "question": "Do I need a medical certificate if I am ill for two days?",
       "expected": "It depends on the office. Berlin: no, only if the illness lasts longer than 3 calendar days. Lisbon: yes, from the first day, but a self-declaration can replace it for up to 3 days, 2 times per calendar year.",
-      "answer": "Based on the location of your office, the requirement differs:\n\n*   **Berlin:** You do not need a medical certificate because your illness lasts only 2 days (the threshold is longer than 3 calendar days) [1].\n*   **Lisbon:** You need a medical certificate from the first day of your illness. However, you may use a self-declaration from the national health service instead for short illnesses covering up to 3 days [1].",
+      "answer": "Whether you need a medical certificate depends on your office location and the duration of your illness, as the rules differ between Berlin and Lisbon [1].\n\n**Berlin:**\nYou do **not** need a medical certificate if your illness lasts only 2 days. A certificate is required only if the illness lasts longer than 3 calendar days [1].\n\n**Lisbon:**\nYou **do** need a medical certificate from the first day of your illness, even for short illnesses up to 3 days (which can be covered by a self-declaration) [1].\n\n*Note: These rules apply to employees in Berlin or Lisbon. If you are in another office, please check your contract as the applicable rules depend on the office named there [4].*",
       "outcome": "answered",
       "cited": [
-        "[1] HR-005 3. Medical certificates"
+        "[1] HR-005 3. Medical certificates",
+        "[4] HR-005 1. Purpose"
       ],
       "invalid_markers": [],
       "missing_words": [],
@@ -637,20 +638,20 @@
       "passages": [
         "HR-005 3. Medical certificates",
         "HR-003 7. Illness during vacation",
-        "HR-002 6. Illness during vacation",
-        "HR-005 1. Purpose",
         "HR-005 8. Illness and vacation",
+        "HR-005 1. Purpose",
         "HR-005 5. When your child is ill",
         "HR-005 10. Privacy",
         "HR-005 7. Long illnesses and returning to work",
         "HR-005 9. Staying at home without being ill",
-        "HR-005 2. Reporting an illness"
+        "HR-005 2. Reporting an illness",
+        "HR-005 12. Contacts"
       ],
-      "prompt_tokens": 1858,
-      "answer_tokens": 96,
+      "prompt_tokens": 1829,
+      "answer_tokens": 156,
       "cut_off": false,
-      "seconds_to_first_word": 0.5,
-      "seconds": 1.59
+      "seconds_to_first_word": 0.47,
+      "seconds": 1.95
     },
     {
       "id": "Q19",
@@ -681,11 +682,11 @@
         "SEC-004 9. Questions and answers",
         "SUP-001 3. Severity levels"
       ],
-      "prompt_tokens": 2285,
+      "prompt_tokens": 2343,
       "answer_tokens": 14,
       "cut_off": false,
-      "seconds_to_first_word": 0.59,
-      "seconds": 0.74
+      "seconds_to_first_word": 0.57,
+      "seconds": 0.69
     },
     {
       "id": "Q20",
@@ -704,20 +705,20 @@
       "leaked_passages": 0,
       "passages": [
         "HR-007 10. Useful things to know",
-        "FIN-001 5. Expenses that are reimbursed",
         "HR-006 7. Feeding and childcare",
         "HR-007 5. Your equipment",
         "HR-001 5. Benefits",
         "IT-001 2. Your equipment",
         "HR-001 2. Our company",
-        "HR-002 7. Vacation when leaving the company",
-        "FIN-001 1. Purpose",
-        "HR-004 1. Purpose"
+        "HR-004 1. Purpose",
+        "HR-001 4. Pay",
+        "HR-001 9. Security and equipment",
+        "HR-005 4. Pay during illness"
       ],
-      "prompt_tokens": 2158,
+      "prompt_tokens": 2278,
       "answer_tokens": 13,
       "cut_off": false,
-      "seconds_to_first_word": 0.55,
+      "seconds_to_first_word": 0.56,
       "seconds": 0.68
     }
   ]

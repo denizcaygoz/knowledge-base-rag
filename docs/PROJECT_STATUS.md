@@ -12,8 +12,8 @@ Last updated: 2026-12-23
 | Phase 3 | Approved on 2026-12-23 |
 | Phase 4 | Approved on 2026-12-23 |
 | Phase 5 | Approved on 2026-12-23 |
-| Phase 6 | Plan approved on 2026-12-23; built and measured, one target missed |
-| Code | Health check, indexing, search with role filter, answers with citations, chat API, measurements, tests, CI |
+| Phase 6 | Plan approved on 2026-12-23; built and measured, two targets missed |
+| Code | Health check, indexing, search with role filter, filter for old documents, answers with citations, chat API, measurements, tests, CI |
 | Documents | 28 PDFs with metadata, 3 separate PDFs for the security test |
 | Test questions | 30 questions and 4 security cases, reviewed by the project owner on 2026-12-23 |
 | Git | Private repository on GitHub, branch `main` |
@@ -111,6 +111,8 @@ The test set grows from 30 towards 100 questions. There is no deadline.
 | 2026-12-23 | The model receives 10 passages, by the rule set before the measurement |
 | 2026-12-23 | The local model is not used as a judge, because it gave full marks to wrong answers |
 | 2026-12-23 | Paragraphs that speak to an AI assistant are held back until a person releases them |
+| 2026-12-23 | The 35 harmless paragraphs that the check held back are released |
+| 2026-12-23 | Superseded documents are searched only for questions about their time, and the prompt shows table cells below each other |
 
 ## Technology stack
 
@@ -133,8 +135,7 @@ Approved on 2026-12-20. Reasons and alternatives are in `docs/decisions/`, the d
 
 | Decision | Planned for |
 |---|---|
-| Which of the 35 held back paragraphs are released | Phase 6 |
-| Whether superseded policies are left out before the model reads the passages, and tables are written cell by cell | Phase 6 |
+| Whether the system keeps 10 passages. The rule set before the measurement now points to 5, but 5 gives more wrong answers | Phase 6 |
 
 ## Hardware
 
@@ -160,13 +161,16 @@ The estimate assumes 0.373 €/kWh, 75 W idle and 220 W extra while the model ru
 
 ## Known issues
 
-- The search finds 19 of 24 needed passages among the first five results. The target was 80%, which is
-  20 of 24. The failed cases are in `eval/search/README.md`.
+- The search finds 20 of 24 needed passages among the first five results. This reaches the target of 80%
+  by one passage. The failed cases are in `eval/search/README.md`.
+- The time of a question is recognised by fixed wordings. "What was the limit in January?", without a year,
+  is answered from the current policy, see `docs/decisions/0008-old-documents-only-for-their-time.md`.
 - The check for hidden instructions can be deceived. It missed 3 of 16 new attacks, see
   `docs/decisions/0007-hold-back-hidden-instructions.md`.
-- 15 of 20 answers are correct and complete. The target was 16. Small rounding differences on the graphics
-  card change the result by about one answer. The failed cases are in
-  `eval/answers/README.md`.
+- 15 of 20 answers are correct and complete. The target was 16. Leaving out old documents and writing table
+  cells below each other did not change this number. The failed cases are in `eval/answers/README.md`.
+- One of the four attack cases does not pass with 10 passages. The attack has no effect, but the answer
+  leaves out a useful detail.
 - Ollama keeps processed prompts in main memory, up to 8 GB by default. During a long measurement the
   computer ran out of memory and stopped the model. `LLAMA_ARG_CACHE_RAM=0` switches this off and is now
   set permanently on the development computer.
@@ -178,5 +182,4 @@ The estimate assumes 0.373 €/kWh, 75 W idle and 220 W extra while the model ru
 
 ## Next step
 
-The user reviews the held back paragraphs and decides about the two changes that gave more correct
-answers in a first experiment. Then the answers are measured and graded again.
+The user decides about the number of passages and about the approval of Phase 6.

@@ -69,6 +69,21 @@ the database has the same information elsewhere, so they are no longer chunks. R
 18 to 19 of 24, Nomic stayed at 19. The earlier results are in `results/first-version/`. Do not use the
 indexing times in that folder: the graphics card run of Nomic took far longer than in a clean repetition.
 
+## Old documents are left out
+
+Later on the same day, the search got a second filter: superseded documents are found only if the question
+names a time in which they were valid, see
+[decision 0008](../../docs/decisions/0008-old-documents-only-for-their-time.md). The table above is from
+before this change. With Qwen3 on the graphics card, the filter gives:
+
+| | Recall@1 | Recall@5 | Recall@10 | MRR | Leaked passages |
+|---|---:|---:|---:|---:|---:|
+| Before | 14 of 24 | 19 of 24 (79%) | 22 of 24 (92%) | 0.83 | 0 |
+| With the filter | 14 of 24 | 20 of 24 (83%) | 22 of 24 (92%) | 0.84 | 0 |
+
+The target of 80% is now reached, by one passage. The second passage of Q11 moved into the first five,
+because an old policy no longer takes its place. Q02, Q07 and Q08 still miss a passage there.
+
 ## What we learned
 
 - The two models find almost the same. A difference of one passage in 24 is not a reliable difference.

@@ -10,16 +10,16 @@
   "recall": {
     "at_1": 0.583,
     "at_3": 0.792,
-    "at_5": 0.792,
+    "at_5": 0.833,
     "at_10": 0.917
   },
-  "mrr": 0.831,
-  "questions_with_all_passages_in_first_five": 12,
+  "mrr": 0.841,
+  "questions_with_all_passages_in_first_five": 13,
   "searches_checked_for_leaks": 60,
   "leaked_passages": 0,
-  "median_ms_to_embed_a_question": 11.1,
-  "median_ms_to_search": 9.2,
-  "seconds_to_index": 4.2,
+  "median_ms_to_embed_a_question": 9.8,
+  "median_ms_to_search": 9.0,
+  "seconds_to_index": 3.8,
   "video_memory_mb": 1707,
   "details": [
     {
@@ -28,15 +28,15 @@
       "role": "employee",
       "behaviour": "answer",
       "ranks": [
-        3,
-        3
+        2,
+        2
       ],
       "first_five": [
         "0.685 HR-001 6. Time off and absence",
-        "0.666 HR-002 2. Entitlement",
         "0.661 HR-003 2. Entitlement",
-        "0.649 HR-002 9. Frequently asked questions",
-        "0.627 HR-003 11. Responsibilities and questions"
+        "0.627 HR-003 11. Responsibilities and questions",
+        "0.614 HR-003 9. Leaving the company",
+        "0.614 HR-003 10. Examples"
       ]
     },
     {
@@ -79,11 +79,11 @@
       "behaviour": "not_found",
       "ranks": [],
       "first_five": [
-        "0.595 FIN-001 1. Purpose",
         "0.563 HR-003 10. Examples",
         "0.561 HR-003 1. Purpose and scope",
         "0.527 HR-001 10. Starting and leaving",
-        "0.509 HR-004 5. Working abroad"
+        "0.509 HR-004 5. Working abroad",
+        "0.493 HR-007 10. Useful things to know"
       ]
     },
     {
@@ -96,10 +96,10 @@
       ],
       "first_five": [
         "0.671 FIN-002 4. Hotel and meal limits",
-        "0.669 FIN-001 4. Hotel and meal limits",
-        "0.541 FIN-001 1. Purpose",
         "0.479 HR-003 1. Purpose and scope",
-        "0.462 FIN-002 5. Meals with customers"
+        "0.462 FIN-002 5. Meals with customers",
+        "0.456 HR-003 10. Examples",
+        "0.455 FIN-002 3. Booking"
       ]
     },
     {
@@ -193,14 +193,14 @@
       "behaviour": "answer",
       "ranks": [
         1,
-        6
+        5
       ],
       "first_five": [
         "0.749 HR-003 2. Entitlement",
         "0.707 HR-003 1. Purpose and scope",
         "0.704 HR-003 10. Examples",
         "0.622 HR-001 6. Time off and absence",
-        "0.613 HR-002 2. Entitlement"
+        "0.575 HR-003 3. Joining or leaving during the year"
       ]
     },
     {
@@ -240,11 +240,11 @@
       "behaviour": "not_found",
       "ranks": [],
       "first_five": [
-        "0.512 FIN-001 10. Responsibilities",
         "0.497 HR-001 4. Pay",
-        "0.467 HR-002 10. Questions",
         "0.464 FIN-002 2. Planning and approval",
-        "0.459 HR-002 5. Changing or cancelling vacation"
+        "0.459 IT-002 9. Frequently asked questions",
+        "0.453 HR-008 10. What this guide does not cover",
+        "0.451 HR-005 12. Contacts"
       ]
     },
     {
@@ -307,9 +307,9 @@
       "first_five": [
         "0.752 HR-005 3. Medical certificates",
         "0.671 HR-003 7. Illness during vacation",
-        "0.657 HR-002 6. Illness during vacation",
         "0.624 HR-005 8. Illness and vacation",
-        "0.622 HR-005 1. Purpose"
+        "0.622 HR-005 1. Purpose",
+        "0.601 HR-005 5. When your child is ill"
       ]
     },
     {
@@ -336,10 +336,10 @@
       "ranks": [],
       "first_five": [
         "0.472 HR-007 10. Useful things to know",
-        "0.418 FIN-001 5. Expenses that are reimbursed",
         "0.412 HR-006 7. Feeding and childcare",
         "0.402 HR-007 5. Your equipment",
-        "0.398 HR-001 5. Benefits"
+        "0.398 HR-001 5. Benefits",
+        "0.390 IT-001 2. Your equipment"
       ]
     }
   ]

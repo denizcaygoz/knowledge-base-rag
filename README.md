@@ -5,8 +5,8 @@ Brackenlane and all of its documents are fictional.
 
 **Status:** in development. The system answers questions in the terminal, cites the pages and
 respects the role of the user. The chat page is not built yet. In the
-[first measurement](eval/answers/README.md), 15 of 20 answers were correct and complete. All four attack
-cases are stopped, but the check behind this can be deceived. See [project status](docs/PROJECT_STATUS.md),
+[latest measurement](eval/answers/README.md), 15 of 20 answers were correct and complete; the target is 16.
+None of the four test attacks had an effect, but the check behind this can be deceived. See [project status](docs/PROJECT_STATUS.md),
 [architecture](docs/ARCHITECTURE.md) and the [dataset](docs/DATASET.md).
 
 ## Run it
