@@ -1,5 +1,83 @@
 @import 'tailwindcss';
 
+/*
+ * Neutral surfaces with one accent: the yellow of a highlighter. It marks the number of a source in
+ * the answer and the same source in the PDF, so both are recognised as belonging together.
+ */
+@theme {
+  --color-page: light-dark(#ffffff, #17181b);
+  --color-panel: light-dark(#f3f4f6, #101113);
+  --color-raised: light-dark(#ffffff, #212327);
+  --color-line: light-dark(#dadde2, #34373d);
+  --color-ink: light-dark(#1b1d21, #eceef1);
+  --color-muted: light-dark(#5b616b, #a2a8b3);
+  --color-marker: #ffdf57;
+  --color-warning: light-dark(#9a3412, #fdba74);
+  --color-good: light-dark(#166534, #86efac);
+}
+
 :root {
   color-scheme: light dark;
+}
+
+@layer base {
+  body {
+    background: var(--color-page);
+    color: var(--color-ink);
+  }
+
+  button:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .source-number {
+    display: inline-block;
+    min-width: 1.25rem;
+    padding: 0 0.3rem;
+    border-radius: 0.2rem;
+    background: var(--color-marker);
+    color: #1b1d21;
+    font-size: 0.75rem;
+    line-height: 1.25rem;
+    font-weight: 600;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .answer {
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+
+    > * + *,
+    li + li,
+    li > ul,
+    li > ol {
+      margin-top: 0.5rem;
+    }
+
+    ul {
+      list-style: disc;
+      padding-left: 1.25rem;
+    }
+
+    ol {
+      list-style: decimal;
+      padding-left: 1.5rem;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+      font-weight: 600;
+    }
+  }
 }

@@ -6,7 +6,7 @@ Last updated: 2026-12-23
 
 | Item | Status |
 |---|---|
-| Current phase | Phase 7: Interface, planning |
+| Current phase | Phase 7: Interface |
 | Phase 1 | Approved on 2026-12-20 |
 | Phase 2 | Approved on 2026-12-23 |
 | Phase 3 | Approved on 2026-12-23 |
@@ -66,7 +66,7 @@ internal company PDFs, shows the exact source page, and respects the user's role
 | 4 | PDF generation and the first 30 test questions | Done |
 | 5 | PDF processing, chunking, embeddings, role-filtered search, retrieval measurement | Done |
 | 6 | RAG answers, page citations, first end-to-end measurement | Done |
-| 7 | Interface: chat, PDF viewer, role switcher, Retrieval Inspector | Planning |
+| 7 | Interface: chat, PDF viewer, role switcher, Retrieval Inspector | In progress |
 | 8 | Experiments: chunk size, hybrid search, reranking | Not started |
 | 9 | README and demo video | Not started |
 
@@ -115,6 +115,8 @@ The test set grows from 30 towards 100 questions. There is no deadline.
 | 2026-12-23 | Superseded documents are searched only for questions about their time, and the prompt shows table cells below each other |
 | 2026-12-23 | The model keeps 10 passages. The rule for a tie pointed to 5, but 5 gives three wrong answers instead of one |
 | 2026-12-23 | Phase 6 approved with 15 of 20 correct answers. No further tuning on the same 20 questions; Phase 7 planning started |
+| 2026-12-23 | Phase 7 plan approved: example questions with their expected answer, only the current conversation, no rating buttons, no landing page |
+| 2026-12-23 | react-markdown displays the answers. Images and links in answers are never shown |
 
 ## Technology stack
 
@@ -137,7 +139,7 @@ Approved on 2026-12-20. Reasons and alternatives are in `docs/decisions/`, the d
 
 | Decision | Planned for |
 |---|---|
-| Plan for the interface | Phase 7 |
+| Look of the chat page | Phase 7 |
 
 ## Hardware
 
@@ -184,4 +186,5 @@ The estimate assumes 0.373 €/kWh, 75 W idle and 220 W extra while the model ru
 
 ## Next step
 
-The user reviews the plan for Phase 7. No code is written before the approval.
+The user looks at the first version of the chat page. Then the PDF viewer, the Retrieval Inspector, the
+document list and follow-up questions are added.
