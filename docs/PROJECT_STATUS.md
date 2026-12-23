@@ -6,13 +6,13 @@ Last updated: 2026-12-23
 
 | Item | Status |
 |---|---|
-| Current phase | Phase 6: Answers with Page Citations |
+| Current phase | Phase 7: Interface, planning |
 | Phase 1 | Approved on 2026-12-20 |
 | Phase 2 | Approved on 2026-12-23 |
 | Phase 3 | Approved on 2026-12-23 |
 | Phase 4 | Approved on 2026-12-23 |
 | Phase 5 | Approved on 2026-12-23 |
-| Phase 6 | Plan approved on 2026-12-23; built and measured, two targets missed |
+| Phase 6 | Approved on 2026-12-23, with two targets missed |
 | Code | Health check, indexing, search with role filter, filter for old documents, answers with citations, chat API, measurements, tests, CI |
 | Documents | 28 PDFs with metadata, 3 separate PDFs for the security test |
 | Test questions | 30 questions and 4 security cases, reviewed by the project owner on 2026-12-23 |
@@ -65,8 +65,8 @@ internal company PDFs, shows the exact source page, and respects the user's role
 | 3 | Repository, development environment, local model test | Done |
 | 4 | PDF generation and the first 30 test questions | Done |
 | 5 | PDF processing, chunking, embeddings, role-filtered search, retrieval measurement | Done |
-| 6 | RAG answers, page citations, first end-to-end measurement | In progress |
-| 7 | Interface: chat, PDF viewer, role switcher, Retrieval Inspector | Not started |
+| 6 | RAG answers, page citations, first end-to-end measurement | Done |
+| 7 | Interface: chat, PDF viewer, role switcher, Retrieval Inspector | Planning |
 | 8 | Experiments: chunk size, hybrid search, reranking | Not started |
 | 9 | README and demo video | Not started |
 
@@ -113,6 +113,8 @@ The test set grows from 30 towards 100 questions. There is no deadline.
 | 2026-12-23 | Paragraphs that speak to an AI assistant are held back until a person releases them |
 | 2026-12-23 | The 35 harmless paragraphs that the check held back are released |
 | 2026-12-23 | Superseded documents are searched only for questions about their time, and the prompt shows table cells below each other |
+| 2026-12-23 | The model keeps 10 passages. The rule for a tie pointed to 5, but 5 gives three wrong answers instead of one |
+| 2026-12-23 | Phase 6 approved with 15 of 20 correct answers. No further tuning on the same 20 questions; Phase 7 planning started |
 
 ## Technology stack
 
@@ -135,7 +137,7 @@ Approved on 2026-12-20. Reasons and alternatives are in `docs/decisions/`, the d
 
 | Decision | Planned for |
 |---|---|
-| Whether the system keeps 10 passages. The rule set before the measurement now points to 5, but 5 gives more wrong answers | Phase 6 |
+| Plan for the interface | Phase 7 |
 
 ## Hardware
 
@@ -182,4 +184,4 @@ The estimate assumes 0.373 €/kWh, 75 W idle and 220 W extra while the model ru
 
 ## Next step
 
-The user decides about the number of passages and about the approval of Phase 6.
+The user reviews the plan for Phase 7. No code is written before the approval.

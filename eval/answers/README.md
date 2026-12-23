@@ -47,7 +47,8 @@ the target is reached. In both cases the written criteria support the lower grad
 
 The rule was to take the setting with more correct answers, and 5 in case of a tie. By this rule it would be
 5. The system still uses 10, because 5 gives three wrong answers instead of one and misses the target for
-the citations. This departs from the rule, so the project owner has to confirm it.
+the citations. This departs from the rule. The project owner confirmed it after seeing both
+results.
 
 ## Failed answers with 10 passages
 
