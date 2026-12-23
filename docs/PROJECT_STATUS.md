@@ -6,10 +6,11 @@ Last updated: 2026-12-23
 
 | Item | Status |
 |---|---|
-| Current phase | Phase 3: Repository, Development Environment & Local Model Test |
+| Current phase | Phase 4: PDF Generation & First Test Questions |
 | Phase 1 | Approved on 2026-12-20 |
 | Phase 2 | Approved on 2026-12-23 |
-| Phase 3 | Finished on 2026-12-23, waiting for the user's review |
+| Phase 3 | Approved on 2026-12-23 |
+| Phase 4 | Plan presented, not approved yet |
 | Code | Project skeleton: health check in backend and frontend, database, tests, CI |
 | Git | Private repository on GitHub, branch `main` |
 
@@ -57,8 +58,8 @@ internal company PDFs, shows the exact source page, and respects the user's role
 | 0 | Discovery and requirements | Done |
 | 1 | Fictional company, PDF list, roles and permissions | Done |
 | 2 | Architecture and technology selection | Done |
-| 3 | Repository, development environment, local model test | In review |
-| 4 | PDF generation and the first 30 test questions | Not started |
+| 3 | Repository, development environment, local model test | Done |
+| 4 | PDF generation and the first 30 test questions | Planning |
 | 5 | PDF processing, chunking, embeddings, role-filtered search, retrieval measurement | Not started |
 | 6 | RAG answers, page citations, first end-to-end measurement | Not started |
 | 7 | Interface: chat, PDF viewer, role switcher, Retrieval Inspector | Not started |
@@ -88,6 +89,7 @@ The test set grows from 30 towards 100 questions. There is no deadline.
 | 2026-12-23 | Phase 3 approved |
 | 2026-12-23 | Docker is used through `sudo`; the user account does not join the `docker` group |
 | 2026-12-23 | The LLM is Qwen3.5 4B (Q4_K_M) |
+| 2026-12-23 | Phase 3 completed and approved; Phase 4 planning started |
 
 ## Technology stack
 
@@ -143,4 +145,4 @@ The estimate assumes 0.373 €/kWh, 75 W idle and 220 W extra while the model ru
 
 ## Next step
 
-The user reviews Phase 3. Phase 4 starts only after explicit approval.
+The user decides on the Phase 4 plan. No PDF is written before that.
