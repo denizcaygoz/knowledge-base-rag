@@ -148,8 +148,7 @@ tr_docs/    Turkish copies of the documentation, local only, ignored by git
 
 | Question | Phase |
 |---|---|
-| Which LLM | 3 |
 | Chunk size and overlap | 5, then measured in 8 |
-| Which embedding model | 5 |
+| Which embedding model, and whether it runs on the graphics card or the processor | 5 |
 | What the interface does with an answer that has no valid citation | 6 |
 | Whether hybrid search or reranking helps | 8 |

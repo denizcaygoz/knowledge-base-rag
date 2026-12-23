@@ -1,7 +1,6 @@
 # Choosing the Local LLM
 
-Status: measured and rated. Qwen3.5 4B is proposed, the final decision is open. **Never index this
-folder.**
+Status: finished on 2026-12-23. **Qwen3.5 4B was chosen.** Never index this folder.
 
 ## Method
 

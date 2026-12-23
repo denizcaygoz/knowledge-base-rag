@@ -13,7 +13,8 @@ You need Docker, [uv](https://docs.astral.sh/uv/), Node.js 22.12 or newer and
 [Ollama](https://ollama.com/download).
 
 1. Copy `.env.example` to `.env` and set a database password.
-2. Download the model: `ollama pull qwen3.5:4b-q4_K_M`
+2. Start Ollama with `OLLAMA_NO_CLOUD=1`, so that it can only use local models, and download the
+   model: `ollama pull qwen3.5:4b-q4_K_M`
 3. Install the libraries: `make setup`
 4. Start the database: `make db`, or `make db DOCKER="sudo docker"` if your account may not use
    Docker directly.

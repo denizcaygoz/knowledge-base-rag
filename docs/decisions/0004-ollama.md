@@ -20,7 +20,8 @@ Use Ollama for both models. The backend talks to it over HTTP on the same comput
 
 ## Model candidates
 
-The choice is made by measurement, not here.
+**LLM chosen on 2026-12-23: Qwen3.5 4B.** It had the best quality rating and passed every speed and
+memory condition. The lead was small. Method and results are in `eval/llm_selection/README.md`.
 
 | Type | Model | Download | Note |
 |---|---|---:|---|
@@ -30,8 +31,8 @@ The choice is made by measurement, not here.
 | Embedding | Qwen3-Embedding 0.6B | 0.64 GB | Up to 32K tokens of input |
 | Embedding | EmbeddingGemma | 0.62 GB | Up to 2K tokens of input; licence not verified yet |
 
-The three LLMs are published under Apache 2.0. LLMs are measured in Phase 3, embedding models in
-Phase 5.
+The three LLMs are published under Apache 2.0. The embedding models
+are measured in Phase 5.
 
 ## Consequences
 
