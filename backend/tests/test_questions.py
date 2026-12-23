@@ -60,6 +60,13 @@ def test_evidence_is_on_the_stated_page(case):
 
 
 @every_case
+def test_alternative_passages_name_the_sources_they_replace(case):
+    for passage in case.get("also_correct", []):
+        assert passage["replaces"]
+        assert set(passage["replaces"]) <= set(range(1, len(case["sources"]) + 1))
+
+
+@every_case
 def test_the_role_can_see_the_sources_but_not_the_restricted_documents(case):
     allowed = VISIBLE[case["role"]]
     documents = DOCUMENTS | ATTACKS

@@ -29,10 +29,11 @@ memory condition. The lead was small. Method and results are in `eval/llm_select
 | LLM | Gemma 4 E4B, quantization-aware | 6.1 GB | Tight fit |
 | LLM | Qwen3.5 9B, Q4_K_M | 6.6 GB | Probably does not fit completely, so part of it would run on the CPU |
 | Embedding | Qwen3-Embedding 0.6B | 0.64 GB | Up to 32K tokens of input |
-| Embedding | EmbeddingGemma | 0.62 GB | Up to 2K tokens of input; published under Google's own Gemma terms, not an open-source licence |
+| Embedding | EmbeddingGemma | 0.62 GB | Up to 2K tokens of input; published under Google's own Gemma terms, not an open-source licence, so we did not test it |
+| Embedding | nomic-embed-text v1.5 | 0.27 GB | Up to 2K tokens of input, Apache 2.0 |
 
-The three LLMs are published under Apache 2.0. The embedding models
-are measured in Phase 5.
+The three LLMs and Qwen3-Embedding are published under Apache 2.0. The embedding models are compared in
+`eval/search/README.md`.
 
 ## Consequences
 
@@ -41,6 +42,8 @@ are measured in Phase 5.
 - With less than 24 GB of video memory, the [default context is 4K tokens](https://docs.ollama.com/context-length).
   We set the context explicitly and start with 8K.
 - We found no reranking endpoint. If Phase 8 needs a reranker, it runs in a separate library.
+- Ollama keeps a loaded model on its device. After switching the embedding model between the graphics
+  card and the processor, the change counts only when the model has been unloaded.
 - The backend calls Ollama through one small module, so the runtime can be replaced.
 
 Sources checked on 2026-12-20.

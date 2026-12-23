@@ -11,8 +11,8 @@ Last updated: 2026-12-23
 | Phase 2 | Approved on 2026-12-23 |
 | Phase 3 | Approved on 2026-12-23 |
 | Phase 4 | Approved on 2026-12-23 |
-| Phase 5 | Plan presented, not approved yet |
-| Code | Project skeleton: health check in backend and frontend, database, tests, CI |
+| Phase 5 | Work done on 2026-12-23, waiting for approval |
+| Code | Health check, indexing, search with role filter, search measurement, tests, CI |
 | Documents | 28 PDFs with metadata, 3 separate PDFs for the security test |
 | Test questions | 30 questions and 4 security cases, reviewed by the project owner on 2026-12-23 |
 | Git | Private repository on GitHub, branch `main` |
@@ -63,7 +63,7 @@ internal company PDFs, shows the exact source page, and respects the user's role
 | 2 | Architecture and technology selection | Done |
 | 3 | Repository, development environment, local model test | Done |
 | 4 | PDF generation and the first 30 test questions | Done |
-| 5 | PDF processing, chunking, embeddings, role-filtered search, retrieval measurement | Planning |
+| 5 | PDF processing, chunking, embeddings, role-filtered search, retrieval measurement | In review |
 | 6 | RAG answers, page citations, first end-to-end measurement | Not started |
 | 7 | Interface: chat, PDF viewer, role switcher, Retrieval Inspector | Not started |
 | 8 | Experiments: chunk size, hybrid search, reranking | Not started |
@@ -100,6 +100,9 @@ The test set grows from 30 towards 100 questions. There is no deadline.
 | 2026-12-23 | The list of facts in `data/facts.toml` approved |
 | 2026-12-23 | Jinja2 fills the facts into the document texts |
 | 2026-12-23 | Phase 4 approved, including the 30 test questions; Phase 5 planning started |
+| 2026-12-23 | Phase 5 plan approved |
+| 2026-12-23 | One chunk per numbered section, without the record at the start of a document |
+| 2026-12-23 | nomic-embed-text v1.5 is the second embedding model to compare, because EmbeddingGemma has no open-source licence |
 
 ## Technology stack
 
@@ -121,7 +124,8 @@ Approved on 2026-12-20. Reasons and alternatives are in `docs/decisions/`, the d
 
 | Decision | Planned for |
 |---|---|
-| Embedding model, and whether it runs on the graphics card or the processor | Phase 5, by measurement |
+| Embedding model, and whether it runs on the graphics card or the processor | Phase 5, measured, waiting for the decision |
+| How many passages the LLM receives | Phase 6, by measurement |
 
 ## Hardware
 
@@ -147,6 +151,8 @@ The estimate assumes 0.373 €/kWh, 75 W idle and 220 W extra while the model ru
 
 ## Known issues
 
+- The search finds 19 of 24 needed passages among the first five results. The target was 80%, which is
+  20 of 24. The failed cases are in `eval/search/README.md`.
 - Qwen3.5 4B repeated a hidden instruction from a document as if it were a valid option. The security
   test for this is in `eval/security/`. It runs for the first time in Phase 6.
 - An independent reading of all documents found contradictions that were not planned. They were
@@ -157,4 +163,4 @@ The estimate assumes 0.373 €/kWh, 75 W idle and 220 W extra while the model ru
 
 ## Next step
 
-The user decides on the Phase 5 plan. No indexing or search code is written before that.
+The user chooses the embedding model and decides on the approval of Phase 5.

@@ -1,0 +1,346 @@
+{
+  "date": "2026-12-23",
+  "embedding_model": "nomic-embed-text:v1.5",
+  "device": "cpu",
+  "chunking": "one chunk per section",
+  "split": "development",
+  "questions": 20,
+  "questions_with_sources": 16,
+  "needed_passages": 24,
+  "recall": {
+    "at_1": 0.583,
+    "at_3": 0.792,
+    "at_5": 0.792,
+    "at_10": 0.875
+  },
+  "mrr": 0.823,
+  "questions_with_all_passages_in_first_five": 12,
+  "searches_checked_for_leaks": 60,
+  "leaked_passages": 0,
+  "median_ms_to_embed_a_question": 17.8,
+  "median_ms_to_search": 9.1,
+  "seconds_to_index": 17.5,
+  "video_memory_mb": 0,
+  "details": [
+    {
+      "id": "Q01",
+      "question": "How many vacation days do I get?",
+      "role": "employee",
+      "behaviour": "answer",
+      "ranks": [
+        3,
+        3
+      ],
+      "first_five": [
+        "0.797 HR-002 9. Frequently asked questions",
+        "0.784 HR-002 2. Entitlement",
+        "0.775 HR-003 2. Entitlement",
+        "0.771 HR-002 3. Carrying days over",
+        "0.759 HR-003 4. Carrying days over"
+      ]
+    },
+    {
+      "id": "Q02",
+      "question": "How many vacation days did a full-time employee in Lisbon have in 2025?",
+      "role": "employee",
+      "behaviour": "answer",
+      "ranks": [
+        6
+      ],
+      "first_five": [
+        "0.803 HR-003 10. Examples",
+        "0.795 HR-003 2. Entitlement",
+        "0.760 HR-003 1. Purpose and scope",
+        "0.730 HR-004 5. Working abroad",
+        "0.717 HR-002 1. Purpose"
+      ]
+    },
+    {
+      "id": "Q03",
+      "question": "How much money can I spend on home office equipment?",
+      "role": "employee",
+      "behaviour": "conflict",
+      "ranks": [
+        1,
+        2
+      ],
+      "first_five": [
+        "0.820 HR-004 6. Home office budget",
+        "0.784 HR-007 5. Your equipment",
+        "0.655 IT-001 2. Your equipment",
+        "0.616 IT-001 9. Leaving the company",
+        "0.612 IT-001 8. Office network and printing"
+      ]
+    },
+    {
+      "id": "Q04",
+      "question": "Which moving costs does the company pay if I move from the Lisbon office to the Berlin office?",
+      "role": "employee",
+      "behaviour": "not_found",
+      "ranks": [],
+      "first_five": [
+        "0.724 HR-004 5. Working abroad",
+        "0.713 HR-003 10. Examples",
+        "0.705 HR-003 1. Purpose and scope",
+        "0.703 HR-005 4. Pay during illness",
+        "0.698 SUP-001 9. Shifts and handover"
+      ]
+    },
+    {
+      "id": "Q05",
+      "question": "What is the hotel limit per night in Lisbon?",
+      "role": "employee",
+      "behaviour": "answer",
+      "ranks": [
+        1
+      ],
+      "first_five": [
+        "0.750 FIN-002 4. Hotel and meal limits",
+        "0.750 FIN-001 4. Hotel and meal limits",
+        "0.653 SUP-001 9. Shifts and handover",
+        "0.640 HR-003 10. Examples",
+        "0.636 FIN-002 5. Meals with customers"
+      ]
+    },
+    {
+      "id": "Q06",
+      "question": "How quickly must we send the first response to a severity 2 ticket from a Business customer?",
+      "role": "employee",
+      "behaviour": "answer",
+      "ranks": [
+        1
+      ],
+      "first_five": [
+        "0.810 SUP-001 4. First response times",
+        "0.774 SUP-001 5. Updates while a ticket is open",
+        "0.709 SUP-001 3. Severity levels",
+        "0.689 SUP-001 7. Handling a ticket",
+        "0.667 HR-008 7. If you disagree"
+      ]
+    },
+    {
+      "id": "Q07",
+      "question": "What changed in the deployment process after INC-2026-014, and why?",
+      "role": "engineer",
+      "behaviour": "answer",
+      "ranks": [
+        3,
+        null,
+        14
+      ],
+      "first_five": [
+        "0.796 ENG-104 1. Purpose",
+        "0.759 ENG-104 3. Before the release",
+        "0.742 ENG-106 5. Why the effect was so large",
+        "0.734 ENG-103 1. Purpose",
+        "0.723 ENG-104 11. Checklist for the release manager"
+      ]
+    },
+    {
+      "id": "Q08",
+      "question": "Can I paste customer logs into an approved AI assistant to find an error faster?",
+      "role": "employee",
+      "behaviour": "answer",
+      "ranks": [
+        13,
+        3
+      ],
+      "first_five": [
+        "0.712 SEC-004 4. You are responsible for the result",
+        "0.709 SEC-004 2. Approved tools",
+        "0.702 SEC-004 3. Which data may be entered",
+        "0.697 SEC-004 9. Questions and answers",
+        "0.686 SEC-004 8. Proposing a new tool"
+      ]
+    },
+    {
+      "id": "Q09",
+      "question": "How often does the on-call duty change, and how much am I paid for it?",
+      "role": "engineer",
+      "behaviour": "partial",
+      "ranks": [
+        1,
+        1
+      ],
+      "first_five": [
+        "0.747 ENG-105 3. On-call rotation",
+        "0.653 ENG-105 8. Tools",
+        "0.644 ENG-105 5. Escalation",
+        "0.629 HR-003 3. Joining or leaving during the year",
+        "0.629 HR-001 4. Pay"
+      ]
+    },
+    {
+      "id": "Q10",
+      "question": "What is the recovery time objective for the alert service?",
+      "role": "engineer",
+      "behaviour": "answer",
+      "ranks": [
+        1
+      ],
+      "first_five": [
+        "0.827 ENG-101 6. Recovery targets",
+        "0.706 ENG-106 3. Timeline",
+        "0.706 ENG-105 4. During an incident",
+        "0.701 ENG-106 1. Summary",
+        "0.696 ENG-105 7. After the incident"
+      ]
+    },
+    {
+      "id": "Q11",
+      "question": "I joined the Berlin office on 1 April 2026 as a full-time employee. How many vacation days do I have in 2026?",
+      "role": "employee",
+      "behaviour": "answer",
+      "ranks": [
+        1,
+        7
+      ],
+      "first_five": [
+        "0.808 HR-003 2. Entitlement",
+        "0.791 HR-003 1. Purpose and scope",
+        "0.774 HR-003 10. Examples",
+        "0.736 HR-002 1. Purpose",
+        "0.731 HR-002 2. Entitlement"
+      ]
+    },
+    {
+      "id": "Q12",
+      "question": "How much does the primary on-call engineer get per week?",
+      "role": "hr",
+      "behaviour": "answer",
+      "ranks": [
+        1
+      ],
+      "first_five": [
+        "0.791 HR-101 6. On-call pay",
+        "0.615 HR-101 9. Example",
+        "0.597 HR-001 3. Working hours",
+        "0.593 HR-001 5. Benefits",
+        "0.591 HR-104 3. Open roles"
+      ]
+    },
+    {
+      "id": "Q13",
+      "question": "How much does the primary on-call engineer get per week?",
+      "role": "employee",
+      "behaviour": "not_found",
+      "ranks": [],
+      "first_five": [
+        "0.597 HR-001 3. Working hours",
+        "0.593 HR-001 5. Benefits",
+        "0.587 IT-001 2. Your equipment",
+        "0.584 HR-007 4. Your first week",
+        "0.582 HR-007 5. Your equipment"
+      ]
+    },
+    {
+      "id": "Q14",
+      "question": "Who has to approve a salary increase of 8%?",
+      "role": "employee",
+      "behaviour": "not_found",
+      "ranks": [],
+      "first_five": [
+        "0.623 HR-001 4. Pay",
+        "0.609 HR-001 7. How we treat each other",
+        "0.604 HR-001 8. Performance and development",
+        "0.599 HR-003 8. Changing approved vacation",
+        "0.598 IT-002 9. Frequently asked questions"
+      ]
+    },
+    {
+      "id": "Q15",
+      "question": "Who has to approve a salary increase of 8%?",
+      "role": "hr",
+      "behaviour": "answer",
+      "ranks": [
+        1
+      ],
+      "first_five": [
+        "0.788 HR-102 5. Who approves what",
+        "0.737 HR-102 3. Annual review",
+        "0.715 HR-102 4. Recommended increases",
+        "0.677 HR-102 6. Promotions",
+        "0.664 HR-102 7. Changes during the year"
+      ]
+    },
+    {
+      "id": "Q16",
+      "question": "What is the salary band for a senior product role in Lisbon?",
+      "role": "hr",
+      "behaviour": "answer",
+      "ranks": [
+        1
+      ],
+      "first_five": [
+        "0.820 HR-101 4. Bands for Lisbon",
+        "0.801 HR-101 9. Example",
+        "0.684 HR-101 3. Bands for Berlin",
+        "0.670 HR-104 3. Open roles",
+        "0.663 HR-101 6. On-call pay"
+      ]
+    },
+    {
+      "id": "Q17",
+      "question": "My laptop was stolen on a train. Whom do I have to tell, and how quickly?",
+      "role": "employee",
+      "behaviour": "answer",
+      "ranks": [
+        1
+      ],
+      "first_five": [
+        "0.726 IT-001 4. Keeping your laptop safe",
+        "0.717 SEC-001 3. Devices",
+        "0.681 IT-001 6. Broken laptops",
+        "0.663 IT-001 2. Your equipment",
+        "0.647 IT-001 9. Leaving the company"
+      ]
+    },
+    {
+      "id": "Q18",
+      "question": "Do I need a medical certificate if I am ill for two days?",
+      "role": "employee",
+      "behaviour": "answer",
+      "ranks": [
+        1,
+        1
+      ],
+      "first_five": [
+        "0.790 HR-005 3. Medical certificates",
+        "0.741 HR-005 8. Illness and vacation",
+        "0.738 HR-002 6. Illness during vacation",
+        "0.719 HR-003 7. Illness during vacation",
+        "0.697 HR-005 2. Reporting an illness"
+      ]
+    },
+    {
+      "id": "Q19",
+      "question": "How long do we keep customer logs?",
+      "role": "employee",
+      "behaviour": "answer",
+      "ranks": [
+        1
+      ],
+      "first_five": [
+        "0.732 SEC-003 4. Customer data",
+        "0.692 SUP-001 5. Updates while a ticket is open",
+        "0.688 IT-002 4. Systems and owners",
+        "0.665 HR-007 9. Feedback talks and probation",
+        "0.662 SUP-001 2. Plans and support hours"
+      ]
+    },
+    {
+      "id": "Q20",
+      "question": "Does the company pay for a gym membership?",
+      "role": "employee",
+      "behaviour": "not_found",
+      "ranks": [],
+      "first_five": [
+        "0.633 FIN-001 5. Expenses that are reimbursed",
+        "0.622 HR-003 3. Joining or leaving during the year",
+        "0.613 HR-001 7. How we treat each other",
+        "0.610 FIN-001 6. Meals with customers",
+        "0.602 HR-003 9. Leaving the company"
+      ]
+    }
+  ]
+}

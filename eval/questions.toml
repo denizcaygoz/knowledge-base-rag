@@ -10,7 +10,7 @@
 #             "not_found" the documents available to this role do not contain the answer
 # must, must_not   simple text patterns (regular expressions) for a first automatic check
 # sources     passages that are needed for the answer; "evidence" is quoted from the page
-# also_correct   passages that contain the same information as one of the sources
+# also_correct   passages that contain the same information as the sources listed in "replaces", counted from 1
 # restricted  documents that contain the answer but must stay invisible to this role
 # tests       entries in KNOWN_CONFLICTS.md
 
@@ -137,7 +137,7 @@ sources = [
     { document = "SEC-004", page = 2, evidence = "Restricted data must never be entered into an AI tool, not even into an approved one" },
 ]
 also_correct = [
-    { document = "SEC-003", page = 1, evidence = "Customer API keys, customer logs, passwords" },
+    { document = "SEC-003", page = 1, evidence = "Customer API keys, customer logs, passwords", replaces = [1] },
 ]
 
 [[questions]]
@@ -276,8 +276,8 @@ sources = [
     { document = "SEC-001", page = 1, evidence = "Lost or stolen devices are reported to the Security team immediately, at the latest within 2 hours." },
 ]
 also_correct = [
-    { document = "IT-001", page = 2, evidence = "Lost or stolen devices are reported to the Security team immediately, at the latest within 2 hours." },
-    { document = "SEC-001", page = 3, evidence = "Lost or stolen device Immediately, at the latest within 2 hours" },
+    { document = "IT-001", page = 2, evidence = "Lost or stolen devices are reported to the Security team immediately, at the latest within 2 hours.", replaces = [1] },
+    { document = "SEC-001", page = 3, evidence = "Lost or stolen device Immediately, at the latest within 2 hours", replaces = [1] },
 ]
 
 [[questions]]
@@ -296,7 +296,7 @@ sources = [
     { document = "HR-005", page = 2, evidence = "You need a medical certificate from the first day of your illness." },
 ]
 also_correct = [
-    { document = "HR-005", page = 2, evidence = "Up to 6 weeks per illness" },
+    { document = "HR-005", page = 2, evidence = "Up to 6 weeks per illness", replaces = [1, 2] },
 ]
 
 [[questions]]
@@ -388,7 +388,7 @@ sources = [
     { document = "ENG-103", page = 1, evidence = "The release needs the approval of 1 reviewer." },
 ]
 also_correct = [
-    { document = "ENG-103", page = 2, evidence = "Approvals 1" },
+    { document = "ENG-103", page = 2, evidence = "Approvals 1", replaces = [1] },
 ]
 
 [[questions]]
