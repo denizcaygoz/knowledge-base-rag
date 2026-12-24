@@ -6,7 +6,7 @@ Last updated: 2026-12-24
 
 | Item | Status |
 |---|---|
-| Current phase | Phase 8: Experiments, planning |
+| Current phase | Phase 8: Experiments |
 | Phase 1 | Approved on 2026-12-20 |
 | Phase 2 | Approved on 2026-12-23 |
 | Phase 3 | Approved on 2026-12-23 |
@@ -16,7 +16,7 @@ Last updated: 2026-12-24
 | Phase 7 | Approved on 2026-12-24 |
 | Code | Health check, indexing, search with role filter, filter for old documents, answers with citations, follow-up questions, API, chat page with PDF viewer and Retrieval Inspector, measurements, tests, CI |
 | Documents | 28 PDFs with metadata, 3 separate PDFs for the security test |
-| Test questions | 30 questions and 4 security cases, reviewed by the project owner on 2026-12-23 |
+| Test questions | 30 questions and 4 security cases, reviewed by the project owner on 2026-12-23; 70 more wait for the review |
 | Git | Private repository on GitHub, branch `main` |
 
 ## Goal
@@ -68,10 +68,10 @@ internal company PDFs, shows the exact source page, and respects the user's role
 | 5 | PDF processing, chunking, embeddings, role-filtered search, retrieval measurement | Done |
 | 6 | RAG answers, page citations, first end-to-end measurement | Done |
 | 7 | Interface: chat, PDF viewer, role switcher, Retrieval Inspector | Done |
-| 8 | Experiments: chunk size, hybrid search, reranking | Not started |
+| 8 | Experiments: chunk size, hybrid search, reranking | In progress |
 | 9 | README and demo video | Not started |
 
-The test set grows from 30 towards 100 questions. There is no deadline.
+The test set has 100 questions: 70 for development and 30 held out. There is no deadline.
 
 ## Decision log
 
@@ -122,6 +122,10 @@ The test set grows from 30 towards 100 questions. There is no deadline.
 | 2026-12-24 | The local model completes follow-up questions before the search, see `docs/decisions/0009-complete-follow-up-questions.md` |
 | 2026-12-24 | The embedding model runs with a context of 2,048 tokens, so that both models fit on the graphics card |
 | 2026-12-24 | Phase 7 approved; Phase 8 planning started |
+| 2026-12-24 | Phase 8 plan approved: 70 more questions, then chunk size, hybrid search and reranking, one after the other |
+| 2026-12-24 | A method is added only if Recall@5 rises by at least 5 points, Recall@10 does not fall, at least twice as many questions get better as worse, and the number of correct answers does not fall. If two are equal, the simpler one stays |
+| 2026-12-24 | Two reranking models are compared: Qwen3-Reranker 0.6B and bge-reranker-v2-m3. They run in the `llama-server` that comes with Ollama |
+| 2026-12-24 | The 30 held-out questions are used once, at the end of Phase 8, and the result is published in any case |
 
 ## Technology stack
 
@@ -193,5 +197,5 @@ The estimate assumes 0.373 €/kWh, 75 W idle and 220 W extra while the model ru
 
 ## Next step
 
-The plan for the experiments waits for approval: more test questions first, then chunk size, hybrid search and
+The project owner reviews the 70 new test questions. Then the experiments start: chunk size, hybrid search and
 reranking.

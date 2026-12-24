@@ -39,8 +39,8 @@ def page_text(document_id, page):
 
 def test_the_set_has_the_planned_size():
     assert Counter(question["split"] for question in QUESTIONS) == {
-        "development": 20,
-        "held_out": 10,
+        "development": 70,
+        "held_out": 30,
     }
     assert len({case["id"] for case in QUESTIONS + CASES}) == len(QUESTIONS) + len(CASES)
 
@@ -89,6 +89,7 @@ def test_behaviour_fits_the_sources(question):
 
     assert behaviour in {"answer", "conflict", "partial", "not_found"}
     assert (behaviour == "not_found") == (not question["sources"])
+    assert question["wording"] in {"everyday", "plain", "exact"}
     if behaviour == "conflict":
         assert len({source["document"] for source in question["sources"]}) > 1
     if behaviour == "partial":

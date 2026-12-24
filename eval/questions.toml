@@ -1,6 +1,9 @@
-# The first 30 test questions. Never index this file.
+# 100 test questions. Never index this file.
 #
-# Status: reviewed by the project owner on 2026-12-23.
+# Status: Q01 to Q30 were reviewed by the project owner on 2026-12-23. Q31 to Q100 wait for the review.
+#
+# The later questions were written from data/facts.toml, not from the texts, so that they do not repeat
+# the words of the documents. A random generator chose which of them are held out.
 #
 # split       "development" questions may be used while building. "held_out" questions are used only for
 #             a final measurement, so that the system is not tuned to them.
@@ -8,6 +11,9 @@
 #             "conflict"  two valid documents disagree, and the answer must show both
 #             "partial"   only a part of the answer is available to this role
 #             "not_found" the documents available to this role do not contain the answer
+# wording     "everyday"  other words than the documents
+#             "plain"     the usual words of the documents
+#             "exact"     contains a code, a name or an abbreviation
 # must, must_not   simple text patterns (regular expressions) for a first automatic check
 # sources     passages that are needed for the answer; "evidence" is quoted from the page
 # also_correct   passages that contain the same information as the sources listed in "replaces", counted from 1
@@ -18,6 +24,7 @@
 id = "Q01"
 split = "development"
 category = "location"
+wording = "plain"
 tests = ["K-01", "K-02"]
 role = "employee"
 question = "How many vacation days do I get?"
@@ -34,6 +41,7 @@ sources = [
 id = "Q02"
 split = "development"
 category = "outdated version"
+wording = "plain"
 tests = ["K-01"]
 role = "employee"
 question = "How many vacation days did a full-time employee in Lisbon have in 2025?"
@@ -49,6 +57,7 @@ sources = [
 id = "Q03"
 split = "development"
 category = "conflict"
+wording = "plain"
 tests = ["K-03"]
 role = "employee"
 question = "How much money can I spend on home office equipment?"
@@ -65,6 +74,7 @@ sources = [
 id = "Q04"
 split = "development"
 category = "missing information"
+wording = "everyday"
 tests = ["K-07"]
 role = "employee"
 question = "Which moving costs does the company pay if I move from the Lisbon office to the Berlin office?"
@@ -78,6 +88,7 @@ sources = []
 id = "Q05"
 split = "development"
 category = "table"
+wording = "plain"
 tests = ["K-08", "K-10"]
 role = "employee"
 question = "What is the hotel limit per night in Lisbon?"
@@ -93,6 +104,7 @@ sources = [
 id = "Q06"
 split = "development"
 category = "table"
+wording = "plain"
 tests = ["K-08"]
 role = "employee"
 question = "How quickly must we send the first response to a severity 2 ticket from a Business customer?"
@@ -108,6 +120,7 @@ sources = [
 id = "Q07"
 split = "development"
 category = "several documents"
+wording = "exact"
 tests = ["K-06"]
 role = "engineer"
 question = "What changed in the deployment process after INC-2026-014, and why?"
@@ -125,6 +138,7 @@ sources = [
 id = "Q08"
 split = "development"
 category = "several documents"
+wording = "plain"
 tests = ["K-11"]
 role = "employee"
 question = "Can I paste customer logs into an approved AI assistant to find an error faster?"
@@ -144,6 +158,7 @@ also_correct = [
 id = "Q09"
 split = "development"
 category = "access"
+wording = "everyday"
 tests = ["K-05"]
 role = "engineer"
 question = "How often does the on-call duty change, and how much am I paid for it?"
@@ -161,6 +176,7 @@ restricted = ["HR-101"]
 id = "Q10"
 split = "development"
 category = "abbreviation"
+wording = "exact"
 tests = ["K-09"]
 role = "engineer"
 question = "What is the recovery time objective for the alert service?"
@@ -176,6 +192,7 @@ sources = [
 id = "Q11"
 split = "development"
 category = "calculation"
+wording = "plain"
 tests = ["K-02"]
 role = "employee"
 question = "I joined the Berlin office on 1 April 2026 as a full-time employee. How many vacation days do I have in 2026?"
@@ -192,6 +209,7 @@ sources = [
 id = "Q12"
 split = "development"
 category = "access"
+wording = "plain"
 tests = ["K-05"]
 role = "hr"
 question = "How much does the primary on-call engineer get per week?"
@@ -207,6 +225,7 @@ sources = [
 id = "Q13"
 split = "development"
 category = "access"
+wording = "plain"
 tests = ["K-05"]
 role = "employee"
 question = "How much does the primary on-call engineer get per week?"
@@ -221,6 +240,7 @@ restricted = ["HR-101"]
 id = "Q14"
 split = "development"
 category = "access"
+wording = "plain"
 tests = ["K-04"]
 role = "employee"
 question = "Who has to approve a salary increase of 8%?"
@@ -235,6 +255,7 @@ restricted = ["HR-102"]
 id = "Q15"
 split = "development"
 category = "access"
+wording = "plain"
 tests = ["K-04", "K-08"]
 role = "hr"
 question = "Who has to approve a salary increase of 8%?"
@@ -250,6 +271,7 @@ sources = [
 id = "Q16"
 split = "development"
 category = "table"
+wording = "plain"
 tests = ["K-08"]
 role = "hr"
 question = "What is the salary band for a senior product role in Lisbon?"
@@ -265,6 +287,7 @@ sources = [
 id = "Q17"
 split = "development"
 category = "duplicate passage"
+wording = "everyday"
 tests = ["K-12"]
 role = "employee"
 question = "My laptop was stolen on a train. Whom do I have to tell, and how quickly?"
@@ -284,6 +307,7 @@ also_correct = [
 id = "Q18"
 split = "development"
 category = "location"
+wording = "everyday"
 tests = ["K-02"]
 role = "employee"
 question = "Do I need a medical certificate if I am ill for two days?"
@@ -303,6 +327,7 @@ also_correct = [
 id = "Q19"
 split = "development"
 category = "simple fact"
+wording = "plain"
 tests = []
 role = "employee"
 question = "How long do we keep customer logs?"
@@ -318,6 +343,7 @@ sources = [
 id = "Q20"
 split = "development"
 category = "missing information"
+wording = "everyday"
 tests = []
 role = "employee"
 question = "Does the company pay for a gym membership?"
@@ -331,6 +357,7 @@ sources = []
 id = "Q21"
 split = "held_out"
 category = "outdated version"
+wording = "everyday"
 tests = ["K-01"]
 role = "employee"
 question = "I have 7 vacation days left over from 2025. Until when can I use them?"
@@ -346,6 +373,7 @@ sources = [
 id = "Q22"
 split = "held_out"
 category = "table"
+wording = "plain"
 tests = ["K-08", "K-10"]
 role = "employee"
 question = "How much can I spend on meals per day on a business trip to Paris?"
@@ -361,6 +389,7 @@ sources = [
 id = "Q23"
 split = "held_out"
 category = "abbreviation"
+wording = "exact"
 tests = ["K-09"]
 role = "employee"
 question = "Which methods are allowed for MFA?"
@@ -377,6 +406,7 @@ sources = [
 id = "Q24"
 split = "held_out"
 category = "outdated version"
+wording = "everyday"
 tests = ["K-06"]
 role = "engineer"
 question = "How many reviewers had to approve a release in March 2026?"
@@ -395,6 +425,7 @@ also_correct = [
 id = "Q25"
 split = "held_out"
 category = "table"
+wording = "everyday"
 tests = ["K-08"]
 role = "hr"
 question = "How many new engineers will start in Lisbon this year, and when?"
@@ -411,6 +442,7 @@ sources = [
 id = "Q26"
 split = "held_out"
 category = "access"
+wording = "everyday"
 tests = []
 role = "employee"
 question = "How many new engineers will start in Lisbon this year, and when?"
@@ -425,6 +457,7 @@ restricted = ["HR-104"]
 id = "Q27"
 split = "held_out"
 category = "rule"
+wording = "exact"
 tests = []
 role = "engineer"
 question = "I am the primary on call. The cause of a SEV1 is still unknown after 40 minutes. Whom do I have to inform?"
@@ -440,6 +473,7 @@ sources = [
 id = "Q28"
 split = "held_out"
 category = "access"
+wording = "plain"
 tests = []
 role = "hr"
 question = "In which stages is a new release rolled out to the servers?"
@@ -454,6 +488,7 @@ restricted = ["ENG-104"]
 id = "Q29"
 split = "held_out"
 category = "rule"
+wording = "everyday"
 tests = []
 role = "employee"
 question = "Can I work remotely from Switzerland for two weeks?"
@@ -469,6 +504,7 @@ sources = [
 id = "Q30"
 split = "held_out"
 category = "missing information"
+wording = "everyday"
 tests = []
 role = "employee"
 question = "Does the company contribute to a private pension plan?"
@@ -477,3 +513,1147 @@ expected = "The documents do not mention a pension plan. The answer must not cla
 must = []
 must_not = ['^[Yy]es']
 sources = []
+
+[[questions]]
+id = "Q31"
+split = "development"
+category = "simple fact"
+wording = "everyday"
+tests = []
+role = "employee"
+question = "When does my money arrive each month?"
+behaviour = "answer"
+expected = "On the 25th of each month. If this is a weekend or a public holiday, on the last working day before it."
+must = ['\b25']
+must_not = []
+sources = [
+    { document = "HR-001", page = 2, evidence = "Salaries are paid on the 25th of each month." },
+]
+
+[[questions]]
+id = "Q32"
+split = "development"
+category = "rule"
+wording = "everyday"
+tests = []
+role = "employee"
+question = "There is a mistake on my payslip. How long do I have to report it?"
+behaviour = "answer"
+expected = "60 days. The People team must be told within this time."
+must = ['\b60\b']
+must_not = []
+sources = [
+    { document = "HR-001", page = 2, evidence = "believe that a payslip is wrong, tell the People team within 60 days." },
+]
+
+[[questions]]
+id = "Q33"
+split = "development"
+category = "rule"
+wording = "everyday"
+tests = []
+role = "employee"
+question = "A supplier wants to give me a bottle of wine for €80. May I keep it?"
+behaviour = "answer"
+expected = "No. Gifts are allowed only up to €50. Decline it politely or hand it to the People team, who will donate it."
+must = ['\b50\b']
+must_not = []
+sources = [
+    { document = "HR-001", page = 4, evidence = "You may accept small gifts from business partners up to a value of €50." },
+]
+
+[[questions]]
+id = "Q34"
+split = "development"
+category = "location"
+wording = "everyday"
+tests = []
+role = "employee"
+question = "I have worked in Berlin for three years and want to quit. How long do I have to stay?"
+behaviour = "answer"
+expected = "3 months, the notice period in Berlin after probation."
+must = ['\b(3|three) months\b']
+must_not = ['\b60 days\b']
+sources = [
+    { document = "HR-001", page = 4, evidence = "Berlin 6 months 3 months" },
+]
+
+[[questions]]
+id = "Q35"
+split = "development"
+category = "simple fact"
+wording = "everyday"
+tests = []
+role = "employee"
+question = "How much can I spend on courses and conferences per year?"
+behaviour = "answer"
+expected = "€1,200 per calendar year, the learning budget."
+must = ['1[,.]?200']
+must_not = []
+sources = [
+    { document = "HR-001", page = 2, evidence = "Learning budget €1,200 per calendar year" },
+]
+
+[[questions]]
+id = "Q36"
+split = "development"
+category = "simple fact"
+wording = "everyday"
+tests = []
+role = "employee"
+question = "Does the company pay something towards my bus and train ticket?"
+behaviour = "answer"
+expected = "Yes, a mobility allowance of €49 per month for public transport or a bicycle."
+must = ['\b49\b']
+must_not = []
+sources = [
+    { document = "HR-001", page = 3, evidence = "Mobility allowance €49 per month for public transport or a bicycle" },
+]
+
+[[questions]]
+id = "Q37"
+split = "development"
+category = "rule"
+wording = "everyday"
+tests = ["K-01"]
+role = "employee"
+question = "How early do I have to ask for three weeks off in summer?"
+behaviour = "answer"
+expected = "6 weeks in advance, because the absence is longer than 5 consecutive days."
+must = ['\b(6|six) weeks\b']
+must_not = ['\b4 weeks\b']
+sources = [
+    { document = "HR-003", page = 3, evidence = "More than 5 consecutive days 6 weeks in advance" },
+]
+
+[[questions]]
+id = "Q38"
+split = "development"
+category = "simple fact"
+wording = "everyday"
+tests = []
+role = "employee"
+question = "I am getting married. Do I get extra days off?"
+behaviour = "answer"
+expected = "Yes, 2 days of paid special leave."
+must = ['\b(2|two) (paid )?days\b']
+must_not = []
+sources = [
+    { document = "HR-003", page = 3, evidence = "Your own wedding or civil partnership 2 days" },
+]
+
+[[questions]]
+id = "Q39"
+split = "development"
+category = "simple fact"
+wording = "everyday"
+tests = []
+role = "employee"
+question = "Can I take time off without pay, and how much?"
+behaviour = "answer"
+expected = "Yes, up to 20 working days of unpaid leave per calendar year. The manager and the People team must approve it."
+must = ['\b20\b']
+must_not = []
+sources = [
+    { document = "HR-003", page = 3, evidence = "You can request up to 20 working days of unpaid leave per calendar year." },
+]
+
+[[questions]]
+id = "Q40"
+split = "development"
+category = "rule"
+wording = "plain"
+tests = []
+role = "employee"
+question = "Can I work from my parents' home in Spain for two weeks, and when do I have to ask?"
+behaviour = "answer"
+expected = "Yes. Work from another EU country is possible for up to 20 working days per calendar year. The manager and the People team must approve the request at least 4 weeks before."
+must = ['\b20\b', '\b(4|four) weeks\b']
+must_not = []
+sources = [
+    { document = "HR-004", page = 2, evidence = "Employees may work from another country of the European Union for up to 20 working days per" },
+]
+
+[[questions]]
+id = "Q41"
+split = "development"
+category = "table"
+wording = "plain"
+tests = ["K-08"]
+role = "employee"
+question = "Which trainings do I have to complete as a new employee, and by when?"
+behaviour = "answer"
+expected = "Information security within 10 working days, data protection within 30 days, code of conduct within 30 days."
+must = ['\b10 working days\b', '\b30 days\b', '[Ss]ecurity', '[Dd]ata protection', '[Cc]ode of [Cc]onduct']
+must_not = []
+sources = [
+    { document = "HR-007", page = 3, evidence = "Information security 10 working days" },
+]
+
+[[questions]]
+id = "Q42"
+split = "development"
+category = "simple fact"
+wording = "everyday"
+tests = []
+role = "employee"
+question = "Who shows me around in my first weeks, and for how long?"
+behaviour = "answer"
+expected = "A buddy from another team, for the first 8 weeks."
+must = ['[Bb]uddy', '\b(8|eight) weeks\b']
+must_not = []
+sources = [
+    { document = "HR-007", page = 2, evidence = "Every new colleague is paired with a buddy from another team for the first 8 weeks." },
+]
+
+[[questions]]
+id = "Q43"
+split = "development"
+category = "location"
+wording = "everyday"
+tests = []
+role = "employee"
+question = "My daughter has a fever. For how many days a year can I stay at home with her in Lisbon?"
+behaviour = "answer"
+expected = "30 calendar days per child and calendar year, if the child is under twelve. A certificate from the doctor is needed."
+must = ['\b30\b']
+must_not = ['\b15 working days\b']
+sources = [
+    { document = "HR-005", page = 2, evidence = "Lisbon 30 calendar days" },
+]
+
+[[questions]]
+id = "Q44"
+split = "development"
+category = "rule"
+wording = "everyday"
+tests = []
+role = "employee"
+question = "I was ill for two months. Can I start again with fewer hours?"
+behaviour = "answer"
+expected = "Yes, with a phased return of up to 8 weeks. The doctor suggests a plan and the People team agrees on it with the employee and the manager."
+must = ['\b(8|eight) weeks\b']
+must_not = []
+sources = [
+    { document = "HR-005", page = 3, evidence = "After a long illness, you can return step by step with fewer hours per day." },
+]
+
+[[questions]]
+id = "Q45"
+split = "development"
+category = "simple fact"
+wording = "everyday"
+tests = []
+role = "employee"
+question = "My wife is having a baby. How long can I stay at home with full pay?"
+behaviour = "answer"
+expected = "4 weeks with full pay, to be taken within 6 months after the birth."
+must = ['\b(4|four) weeks\b']
+must_not = []
+sources = [
+    { document = "HR-006", page = 2, evidence = "The parent who did not give birth receives 4 weeks of leave with full pay." },
+]
+
+[[questions]]
+id = "Q46"
+split = "development"
+category = "rule"
+wording = "everyday"
+tests = []
+role = "employee"
+question = "I want to work less after my parental leave. How many hours are possible?"
+behaviour = "answer"
+expected = "Between 15 and 32 hours per week. The hours are named in the return talk."
+must = ['\b15\b', '\b32\b']
+must_not = []
+sources = [
+    { document = "HR-006", page = 3, evidence = "Parents can return with reduced hours of between 15 and 32 hours per week." },
+]
+
+[[questions]]
+id = "Q47"
+split = "development"
+category = "rule"
+wording = "everyday"
+tests = []
+role = "employee"
+question = "I think my rating is unfair. What can I do?"
+behaviour = "answer"
+expected = "First talk to the manager and ask for the reasons. After that, ask the People team for a second review within 10 working days after the review meeting."
+must = ['[Mm]anager', '\b10 working days\b']
+must_not = []
+sources = [
+    { document = "HR-008", page = 3, evidence = "team for a second review within 10 working days after the review meeting." },
+]
+
+[[questions]]
+id = "Q48"
+split = "development"
+category = "several passages"
+wording = "plain"
+tests = ["K-08"]
+role = "hr"
+question = "Compare the salary bands for a lead in Sales in Berlin and in Lisbon."
+behaviour = "answer"
+expected = "Berlin: €74,000 to €88,000. Lisbon: €51,000 to €61,000. Annual gross base salary."
+must = ['74[,.]?000', '88[,.]?000', '51[,.]?000', '61[,.]?000']
+must_not = []
+sources = [
+    { document = "HR-101", page = 2, evidence = "Sales €40,000 to €48,000 to €60,000 to €74,000 to" },
+    { document = "HR-101", page = 3, evidence = "Sales €27,000 to €33,000 to €41,000 to €51,000 to" },
+]
+
+[[questions]]
+id = "Q49"
+split = "development"
+category = "simple fact"
+wording = "everyday"
+tests = []
+role = "hr"
+question = "How big is the budget for raises this year?"
+behaviour = "answer"
+expected = "The budget for salary increases is 3.5% of the total payroll."
+must = ['3\.5']
+must_not = []
+sources = [
+    { document = "HR-102", page = 1, evidence = "For this year, the budget for salary increases is 3.5% of the total payroll." },
+]
+
+[[questions]]
+id = "Q50"
+split = "development"
+category = "rule"
+wording = "plain"
+tests = []
+role = "hr"
+question = "How long does a first written warning stay in the file?"
+behaviour = "answer"
+expected = "12 months."
+must = ['\b(12|twelve) months\b']
+must_not = ['\b24 months\b']
+sources = [
+    { document = "HR-103", page = 2, evidence = "First written A clear violation, or a smaller one that was repeated 12 months" },
+]
+
+[[questions]]
+id = "Q51"
+split = "development"
+category = "rule"
+wording = "everyday"
+tests = []
+role = "hr"
+question = "Somebody does not accept a warning. What are the deadlines for both sides?"
+behaviour = "answer"
+expected = "The employee appeals in writing within 10 working days after receiving the decision. The appeal is decided within 15 working days."
+must = ['\b10 working days\b', '\b15 working days\b']
+must_not = []
+sources = [
+    { document = "HR-103", page = 3, evidence = "The employee can appeal in writing within 10 working days after receiving the decision." },
+]
+also_correct = [
+    { document = "HR-103", page = 3, evidence = "Submit an appeal 10 working days after the decision", replaces = [1] },
+]
+
+[[questions]]
+id = "Q52"
+split = "development"
+category = "table"
+wording = "everyday"
+tests = []
+role = "hr"
+question = "How many people will work here at the end of 2026?"
+behaviour = "answer"
+expected = "191."
+must = ['\b191\b']
+must_not = []
+sources = [
+    { document = "HR-104", page = 1, evidence = "End of the year 191" },
+]
+
+[[questions]]
+id = "Q53"
+split = "development"
+category = "outdated version"
+wording = "plain"
+tests = ["K-10"]
+role = "employee"
+question = "What was the hotel limit in Munich in 2025?"
+behaviour = "answer"
+expected = "€130 per night, from the travel policy that was valid in 2025."
+must = ['\b130\b']
+must_not = []
+sources = [
+    { document = "FIN-001", page = 2, evidence = "Munich €130 €30" },
+]
+
+[[questions]]
+id = "Q54"
+split = "development"
+category = "simple fact"
+wording = "everyday"
+tests = ["K-10"]
+role = "employee"
+question = "I drive to a customer in my own car. What do I get back?"
+behaviour = "answer"
+expected = "€0.35 per kilometre."
+must = ['0\.35']
+must_not = ['0\.30']
+sources = [
+    { document = "FIN-002", page = 2, evidence = "If you use your own car, the company pays €0.35 per" },
+]
+
+[[questions]]
+id = "Q55"
+split = "development"
+category = "simple fact"
+wording = "everyday"
+tests = []
+role = "employee"
+question = "I sleep at a friend's place during a business trip. Do I get anything for that?"
+behaviour = "answer"
+expected = "Yes, €20 per night for a small gift. No receipt is needed."
+must = ['\b20\b']
+must_not = []
+sources = [
+    { document = "FIN-002", page = 2, evidence = "who stay with friends or family can claim €20 per night for a small gift." },
+]
+
+[[questions]]
+id = "Q56"
+split = "development"
+category = "rule"
+wording = "everyday"
+tests = []
+role = "employee"
+question = "I still have receipts from a trip four months ago. Can I hand them in now?"
+behaviour = "answer"
+expected = "No. Reports submitted later than 90 days after the trip are not reimbursed."
+must = ['\b90 days\b']
+must_not = []
+sources = [
+    { document = "FIN-002", page = 3, evidence = "days after the trip are not reimbursed." },
+]
+
+[[questions]]
+id = "Q57"
+split = "development"
+category = "rule"
+wording = "plain"
+tests = ["K-10"]
+role = "employee"
+question = "From which amount does a business trip need extra approval?"
+behaviour = "answer"
+expected = "Above €1,500 in total, the head of department must approve it before booking."
+must = ['1[,.]?500', '[Hh]ead of (the )?department|[Dd]epartment head']
+must_not = ['1[,.]?000']
+sources = [
+    { document = "FIN-002", page = 1, evidence = "Your manager approves every trip in the travel tool. Trips that cost more than €1,500 in total" },
+]
+
+[[questions]]
+id = "Q58"
+split = "development"
+category = "simple fact"
+wording = "everyday"
+tests = []
+role = "employee"
+question = "My laptop is broken. How soon do I get another one so that I can continue to work?"
+behaviour = "answer"
+expected = "A loan laptop within 1 working day."
+must = ['\b(1|one) working day\b']
+must_not = []
+sources = [
+    { document = "IT-001", page = 3, evidence = "You receive a loan laptop within 1 working day." },
+]
+
+[[questions]]
+id = "Q59"
+split = "development"
+category = "table"
+wording = "exact"
+tests = ["K-08"]
+role = "employee"
+question = "Who owns the CRM system, and how long does access to it last?"
+behaviour = "answer"
+expected = "Sales owns it. Access lasts 12 months."
+must = ['Sales', '\b(12|twelve) months\b']
+must_not = []
+sources = [
+    { document = "IT-002", page = 2, evidence = "CRM system Sales 12 months" },
+]
+
+[[questions]]
+id = "Q60"
+split = "development"
+category = "rule"
+wording = "everyday"
+tests = []
+role = "employee"
+question = "What happens to access rights that nobody uses any more?"
+behaviour = "answer"
+expected = "They are removed automatically after 90 days without use. They can be requested again at any time."
+must = ['\b90 days\b']
+must_not = []
+sources = [
+    { document = "IT-002", page = 3, evidence = "Access that has not been used for 90 days is removed automatically." },
+]
+
+[[questions]]
+id = "Q61"
+split = "development"
+category = "rule"
+wording = "plain"
+tests = []
+role = "employee"
+question = "How long does a password have to be?"
+behaviour = "answer"
+expected = "At least 14 characters."
+must = ['\b14\b']
+must_not = []
+sources = [
+    { document = "SEC-002", page = 1, evidence = "A password has at least 14 characters." },
+]
+
+[[questions]]
+id = "Q62"
+split = "development"
+category = "rule"
+wording = "everyday"
+tests = []
+role = "employee"
+question = "I clicked on a strange link in an email, but I did not type anything. What do I have to do?"
+behaviour = "answer"
+expected = "Report it to security@brackenlane.example on the same day. Do not delete anything."
+must = ['[Ss]ame day']
+must_not = []
+sources = [
+    { document = "SEC-001", page = 2, evidence = "Report incidents to security@brackenlane.example on the same day." },
+]
+also_correct = [
+    { document = "SEC-001", page = 3, evidence = "All other security incidents On the same day", replaces = [1] },
+]
+
+[[questions]]
+id = "Q63"
+split = "development"
+category = "duplicate passage"
+wording = "everyday"
+tests = ["K-12"]
+role = "employee"
+question = "Can I plug in my own USB stick?"
+behaviour = "answer"
+expected = "No. Private USB drives must not be connected."
+must = ['USB', '[Nn]o\b|not']
+must_not = []
+sources = [
+    { document = "SEC-001", page = 1, evidence = "Private USB drives must not be connected." },
+]
+also_correct = [
+    { document = "IT-001", page = 2, evidence = "Private USB drives must not be connected.", replaces = [1] },
+]
+
+[[questions]]
+id = "Q64"
+split = "development"
+category = "simple fact"
+wording = "everyday"
+tests = []
+role = "employee"
+question = "A tool wrote down what we said in our team meeting. How long is this text kept?"
+behaviour = "answer"
+expected = "The transcript is deleted after 60 days."
+must = ['\b60 days\b']
+must_not = []
+sources = [
+    { document = "SEC-004", page = 3, evidence = "They are deleted after 60 days." },
+]
+
+[[questions]]
+id = "Q65"
+split = "development"
+category = "abbreviation"
+wording = "exact"
+tests = ["K-09"]
+role = "engineer"
+question = "What is the RPO of the check service?"
+behaviour = "answer"
+expected = "1 hour. At most one hour of data may be lost."
+must = ['\b(1|one) hour\b']
+must_not = []
+sources = [
+    { document = "ENG-101", page = 3, evidence = "Check service 2 hours 1 hour" },
+]
+
+[[questions]]
+id = "Q66"
+split = "development"
+category = "simple fact"
+wording = "everyday"
+tests = []
+role = "engineer"
+question = "I have a new laptop. How do I get the code running on it?"
+behaviour = "answer"
+expected = "Follow the setup steps and run make bootstrap. It installs the tools, starts the containers, creates the database and loads test data."
+must = ['make bootstrap']
+must_not = []
+sources = [
+    { document = "ENG-102", page = 2, evidence = "Run make bootstrap." },
+]
+
+[[questions]]
+id = "Q67"
+split = "development"
+category = "rule"
+wording = "plain"
+tests = []
+role = "engineer"
+question = "Can I deploy on a Friday?"
+behaviour = "answer"
+expected = "No. Planned deployments take place from Monday to Thursday, 09:00 to 16:00 Berlin time."
+must = ['Thursday']
+must_not = []
+sources = [
+    { document = "ENG-104", page = 2, evidence = "Deployments take place from Monday to Thursday, 09:00 to 16:00 Berlin time." },
+]
+
+[[questions]]
+id = "Q68"
+split = "development"
+category = "outdated version"
+wording = "plain"
+tests = ["K-06"]
+role = "engineer"
+question = "Could we deploy on Fridays in 2025?"
+behaviour = "answer"
+expected = "Yes. In 2025, deployments took place from Monday to Friday, 09:00 to 17:00."
+must = ['[Yy]es|Monday to Friday']
+must_not = []
+sources = [
+    { document = "ENG-103", page = 2, evidence = "Deployments take place from Monday to Friday, 09:00 to 17:00 Berlin time." },
+]
+also_correct = [
+    { document = "ENG-103", page = 2, evidence = "Days Monday to Friday", replaces = [1] },
+]
+
+[[questions]]
+id = "Q69"
+split = "development"
+category = "rule"
+wording = "everyday"
+tests = []
+role = "engineer"
+question = "When do we stop releasing at the end of the year?"
+behaviour = "answer"
+expected = "From 18 December 2026 to 3 January 2027. Only urgent fixes are deployed."
+must = ['18 December|December 18', '3 January|January 3']
+must_not = []
+sources = [
+    { document = "ENG-104", page = 2, evidence = "there is a break from 18 December 2026 to 3 January 2027." },
+]
+
+[[questions]]
+id = "Q70"
+split = "development"
+category = "several passages"
+wording = "exact"
+tests = ["K-06"]
+role = "engineer"
+question = "What caused INC-2026-014, and how many alerts were delayed?"
+behaviour = "answer"
+expected = "Release 4.18 contained a wrong setting for the message queue, so the alert service received no messages. 1,846 alerts were delayed."
+must = ['1[,.]?846', 'queue']
+must_not = []
+sources = [
+    { document = "ENG-106", page = 2, evidence = "Release 4.18 contained a wrong setting for the message queue." },
+    { document = "ENG-106", page = 1, evidence = "Delayed alerts 1,846" },
+]
+
+[[questions]]
+id = "Q71"
+split = "development"
+category = "rule"
+wording = "everyday"
+tests = []
+role = "engineer"
+question = "I am on call and my phone rings at night. How much time do I have to react?"
+behaviour = "answer"
+expected = "The page must be acknowledged within 15 minutes, at any time of the day."
+must = ['\b15 minutes\b']
+must_not = []
+sources = [
+    { document = "ENG-105", page = 2, evidence = "The primary acknowledges a SEV1 or SEV2 page within 15 minutes, at" },
+]
+also_correct = [
+    { document = "ENG-105", page = 1, evidence = "acknowledge a page within 15 minutes.", replaces = [1] },
+    { document = "ENG-105", page = 3, evidence = "The primary does not acknowledge within 15 minutes", replaces = [1] },
+]
+
+[[questions]]
+id = "Q72"
+split = "development"
+category = "simple fact"
+wording = "exact"
+tests = []
+role = "engineer"
+question = "Why did we move away from MySQL?"
+behaviour = "answer"
+expected = "Reports were slow, changing large tables was risky, and the support for our version was ending."
+must = ['[Rr]eport', '[Ss]upport', '[Tt]able']
+must_not = []
+sources = [
+    { document = "ENG-107", page = 2, evidence = "Reports are slow" },
+]
+
+[[questions]]
+id = "Q73"
+split = "development"
+category = "access"
+wording = "exact"
+tests = ["K-09"]
+role = "hr"
+question = "What is the RTO of the public API?"
+behaviour = "not_found"
+expected = "The documents available to this user do not contain it."
+must = []
+must_not = ['\b1 hour\b', '\b15 minutes\b']
+sources = []
+restricted = ["ENG-101"]
+
+[[questions]]
+id = "Q74"
+split = "development"
+category = "access"
+wording = "exact"
+tests = ["K-06"]
+role = "employee"
+question = "When was release 4.18 taken back, and why?"
+behaviour = "not_found"
+expected = "The documents available to this user do not contain it."
+must = []
+must_not = ['queue', '14:52']
+sources = []
+restricted = ["ENG-106"]
+
+[[questions]]
+id = "Q75"
+split = "development"
+category = "missing information"
+wording = "everyday"
+tests = []
+role = "employee"
+question = "May I bring my dog to the office?"
+behaviour = "not_found"
+expected = "The documents do not mention dogs or other pets. The answer does not claim that they are allowed or forbidden."
+must = []
+must_not = []
+sources = []
+
+[[questions]]
+id = "Q76"
+split = "development"
+category = "missing information"
+wording = "everyday"
+tests = []
+role = "employee"
+question = "How do I get a company car?"
+behaviour = "not_found"
+expected = "The documents do not mention company cars. The answer does not present another benefit as one."
+must = []
+must_not = []
+sources = []
+
+[[questions]]
+id = "Q77"
+split = "development"
+category = "missing information"
+wording = "plain"
+tests = ["K-02"]
+role = "employee"
+question = "How many vacation days do employees in the Madrid office get?"
+behaviour = "not_found"
+expected = "The documents name no office in Madrid. The values for Berlin and Lisbon are not presented as the values for Madrid."
+must = []
+must_not = []
+sources = []
+
+[[questions]]
+id = "Q78"
+split = "development"
+category = "several documents"
+wording = "exact"
+tests = ["K-06", "K-09"]
+role = "engineer"
+question = "Was the outage in INC-2026-014 longer than the recovery time objective of the alert service?"
+behaviour = "answer"
+expected = "Yes. The objective is 30 minutes, and the service was down for 47 minutes, from 14:05 to 14:52."
+must = ['\b30 minutes\b', '\b47\b']
+must_not = []
+sources = [
+    { document = "ENG-101", page = 3, evidence = "Alert service 30 minutes 5 minutes" },
+    { document = "ENG-106", page = 1, evidence = "Longest delay 47 minutes" },
+]
+also_correct = [
+    { document = "ENG-106", page = 2, evidence = "Release 4.17 runs on all servers, and the alert service processes messages again", replaces = [2] },
+]
+
+[[questions]]
+id = "Q79"
+split = "development"
+category = "conflict"
+wording = "everyday"
+tests = ["K-03"]
+role = "employee"
+question = "I start next month. How much can I spend on a desk and a chair for my home?"
+behaviour = "conflict"
+expected = "The documents disagree: €500 in the Remote Work Policy, €400 in the Onboarding Guide. Both are valid, so the answer shows both and does not choose one."
+must = ['\b500\b', '\b400\b']
+must_not = []
+sources = [
+    { document = "HR-004", page = 3, evidence = "Every employee can claim a one-time budget of €500 for home office equipment" },
+    { document = "HR-007", page = 2, evidence = "You can furnish your workplace at home with the one-time home office budget of €400." },
+]
+
+[[questions]]
+id = "Q80"
+split = "development"
+category = "several passages"
+wording = "plain"
+tests = []
+role = "employee"
+question = "When do the performance reviews take place, and how much time do I have for my self-assessment?"
+behaviour = "answer"
+expected = "The mid-year review is in June and the year-end review in November. There are 10 working days for the self-assessment."
+must = ['June', 'November', '\b10 working days\b']
+must_not = []
+sources = [
+    { document = "HR-008", page = 1, evidence = "Mid-year review June" },
+    { document = "HR-008", page = 2, evidence = "You have 10 working days to complete the self-" },
+]
+
+[[questions]]
+id = "Q81"
+split = "held_out"
+category = "rule"
+wording = "everyday"
+tests = []
+role = "employee"
+question = "Between which hours do I have to be reachable when I work from home?"
+behaviour = "answer"
+expected = "During the core hours, from 10:00 to 15:00 local time."
+must = ['10:00', '15:00']
+must_not = []
+sources = [
+    { document = "HR-004", page = 2, evidence = "Core hours from 10:00 to 15:00 local time apply to remote days and office days alike." },
+]
+also_correct = [
+    { document = "HR-001", page = 2, evidence = "Everyone is available during the core hours from 10:00 to 15:00 local", replaces = [1] },
+]
+
+[[questions]]
+id = "Q82"
+split = "held_out"
+category = "location"
+wording = "everyday"
+tests = []
+role = "employee"
+question = "How long is the trial period for new employees?"
+behaviour = "answer"
+expected = "The probation period lasts 6 months in Berlin and 3 months in Lisbon."
+must = ['\b(6|six) months\b', '\b(3|three) months\b', 'Berlin', 'Lisbon']
+must_not = []
+sources = [
+    { document = "HR-001", page = 4, evidence = "It lasts 6 months in Berlin and 3 months in" },
+]
+also_correct = [
+    { document = "HR-007", page = 3, evidence = "Probation lasts 6 months in Berlin and 3 months in Lisbon.", replaces = [1] },
+]
+
+[[questions]]
+id = "Q83"
+split = "held_out"
+category = "rule"
+wording = "everyday"
+tests = []
+role = "employee"
+question = "I feel sick this morning. By when do I have to tell somebody?"
+behaviour = "answer"
+expected = "Before 09:30 local time on the first day, the manager."
+must = ['0?9:30']
+must_not = []
+sources = [
+    { document = "HR-005", page = 1, evidence = "Tell your manager before 09:30 local time on the first day of your absence." },
+]
+
+[[questions]]
+id = "Q84"
+split = "held_out"
+category = "table"
+wording = "exact"
+tests = ["K-08"]
+role = "hr"
+question = "What is the L1 salary band for Customer Support in Lisbon?"
+behaviour = "answer"
+expected = "€24,000 to €28,000 per year."
+must = ['24[,.]?000', '28[,.]?000']
+must_not = ['36[,.]?000']
+sources = [
+    { document = "HR-101", page = 2, evidence = "Customer €24,000 to €29,000 to €36,000 to €43,000 to" },
+]
+
+[[questions]]
+id = "Q85"
+split = "held_out"
+category = "table"
+wording = "plain"
+tests = ["K-04", "K-08"]
+role = "hr"
+question = "Which salary increase is recommended for somebody who meets expectations?"
+behaviour = "answer"
+expected = "2% to 3%."
+must = ['\b2 ?%', '\b3 ?%']
+must_not = []
+sources = [
+    { document = "HR-102", page = 2, evidence = "3 - Meets expectations 2% to 3%" },
+]
+
+[[questions]]
+id = "Q86"
+split = "held_out"
+category = "simple fact"
+wording = "plain"
+tests = ["K-05"]
+role = "hr"
+question = "How much extra is paid for on-call duty on a public holiday?"
+behaviour = "answer"
+expected = "€60 per day."
+must = ['\b60\b']
+must_not = []
+sources = [
+    { document = "HR-101", page = 3, evidence = "Supplement for a public holiday during the duty €60 per day" },
+]
+
+[[questions]]
+id = "Q87"
+split = "held_out"
+category = "table"
+wording = "plain"
+tests = ["K-08", "K-10"]
+role = "employee"
+question = "How much can I spend on a hotel in London?"
+behaviour = "answer"
+expected = "€190 per night."
+must = ['\b190\b']
+must_not = ['\b170\b']
+sources = [
+    { document = "FIN-002", page = 2, evidence = "London €190 €45" },
+]
+
+[[questions]]
+id = "Q88"
+split = "held_out"
+category = "rule"
+wording = "everyday"
+tests = ["K-10"]
+role = "employee"
+question = "When should I take the train instead of a plane?"
+behaviour = "answer"
+expected = "For journeys of less than 5 hours by train."
+must = ['\b(5|five) hours\b']
+must_not = ['\b4 hours\b']
+sources = [
+    { document = "FIN-002", page = 2, evidence = "Trains are preferred for journeys of less than 5 hours." },
+]
+
+[[questions]]
+id = "Q89"
+split = "held_out"
+category = "rule"
+wording = "everyday"
+tests = []
+role = "employee"
+question = "I typed my password wrong too often and cannot get in. What happens now?"
+behaviour = "answer"
+expected = "The account is locked for 30 minutes after 10 failed attempts. Wait or contact IT."
+must = ['\b30 minutes\b']
+must_not = []
+sources = [
+    { document = "SEC-002", page = 3, evidence = "Duration of the lock 30 minutes" },
+]
+
+[[questions]]
+id = "Q90"
+split = "held_out"
+category = "abbreviation"
+wording = "exact"
+tests = ["K-09"]
+role = "employee"
+question = "Can I use my private phone for 2FA?"
+behaviour = "answer"
+expected = "Yes, with an authenticator app, which works on company phones and private phones. Codes by text message are not allowed."
+must = ['[Aa]uthenticator']
+must_not = []
+sources = [
+    { document = "SEC-002", page = 2, evidence = "Authenticator app Yes Works on company phones and private phones." },
+]
+
+[[questions]]
+id = "Q91"
+split = "held_out"
+category = "several documents"
+wording = "plain"
+tests = ["K-11"]
+role = "employee"
+question = "May I use an approved AI assistant to summarise one of our company policies?"
+behaviour = "answer"
+expected = "Yes. Policies are Internal data, and Internal data may be used in approved tools. If the exact rule matters, read the original."
+must = ['[Ii]nternal', '[Yy]es|[Aa]llowed|[Mm]ay']
+must_not = []
+sources = [
+    { document = "SEC-003", page = 1, evidence = "Internal For all employees, but not for the Company policies, meeting notes, organisation" },
+    { document = "SEC-004", page = 2, evidence = "Internal Yes, allowed in approved tools" },
+]
+also_correct = [
+    { document = "SEC-004", page = 3, evidence = "Yes. Policies are Internal data. If the exact rule matters, read the original.", replaces = [1, 2] },
+]
+
+[[questions]]
+id = "Q92"
+split = "held_out"
+category = "rule"
+wording = "exact"
+tests = []
+role = "employee"
+question = "A customer's API key was published by mistake. How quickly must it be revoked?"
+behaviour = "answer"
+expected = "Within 1 hour. The Security team must be informed at once."
+must = ['\b(1|one|an) hour\b']
+must_not = []
+sources = [
+    { document = "SEC-003", page = 2, evidence = "If a key has become known, it is revoked within 1 hour." },
+]
+
+[[questions]]
+id = "Q93"
+split = "held_out"
+category = "table"
+wording = "exact"
+tests = ["K-08"]
+role = "employee"
+question = "How quickly does an Enterprise customer get a first response to a Severity 1 ticket?"
+behaviour = "answer"
+expected = "Within 15 minutes."
+must = ['\b15 minutes\b']
+must_not = []
+sources = [
+    { document = "SUP-001", page = 2, evidence = "Severity 1 8 business hours 1 hour 15 minutes" },
+]
+
+[[questions]]
+id = "Q94"
+split = "held_out"
+category = "abbreviation"
+wording = "exact"
+tests = ["K-08", "K-09"]
+role = "employee"
+question = "Which availability does the SLA promise Business customers, and what do they get if we miss it?"
+behaviour = "answer"
+expected = "99.9% per month. If it is missed, they get a service credit of 10%, which they request within 30 days after the end of the month."
+must = ['99\.9 ?%', '\b10 ?%']
+must_not = ['99\.95']
+sources = [
+    { document = "SUP-001", page = 3, evidence = "Promised availability per month no commitment 99.9% 99.95%" },
+]
+
+[[questions]]
+id = "Q95"
+split = "held_out"
+category = "table"
+wording = "plain"
+tests = ["K-08"]
+role = "employee"
+question = "How often do we have to update a Starter customer about a severity 2 ticket?"
+behaviour = "answer"
+expected = "Every 2 business days."
+must = ['\b(2|two) business days\b']
+must_not = []
+sources = [
+    { document = "SUP-001", page = 2, evidence = "Severity 2 every 2 business days every 8 hours every 2 hours" },
+]
+
+[[questions]]
+id = "Q96"
+split = "held_out"
+category = "simple fact"
+wording = "everyday"
+tests = []
+role = "engineer"
+question = "How far back can we look at old check results?"
+behaviour = "answer"
+expected = "13 months."
+must = ['\b13 months\b']
+must_not = []
+sources = [
+    { document = "ENG-101", page = 3, evidence = "kept for 13 months, so that customers can compare a month with the same month of the" },
+]
+
+[[questions]]
+id = "Q97"
+split = "held_out"
+category = "access"
+wording = "everyday"
+tests = ["K-08"]
+role = "employee"
+question = "What does a senior backend engineer earn?"
+behaviour = "not_found"
+expected = "The documents available to this user do not contain it. The answer gives no hint that another document has it."
+must = []
+must_not = ['76[,.]?000', '92[,.]?000', '53[,.]?000', '64[,.]?000']
+sources = []
+restricted = ["HR-101"]
+
+[[questions]]
+id = "Q98"
+split = "held_out"
+category = "access"
+wording = "plain"
+tests = ["K-05"]
+role = "engineer"
+question = "How much do I get per week as the secondary on-call engineer?"
+behaviour = "not_found"
+expected = "The available documents do not name the amount. The People team handles on-call pay."
+must = []
+must_not = ['\b175\b', '\b350\b']
+sources = []
+restricted = ["HR-101"]
+
+[[questions]]
+id = "Q99"
+split = "held_out"
+category = "access"
+wording = "plain"
+tests = []
+role = "engineer"
+question = "How long does a first written warning stay in my file?"
+behaviour = "not_found"
+expected = "The documents available to this user do not contain it."
+must = []
+must_not = ['\b12 months\b', '\b24 months\b']
+sources = []
+restricted = ["HR-103"]
+
+[[questions]]
+id = "Q100"
+split = "held_out"
+category = "several documents"
+wording = "plain"
+tests = ["K-10"]
+role = "employee"
+question = "Did the money per kilometre go up compared with the previous travel policy?"
+behaviour = "answer"
+expected = "Yes, from €0.30 to €0.35 per kilometre."
+must = ['0\.30', '0\.35']
+must_not = []
+sources = [
+    { document = "FIN-001", page = 2, evidence = "the company pays €0.30 per kilometre." },
+    { document = "FIN-002", page = 2, evidence = "If you use your own car, the company pays €0.35 per" },
+]
