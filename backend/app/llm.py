@@ -24,9 +24,18 @@ class Usage:
     cut_off: bool  # the answer reached the token limit
 
 
+# Another value for one of these makes Ollama load the model again.
+LOADING_OPTIONS = {"num_ctx": CONTEXT_TOKENS, "num_batch": BATCH_TOKENS}
+
+
 class LanguageModel:
     def __init__(self, client: httpx.Client, url: str, model: str):
         self.client, self.url, self.model = client, url, model
+
+    def load(self) -> None:
+        """Loads the model before it is needed. Takes no time if it is loaded already."""
+        body = {"model": self.model, "options": LOADING_OPTIONS}
+        self.client.post(f"{self.url}/api/generate", json=body, timeout=60).raise_for_status()
 
     def write(
         self, messages: list[dict], max_tokens: int = MAX_ANSWER_TOKENS
@@ -39,8 +48,7 @@ class LanguageModel:
             # A prompt that is too long must be an error and never be shortened silently.
             "truncate": False,
             "options": {
-                "num_ctx": CONTEXT_TOKENS,
-                "num_batch": BATCH_TOKENS,
+                **LOADING_OPTIONS,
                 "num_predict": max_tokens,
                 # Always the most likely word, so that a measurement can be repeated.
                 "temperature": 0,

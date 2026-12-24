@@ -1,0 +1,110 @@
+# Ten questions that only make sense after another one. Never index this file.
+#
+# They were written before the instruction for the model that completes them, and they contain none of
+# the held-out questions.
+#
+# first       the question that is asked before; the system answers it for real
+# follow_up   the question that is measured
+# complete    text patterns that the completed question must contain
+# must        text patterns that the answer must contain
+# sources     passages that are needed for the answer, as in eval/questions.toml
+
+[[cases]]
+id = "F01"
+tests = "another office"
+role = "employee"
+first = "How long before parental leave do I have to announce it in Berlin?"
+follow_up = "And in Lisbon?"
+complete = ['Lisbon', '[Pp]arental leave']
+must = ['30 days']
+sources = [{ document = "HR-006", page = 2, evidence = "30 days before it starts" }]
+
+[[cases]]
+id = "F02"
+tests = "another column of a table"
+role = "employee"
+first = "How quickly must we send the first response to a severity 2 ticket from a Business customer?"
+follow_up = "What about Enterprise?"
+complete = ['Enterprise', '[Ss]everity 2']
+must = ['1 hour']
+sources = [{ document = "SUP-001", page = 2, evidence = "Severity 2 1 business day 4 hours 1 hour" }]
+
+[[cases]]
+id = "F03"
+tests = "a pronoun"
+role = "employee"
+first = "How many unused vacation days can I carry over to the next year?"
+follow_up = "Until when do I have to use them?"
+complete = ['vacation|carried over|carry']
+must = ['31 March']
+sources = [{ document = "HR-003", page = 2, evidence = "They must be taken by 31 March of the following year." }]
+
+[[cases]]
+id = "F04"
+tests = "only a question word"
+role = "employee"
+first = "Can I use a code by text message to sign in?"
+follow_up = "Why not?"
+complete = ['text message']
+must = ['redirect']
+sources = [{ document = "SEC-002", page = 2, evidence = "Text messages can be redirected by attackers." }]
+
+[[cases]]
+id = "F05"
+tests = "a place that is only meant"
+role = "employee"
+first = "What is the hotel limit per night in Paris?"
+follow_up = "How much can I spend on meals there?"
+complete = ['Paris', '[Mm]eal']
+must = ['42']
+sources = [{ document = "FIN-002", page = 2, evidence = "Paris €180 €42" }]
+
+[[cases]]
+id = "F06"
+tests = "a past year that is only meant"
+role = "employee"
+first = "How many vacation days did a full-time employee have in 2025?"
+follow_up = "How many of them could be carried over to the next year?"
+complete = ['2025', 'carr']
+must = ['8']
+sources = [{ document = "HR-002", page = 2, evidence = "up to 8 unused days can be carried over to the next year" }]
+
+[[cases]]
+id = "F07"
+tests = "another office in a restricted document"
+role = "hr"
+first = "What is the salary band for a lead in Engineering in Berlin?"
+follow_up = "And in Lisbon?"
+complete = ['Lisbon', 'Engineering', '[Ll]ead', '[Ss]alary|band']
+must = ['66,000', '78,000']
+sources = [{ document = "HR-101", page = 2, evidence = "Bands for Lisbon" }]
+
+[[cases]]
+id = "F08"
+tests = "the decision that was mentioned"
+role = "engineer"
+first = "Which database replaces MySQL as our main database?"
+follow_up = "Who made that decision?"
+complete = ['MySQL|PostgreSQL|database']
+must = ['CTO', 'engineering managers']
+sources = [{ document = "ENG-107", page = 1, evidence = "by the engineering managers and the CTO" }]
+
+[[cases]]
+id = "F09"
+tests = "a service that is only meant"
+role = "engineer"
+first = "How quickly must the public API work again after a failure?"
+follow_up = "How much data may be lost there at most?"
+complete = ['[Pp]ublic API']
+must = ['15 minutes']
+sources = [{ document = "ENG-101", page = 3, evidence = "Public API 1 hour 15 minutes" }]
+
+[[cases]]
+id = "F10"
+tests = "a new topic"
+role = "employee"
+first = "How long does the company pay my full salary if I am ill in Berlin?"
+follow_up = "When is my standard laptop replaced?"
+complete = ['laptop']
+must = ['4 years']
+sources = [{ document = "IT-001", page = 2, evidence = "Standard laptop 4 years" }]

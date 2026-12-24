@@ -84,6 +84,12 @@ before this change. With Qwen3 on the graphics card, the filter gives:
 The target of 80% is now reached, by one passage. The second passage of Q11 moved into the first five,
 because an old policy no longer takes its place. Q02, Q07 and Q08 still miss a passage there.
 
+## A smaller context for the embedding model
+
+On 2026-12-24 the context of Qwen3 was set to 2,048 tokens, because with the default it did not fit on the
+graphics card together with the language model. All results of the search stayed the same. The video memory went
+from 1.7 GB to 1.0 GB.
+
 ## What we learned
 
 - The two models find almost the same. A difference of one passage in 24 is not a reliable difference.

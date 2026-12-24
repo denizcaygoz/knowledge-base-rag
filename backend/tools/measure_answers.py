@@ -86,7 +86,7 @@ def load_models(embedder: Embedder, model: LanguageModel) -> None:
         model.client.post(f"{model.url}/api/generate", json=body, timeout=60)
     time.sleep(2)  # the memory is free a moment after the reply
     list(model.write([{"role": "user", "content": "Say yes."}]))
-    embedder.options = {"num_gpu": 99}  # all layers; Ollama's own estimate is often too careful
+    embedder.options |= {"num_gpu": 99}  # all layers; Ollama's own estimate is often too careful
     embedder.question("Ready?")
     loaded = model.client.get(f"{model.url}/api/ps", timeout=10).json()["models"]
     on_card = [m["name"] for m in loaded if m["size_vram"] == m["size"]]

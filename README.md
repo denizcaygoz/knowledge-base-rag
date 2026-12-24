@@ -3,11 +3,11 @@
 A question answering system for internal company documents that runs completely on one computer.
 Brackenlane and all of its documents are fictional.
 
-**Status:** in development. The system answers questions in the terminal, cites the pages and
-respects the role of the user. The chat page is not built yet. In the
+**Status:** in development. The chat page answers questions, opens the cited PDF page with the passage marked,
+shows how an answer was found and respects the role of the user. In the
 [latest measurement](eval/answers/README.md), 15 of 20 answers were correct and complete; the target is 16.
-None of the four test attacks had an effect, but the check behind this can be deceived. See [project status](docs/PROJECT_STATUS.md),
-[architecture](docs/ARCHITECTURE.md) and the [dataset](docs/DATASET.md).
+None of the four test attacks had an effect, but the check behind this can be deceived. See
+[project status](docs/PROJECT_STATUS.md), [architecture](docs/ARCHITECTURE.md) and the [dataset](docs/DATASET.md).
 
 ## Run it
 
@@ -27,9 +27,12 @@ You need Docker, [uv](https://docs.astral.sh/uv/), Node.js 22.12 or newer and
    `hr` and `engineer`. `make search` shows only the passages that the search finds.
 7. Run `make backend` and `make frontend` in two terminals, then open <http://127.0.0.1:5173>.
 
-`make test` runs the tests and `make lint` checks the code. `make measure-search` and
-`make measure-answers` measure the system; the results are in [eval/search](eval/search/README.md) and
-[eval/answers](eval/answers/README.md). `make pdfs` builds the documents again after
+After an update of the code, run `make schema` once. It adds new columns to the database.
+
+`make test` runs the tests and `make lint` checks the code. `make measure-search`,
+`make measure-answers` and `make measure-follow-ups` measure the system; the results are in
+[eval/search](eval/search/README.md), [eval/answers](eval/answers/README.md) and
+[eval/follow_ups](eval/follow_ups/README.md). `make pdfs` builds the documents again after
 a change in `data/`; it needs the Pango library, which most Linux desktops already have.
 
 ## Licence

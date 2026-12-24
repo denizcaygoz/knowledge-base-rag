@@ -10,6 +10,7 @@ export function fakeServer() {
     /** What the model writes. A test can replace it. */
     answer: 'Berlin has **28** days [1].',
     outcome: 'answered',
+    completed: null as string | null,
     requests: [] as string[],
     /** Lets a test decide when the answer is finished. */
     finish: Promise.resolve(),
@@ -38,6 +39,7 @@ export function fakeServer() {
       const question = 'How many vacation days do I get?'
       return Response.json([{ id: 'Q01', shows: 'Depends on the office', question, follow_up: 'And in Lisbon?' }])
     }
+    if (path === 'models/load') return new Response(null, { status: 204 })
     if (path === 'examples/Q01/expected') return Response.json({ expected: '28 days in Berlin.' })
     if (path === 'chat') return new Response(stream(init?.signal), { status: 200 })
     if (path === 'documents/HR-003') {
@@ -65,7 +67,9 @@ export function fakeServer() {
         if (signal?.aborted) return
         send({ type: 'piece', text: text.slice(9) })
         const citations = outcome === 'answered' ? [source] : []
-        send({ type: 'answer', message_id: 7, text, outcome, cut_off: false, citations })
+        const completed_question = server.completed
+        const answer = { message_id: 7, text, outcome, cut_off: false, citations, completed_question }
+        send({ type: 'answer', ...answer })
         controller.close()
       },
     })
@@ -104,6 +108,7 @@ const source: Citation = {
 
 const trace: Trace = {
   question: 'How many days?',
+  completed_question: null,
   allowed_access: ['all'],
   period: ['2025-01-01', '2025-12-31'],
   passages: [

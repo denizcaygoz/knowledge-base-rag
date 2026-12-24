@@ -8,6 +8,7 @@ from psycopg.rows import dict_row
 
 from app.access import ALLOWED_ACCESS, Role
 from app.answering import Answer, Retrieval
+from app.followups import Turn, Understood
 from app.search import Passage
 
 
@@ -42,11 +43,17 @@ def citation(number: int, passage: Passage) -> dict:
     }
 
 
+def completed(question: str, understood: Understood) -> str | None:
+    """The completed question, or None if nothing was added to what the user wrote."""
+    return understood.question if understood.question != question else None
+
+
 def save_answer(
     conninfo: str,
     conversation_id: str,
     role: Role,
     question: str,
+    understood: Understood,
     retrieval: Retrieval,
     answer: Answer,
     embedding_model: str,
@@ -64,6 +71,7 @@ def save_answer(
         for number, passage in enumerate(retrieval.passages, 1)
     ]
     seconds = {
+        "completing": round(understood.seconds, 3),
         "embedding": round(retrieval.embedding_seconds, 3),
         "search": round(retrieval.search_seconds, 3),
         "first_piece": round(answer.first_piece_seconds, 3),
@@ -91,8 +99,9 @@ def save_answer(
         connection.execute(
             """
             INSERT INTO traces (message_id, allowed_access, passages, invalid_markers,
-                embedding_model, llm_model, prompt_tokens, answer_tokens, seconds, period)
-            VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+                embedding_model, llm_model, prompt_tokens, answer_tokens, seconds, period,
+                completed_question)
+            VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
             """,
             (
                 message_id,
@@ -107,6 +116,7 @@ def save_answer(
                 json.dumps([day.isoformat() for day in retrieval.period])
                 if retrieval.period
                 else None,
+                completed(question, understood),
             ),
         )
     return message_id
@@ -119,6 +129,7 @@ def read_messages(conninfo: str, conversation_id: str, role: Role) -> list[dict]
         messages = connection.execute(
             """
             SELECT m.id, m.sender, m.content AS text, m.outcome, m.cut_off, m.citations,
+                t.completed_question,
                 EXISTS (
                     SELECT 1 FROM jsonb_array_elements(t.passages) passage
                     WHERE NOT EXISTS (
@@ -134,8 +145,19 @@ def read_messages(conninfo: str, conversation_id: str, role: Role) -> list[dict]
         ).fetchall()
     for message in messages:
         if message["withheld"]:
-            message |= {"text": "", "citations": []}
+            message |= {"text": "", "citations": [], "completed_question": None}
     return messages
+
+
+def read_turns(conninfo: str, conversation_id: str, role: Role) -> list[Turn]:
+    """The earlier questions with their answers, without those that the role may no longer read. A
+    completed question stands for the one that was typed, because it can be understood alone."""
+    messages = read_messages(conninfo, conversation_id, role)
+    return [
+        Turn(answer["completed_question"] or question["text"], answer["text"])
+        for question, answer in zip(messages[::2], messages[1::2], strict=True)
+        if not answer["withheld"]
+    ]
 
 
 def read_trace(conninfo: str, conversation_id: str, role: Role, message_id: int) -> dict | None:
@@ -144,8 +166,9 @@ def read_trace(conninfo: str, conversation_id: str, role: Role, message_id: int)
     with psycopg.connect(conninfo, row_factory=dict_row) as connection:
         trace = connection.execute(
             """
-            SELECT t.allowed_access, t.period, t.passages, t.invalid_markers, t.embedding_model,
-                t.llm_model, t.prompt_tokens, t.answer_tokens, t.seconds, m.citations,
+            SELECT t.completed_question, t.allowed_access, t.period, t.passages,
+                t.invalid_markers, t.embedding_model, t.llm_model, t.prompt_tokens,
+                t.answer_tokens, t.seconds, m.citations,
                 (
                     SELECT q.content FROM messages q
                     WHERE q.conversation_id = m.conversation_id AND q.sender = 'user'

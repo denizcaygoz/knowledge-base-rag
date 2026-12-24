@@ -92,6 +92,13 @@ test('opens the cited page and marks the passage', async () => {
   )
 })
 
+test('shows how a follow-up question was understood', async () => {
+  server.completed = 'How many days in Lisbon?'
+  render(<App />)
+  await askQuestion('And in Lisbon?')
+  expect(await screen.findByText('Understood as: How many days in Lisbon?')).toBeTruthy()
+})
+
 test('shows how an answer was found', async () => {
   render(<App />)
   await askQuestion('How many days?')

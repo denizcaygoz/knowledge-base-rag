@@ -24,7 +24,10 @@ class Ollama:
 
     def __init__(self):
         self.answer = ["It is ", "secret [1]."]
+        self.completed = None  # what the model writes when it completes a question
         self.prompts = []
+        self.conversations = []
+        self.loaded = []
         self.breaks_off = False
         self.is_running = True
 
@@ -34,8 +37,14 @@ class Ollama:
         body = json.loads(request.content)
         if request.url.path == "/api/embed":
             return httpx.Response(200, json={"embeddings": [[1.0, 0.0] for _ in body["input"]]})
-        self.prompts.append(json.dumps(body["messages"]))
-        lines = [{"message": {"content": piece}, "done": False} for piece in self.answer]
+        if request.url.path == "/api/generate":
+            self.loaded.append(body)
+            return httpx.Response(200, json={"done": True})
+        messages = json.dumps(body["messages"])
+        is_completing = "Next question:" in messages
+        (self.conversations if is_completing else self.prompts).append(messages)
+        pieces = [self.completed] if is_completing else self.answer
+        lines = [{"message": {"content": piece}, "done": False} for piece in pieces]
         if not self.breaks_off:
             end = {"done_reason": "stop", "prompt_eval_count": 90, "eval_count": 5}
             lines.append({"message": {"content": ""}, "done": True, **end})
@@ -194,7 +203,7 @@ def test_the_trace_lists_the_passages_without_their_text(api, database):
     assert [p["document_id"] for p in passages] == ["PAY", "EAT"]
     assert "76,000" not in json.dumps(passages)
     assert tokens == 90
-    assert set(seconds) == {"embedding", "search", "first_piece", "answer"}
+    assert set(seconds) == {"completing", "embedding", "search", "first_piece", "answer"}
 
 
 def restrict(database, document_id):
@@ -254,6 +263,43 @@ def test_a_document_that_becomes_restricted_disappears_from_the_history(api, dat
     assert "Lunch" not in trace.text and "EAT" not in trace.text
 
 
+def test_a_follow_up_is_completed_from_the_conversation(api, ollama):
+    api.post("/api/session", json={"role": "hr"})
+    first = ask(api, "What is the salary?")[-1]
+    assert ollama.conversations == [] and first["completed_question"] is None
+
+    ollama.completed = "What was the salary in 2025?"
+    answer = ask(api, "And in 2025?")[-1]
+    [conversation] = ollama.conversations
+    assert "What is the salary?" in conversation and "And in 2025?" in conversation
+    assert "Question: What was the salary in 2025?" in ollama.prompts[1]
+    assert answer["completed_question"] == "What was the salary in 2025?"
+
+    trace = api.get(f"/api/traces/{answer['message_id']}").json()
+    assert trace["question"] == "And in 2025?"
+    assert trace["completed_question"] == "What was the salary in 2025?"
+    assert trace["period"] == ["2025-01-01", "2025-12-31"]
+    stored = api.get("/api/session").json()["messages"]
+    assert stored[2]["text"] == "And in 2025?"
+    assert stored[3]["completed_question"] == "What was the salary in 2025?"
+
+
+def test_a_follow_up_sees_nothing_of_another_role_or_of_a_restricted_answer(api, database, ollama):
+    ollama.completed = "What is it?"
+    api.post("/api/session", json={"role": "hr"})
+    ask(api, "What is the salary?")
+    api.post("/api/session", json={"role": "employee"})
+    ask(api, "When is lunch?")
+    assert ollama.conversations == []
+
+    ask(api, "And dinner?")
+    [conversation] = ollama.conversations
+    assert "When is lunch?" in conversation and "salary" not in conversation
+    restrict(database, "EAT")
+    ask(api, "And breakfast?")
+    assert len(ollama.conversations) == 1
+
+
 def test_an_invented_source_is_removed_and_marked_as_unverified(api, ollama):
     ollama.answer = ["It is secret [8]."]
     api.post("/api/session", json={"role": "hr"})
@@ -269,6 +315,16 @@ def test_a_broken_answer_is_reported_and_not_stored(api, database, ollama):
 
     assert ask(api)[-1] == {"type": "error", "text": "The answer could not be completed"}
     assert count(database, "messages") == 0
+
+
+def test_the_models_can_be_loaded_before_the_first_question(api, ollama):
+    assert api.post("/api/models/load").status_code == 401
+    api.post("/api/session", json={"role": "hr"})
+    assert api.post("/api/models/load").status_code == 204
+    [body] = ollama.loaded
+    assert body["options"] == {"num_ctx": 8192, "num_batch": 512}
+    ollama.is_running = False
+    assert api.post("/api/models/load").status_code == 503
 
 
 def test_a_stopped_ollama_is_reported(api, ollama):

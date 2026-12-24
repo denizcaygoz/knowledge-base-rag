@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-23",
+  "date": "2026-12-24",
   "embedding_model": "qwen3-embedding:0.6b",
   "device": "gpu",
   "chunking": "one chunk per section",
@@ -17,10 +17,10 @@
   "questions_with_all_passages_in_first_five": 13,
   "searches_checked_for_leaks": 60,
   "leaked_passages": 0,
-  "median_ms_to_embed_a_question": 9.8,
-  "median_ms_to_search": 9.0,
-  "seconds_to_index": 3.8,
-  "video_memory_mb": 1707,
+  "median_ms_to_embed_a_question": 12.4,
+  "median_ms_to_search": 11.7,
+  "seconds_to_index": 4.4,
+  "video_memory_mb": 977,
   "details": [
     {
       "id": "Q01",

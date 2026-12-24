@@ -25,6 +25,8 @@ export type Message = {
   cut_off: boolean
   citations: Citation[]
   withheld: boolean
+  /** What was searched for, if a follow-up question had to be completed. Only for answers. */
+  completed_question: string | null
 }
 
 export type Session = { role: Role; today: string; messages: Message[] }
@@ -57,6 +59,7 @@ export type Passage = { section: string; start_page: number; end_page: number; a
 /** How an answer came about. */
 export type Trace = {
   question: string
+  completed_question: string | null
   allowed_access: DocumentRecord['access'][]
   period: [string, string] | null
   passages: (Citation & { similarity: number; content: string; cited: boolean })[]
@@ -65,7 +68,7 @@ export type Trace = {
   llm_model: string
   prompt_tokens: number
   answer_tokens: number
-  seconds: { embedding: number; search: number; first_piece: number; answer: number }
+  seconds: { completing?: number; embedding: number; search: number; first_piece: number; answer: number }
   index_is_newer: boolean
 }
 
@@ -76,6 +79,7 @@ export type AnswerEvent = {
   outcome: Outcome
   cut_off: boolean
   citations: Citation[]
+  completed_question: string | null
 }
 type ChatEvent = { type: 'piece'; text: string } | AnswerEvent | { type: 'error'; text: string }
 
@@ -125,6 +129,11 @@ export async function loadSession(): Promise<Session> {
     if (error instanceof ApiError && error.status === 401) return startSession('employee')
     throw error
   }
+}
+
+/** Loads the models before the question is sent, because the first load takes some seconds. */
+export function warmUp() {
+  post('models/load', {}).catch(() => {})
 }
 
 /** Asks a question. `onPiece` receives the text while it is written, the result is the checked answer. */

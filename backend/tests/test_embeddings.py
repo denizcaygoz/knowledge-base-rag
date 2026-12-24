@@ -39,7 +39,7 @@ def test_long_lists_are_sent_in_batches_and_stay_in_order(client, requests):
 
     assert embedder.documents(texts) == [[length] for length in range(1, BATCH_SIZE + 3)]
     assert [len(body["input"]) for body in requests] == [BATCH_SIZE, 2]
-    assert all(body["options"] == {"num_gpu": 0} for body in requests)
+    assert all(body["options"] == {"num_ctx": 2048, "num_gpu": 0} for body in requests)
 
 
 def test_a_model_without_a_known_format_is_refused(client):

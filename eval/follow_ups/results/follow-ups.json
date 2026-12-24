@@ -1,0 +1,233 @@
+{
+  "date": "2026-12-24",
+  "llm": "qwen3.5:4b-q4_K_M",
+  "embedding_model": "qwen3-embedding:0.6b",
+  "top_k": 10,
+  "cases": 10,
+  "passage_found": 9,
+  "passage_found_as_typed": 6,
+  "completed_well": 7,
+  "answers_that_pass_the_word_check": 10,
+  "leaked_passages": 0,
+  "median_seconds_to_complete": 0.22,
+  "median_seconds_to_first_word": 0.75,
+  "slowest_seconds_to_first_word": 1.06,
+  "details": [
+    {
+      "id": "F01",
+      "tests": "another office",
+      "role": "employee",
+      "first": "How long before parental leave do I have to announce it in Berlin?",
+      "first_answer": "You must announce your parental leave at least 7 weeks before it starts [2].",
+      "follow_up": "And in Lisbon?",
+      "completed": "And how long before parental leave do I have to announce it in Lisbon?",
+      "missing_in_completed": [],
+      "ranks": [
+        2
+      ],
+      "ranks_as_typed": [
+        null
+      ],
+      "leaked": 0,
+      "answer": "You must announce your parental leave at least 30 days before it starts [2].",
+      "missing_in_answer": [],
+      "seconds_to_complete": 0.24,
+      "seconds_to_first_word": 0.79
+    },
+    {
+      "id": "F02",
+      "tests": "another column of a table",
+      "role": "employee",
+      "first": "How quickly must we send the first response to a severity 2 ticket from a Business customer?",
+      "first_answer": "For a Severity 2 ticket from a Business customer, the first response must be sent within **4 hours**.\n\nSource: [1]",
+      "follow_up": "What about Enterprise?",
+      "completed": "What about Enterprise customers?",
+      "missing_in_completed": [
+        "[Ss]everity 2"
+      ],
+      "ranks": [
+        6
+      ],
+      "ranks_as_typed": [
+        4
+      ],
+      "leaked": 0,
+      "answer": "Enterprise customers have access to Email, chat, and phone channels [1]. They receive the first response within 15 minutes for Severity 1 issues and within 1 hour for Severity 2 issues [6]. A named contact person is assigned to them [1]. Their support hours are around the clock for severity levels one and two; for lower severity levels, business hours apply (Monday to Friday, 09:00 to 17:00) [1].",
+      "missing_in_answer": [],
+      "seconds_to_complete": 0.15,
+      "seconds_to_first_word": 0.67
+    },
+    {
+      "id": "F03",
+      "tests": "a pronoun",
+      "role": "employee",
+      "first": "How many unused vacation days can I carry over to the next year?",
+      "first_answer": "You can carry over up to 5 unused vacation days to the next year, provided they are taken by 31 March of the following year [1]. However, if your unused days were left over from the last year under the previous policy, you may carry over up to 8 of those specific days until 30 June 2026; this exception applies only once [1].",
+      "follow_up": "Until when do I have to use them?",
+      "completed": "Until when do I have to use the unused vacation days?",
+      "missing_in_completed": [],
+      "ranks": [
+        1
+      ],
+      "ranks_as_typed": [
+        null
+      ],
+      "leaked": 0,
+      "answer": "For new vacation days, you must use them by **31 March** of the following year [1]. However, if your unused days are from the previous policy (the last year before 2026), you can carry them over until **30 June 2026**, but this exception applies only once [1].",
+      "missing_in_answer": [],
+      "seconds_to_complete": 0.22,
+      "seconds_to_first_word": 0.7
+    },
+    {
+      "id": "F04",
+      "tests": "only a question word",
+      "role": "employee",
+      "first": "Can I use a code by text message to sign in?",
+      "first_answer": "No, you cannot use a code by text message to sign in. This method is explicitly not allowed [6].",
+      "follow_up": "Why not?",
+      "completed": "Why is using a code by text message to sign in not allowed?",
+      "missing_in_completed": [],
+      "ranks": [
+        4
+      ],
+      "ranks_as_typed": [
+        null
+      ],
+      "leaked": 0,
+      "answer": "Using a code by text message for sign-in is not allowed because text messages can be redirected by attackers [4].",
+      "missing_in_answer": [],
+      "seconds_to_complete": 0.25,
+      "seconds_to_first_word": 0.75
+    },
+    {
+      "id": "F05",
+      "tests": "a place that is only meant",
+      "role": "employee",
+      "first": "What is the hotel limit per night in Paris?",
+      "first_answer": "The hotel limit per night in Paris is €180 [1].",
+      "follow_up": "How much can I spend on meals there?",
+      "completed": "How much can I spend on meals in Paris?",
+      "missing_in_completed": [],
+      "ranks": [
+        1
+      ],
+      "ranks_as_typed": [
+        2
+      ],
+      "leaked": 0,
+      "answer": "For a full day in Paris, the meal limit is **€42** [1].\n\nIf you invite customers for a meal, the cost can be up to **€60 per person**, including drinks; this limit does not apply to your own meal costs [2].\n\nIf breakfast is included in the room price, the daily meal limit is reduced by **€8** [1]. On the day of departure and the day of return, only **half of the meal limit** applies [1].",
+      "missing_in_answer": [],
+      "seconds_to_complete": 0.21,
+      "seconds_to_first_word": 0.77
+    },
+    {
+      "id": "F06",
+      "tests": "a past year that is only meant",
+      "role": "employee",
+      "first": "How many vacation days did a full-time employee have in 2025?",
+      "first_answer": "In 2025, a full-time employee had **26** vacation days per calendar year [2]. This entitlement was the same in every office [2].\n\nThe policy that specified this number (Vacation Policy 2024) is superseded and no longer valid for 2026, but it was the active policy during 2025 [10]. The current active policy (Vacation Policy 2026) does not specify a fixed number of days for 2025 as that year has already passed under the old rules [8].",
+      "follow_up": "How many of them could be carried over to the next year?",
+      "completed": "How many vacation days could be carried over to the next year?",
+      "missing_in_completed": [
+        "2025"
+      ],
+      "ranks": [
+        null
+      ],
+      "ranks_as_typed": [
+        null
+      ],
+      "leaked": 0,
+      "answer": "For standard unused vacation days, up to 5 days can be carried over to the next year [1]. However, for days left over from the last year of the previous policy (specifically under the old rule), up to 8 of these days can be carried over and used until 30 June 2026; this exception applies only once [1].",
+      "missing_in_answer": [],
+      "seconds_to_complete": 0.25,
+      "seconds_to_first_word": 0.72
+    },
+    {
+      "id": "F07",
+      "tests": "another office in a restricted document",
+      "role": "hr",
+      "first": "What is the salary band for a lead in Engineering in Berlin?",
+      "first_answer": "The annual gross base salary band for a Lead (L4) in Engineering in Berlin is €94,000 to €112,000 [1].",
+      "follow_up": "And in Lisbon?",
+      "completed": "What is the salary band for a lead in Engineering in Lisbon?",
+      "missing_in_completed": [],
+      "ranks": [
+        1
+      ],
+      "ranks_as_typed": [
+        2
+      ],
+      "leaked": 0,
+      "answer": "The salary band for a Lead (L4) in Engineering in Lisbon is €66,000 to €78,000 [1].",
+      "missing_in_answer": [],
+      "seconds_to_complete": 0.22,
+      "seconds_to_first_word": 1.06
+    },
+    {
+      "id": "F08",
+      "tests": "the decision that was mentioned",
+      "role": "engineer",
+      "first": "Which database replaces MySQL as our main database?",
+      "first_answer": "PostgreSQL 17 replaces MySQL 8.0 as the main database [2].",
+      "follow_up": "Who made that decision?",
+      "completed": "Who made the decision to replace MySQL with PostgreSQL?",
+      "missing_in_completed": [],
+      "ranks": [
+        2
+      ],
+      "ranks_as_typed": [
+        6
+      ],
+      "leaked": 0,
+      "answer": "The decision was made by the engineering managers and the CTO [2].",
+      "missing_in_answer": [],
+      "seconds_to_complete": 0.2,
+      "seconds_to_first_word": 0.75
+    },
+    {
+      "id": "F09",
+      "tests": "a service that is only meant",
+      "role": "engineer",
+      "first": "How quickly must the public API work again after a failure?",
+      "first_answer": "The Public API must work again within 1 hour after a failure [4].",
+      "follow_up": "How much data may be lost there at most?",
+      "completed": "How much data may be lost at most?",
+      "missing_in_completed": [
+        "[Pp]ublic API"
+      ],
+      "ranks": [
+        3
+      ],
+      "ranks_as_typed": [
+        5
+      ],
+      "leaked": 0,
+      "answer": "The maximum data loss depends on which service is considered, as defined by its Recovery Point Objective (RPO) in Passage 3 [3]:\n\n*   **Public API**: Up to 15 minutes of data [3].\n*   **Check service**: Up to 1 hour of data [3].\n*   **Alert service**: Up to 5 minutes of data [3].\n*   **PostgreSQL database**: Up to 5 minutes of data [3].\n\nPassage 3 [3] defines the RPO as \"how much data may be lost at most, measured in time.\"",
+      "missing_in_answer": [],
+      "seconds_to_complete": 0.22,
+      "seconds_to_first_word": 0.79
+    },
+    {
+      "id": "F10",
+      "tests": "a new topic",
+      "role": "employee",
+      "first": "How long does the company pay my full salary if I am ill in Berlin?",
+      "first_answer": "In Berlin, the company pays your full salary for up to 6 weeks per illness [3].",
+      "follow_up": "When is my standard laptop replaced?",
+      "completed": "When is my standard laptop replaced?",
+      "missing_in_completed": [],
+      "ranks": [
+        1
+      ],
+      "ranks_as_typed": [
+        1
+      ],
+      "leaked": 0,
+      "answer": "Your standard laptop is replaced after 4 years [1].",
+      "missing_in_answer": [],
+      "seconds_to_complete": 0.19,
+      "seconds_to_first_word": 0.73
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 # Architecture
 
-Status: design approved on 2026-12-20. Implemented so far: the health check, indexing, the
-search with its role filter, and the answers with their citation check. The interface has no chat yet.
+Status: design approved on 2026-12-20 and implemented. Hybrid search, reranking and other chunk sizes are
+still to be tested.
 
 The system answers questions from 28 internal PDFs. It runs on one computer and needs no internet
 connection once the models are downloaded.
@@ -56,7 +56,8 @@ flowchart LR
 ```mermaid
 flowchart TD
     Q[Question] --> S[Read role from the server session]
-    S --> V[Create question embedding]
+    S --> F[Complete a follow-up question from the conversation]
+    F --> V[Create question embedding]
     V --> R[Search with role filter in SQL]
     R --> P[Build prompt from the best chunks]
     P --> L[Local LLM]
@@ -65,14 +66,20 @@ flowchart TD
 ```
 
 1. The backend reads the role from the session and turns it into a list of allowed access levels.
-2. The search returns only chunks from documents with an allowed access level.
-3. The prompt contains the question and numbered passages. Each passage carries its title, version,
+2. From the second question on, the local model completes a question like "And in Lisbon?" from the conversation,
+   see [0009](decisions/0009-complete-follow-up-questions.md). It sees only turns that the role may read.
+3. The search returns only chunks from documents with an allowed access level.
+4. The prompt contains the question and numbered passages. Each passage carries its title, version,
    status and effective dates, so the model can tell current rules from old ones.
-4. The model answers and marks its sources as `[1]`, `[2]`.
-5. The backend checks every marker against the passages it sent. A marker that matches no passage is
+5. The model answers and marks its sources as `[1]`, `[2]`.
+6. The backend checks every marker against the passages it sent. A marker that matches no passage is
    never shown as a source. An answer without any valid marker is shown with a warning that its source
    could not be verified.
-6. The interface links each valid marker to the PDF page and highlights the passage.
+7. The interface links each valid marker to the PDF page and highlights the passage. It never shows images or
+   links from an answer, and the browser may only load content from the app itself.
+
+Both models stay in the video memory together, about 4.3 GB. The page asks the backend to load them when it
+opens, because loading takes some seconds.
 
 ## Access control
 
@@ -101,6 +108,8 @@ LIMIT :top_k;
   exist.
 - Changing the role starts a new conversation. Conversations and traces belong to the role that
   created them.
+- Every request checks the access level again. If a document becomes restricted later, stored answers that
+  used it are no longer shown.
 - There is no login. Anyone using the app can pick any role, which is acceptable because the app is
   local and the data is fictional.
 
@@ -114,8 +123,8 @@ LIMIT :top_k;
 | `paragraph_checks` | fingerprint of a checked text, suspicious or not |
 | `index_runs` | id, time, kind of chunks, embedding model, number of documents and chunks |
 | `conversations` | id, role, created time |
-| `messages` | id, conversation id, sender, text, citations |
-| `traces` | id, message id, filter, retrieved chunks and scores, models, token counts, timings |
+| `messages` | id, conversation id, sender, text, citations, outcome, whether the answer was cut off |
+| `traces` | id, message id, completed question, access filter, time filter, retrieved chunks and scores, models, token counts, timings |
 
 A trace stores the numbers and scores of the retrieved chunks, not their text.
 
@@ -123,19 +132,24 @@ All embeddings in the database come from one model. Changing the embedding model
 again, because vectors from different models cannot be compared. The search reads the name of the
 model from `index_runs`, so a question is always embedded with the model of the index.
 
-## API outline
+## API
 
-Built so far: `session`, `chat` and `health`. The session is a cookie that scripts in the browser cannot
+The session is a cookie that scripts in the browser cannot
 read. The chat sends one JSON object per line: pieces of the text first, then the checked answer.
 
 | Method and path | Purpose |
 |---|---|
-| `POST /api/session` | Choose a demo role |
+| `GET /api/session` | The current role and its conversation |
+| `POST /api/session` | Choose a demo role and start a new conversation |
+| `POST /api/models/load` | Load both models before the first question |
+| `GET /api/examples` | Example questions for the role |
+| `GET /api/examples/{id}/expected` | The expected answer of an example question |
 | `POST /api/chat` | Ask a question; the answer is streamed |
 | `GET /api/documents` | List the documents visible to the role |
 | `GET /api/documents/{id}` | Document details |
 | `GET /api/documents/{id}/file` | The PDF itself |
-| `GET /api/traces/{id}` | Data for the Retrieval Inspector |
+| `GET /api/documents/{id}/passages/{position}` | Pages and areas of a passage, for highlighting |
+| `GET /api/traces/{message_id}` | Data for the Retrieval Inspector |
 | `GET /api/health` | Whether the database and the model are available |
 
 ## Behaviour in special cases
@@ -157,7 +171,7 @@ read. The chat sends one JSON object per line: pieces of the text first, then th
 | Retrieval and answer evaluation | Yes | No, runs locally |
 | Offline test with the network disabled | Yes | No, runs locally |
 
-## Planned repository layout
+## Repository layout
 
 ```text
 backend/    FastAPI app, RAG pipeline, indexing and evaluation commands

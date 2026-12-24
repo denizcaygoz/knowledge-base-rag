@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from 'react'
 import { AnswerText } from './AnswerText'
-import { ask, get, type Citation, type DocumentRecord, type Example, type Message, type Session } from './api'
+import { ask, get, warmUp, type Citation, type DocumentRecord, type Example, type Message, type Session } from './api'
 import { formatDate, pages, ROLE_NAMES } from './format'
 
 /** A question with everything that came back for it. */
@@ -49,6 +49,7 @@ export function Chat({ session, documents, blocked, onOpenSource, onInspect, onF
   useEffect(() => {
     const controller = new AbortController()
     get<Example[]>('examples', controller.signal).then(setExamples, () => {})
+    warmUp()
     return () => {
       controller.abort()
       running.current?.abort()
@@ -177,6 +178,7 @@ export function Chat({ session, documents, blocked, onOpenSource, onInspect, onF
               placeholder="Ask a question in English"
               value={draft}
               disabled={blocked !== null}
+              onFocus={warmUp}
               onChange={(event) => setDraft(event.target.value)}
               onKeyDown={submitOnEnter}
             />
@@ -251,6 +253,9 @@ function Answer({ message, documents, onOpenSource, onInspect }: AnswerProps) {
   }
   return (
     <div className="space-y-4">
+      {message.completed_question && (
+        <p className="text-sm text-muted">Understood as: {message.completed_question}</p>
+      )}
       <AnswerText text={message.text} citations={message.citations} onOpen={onOpenSource} />
       {message.outcome === 'unverified' && (
         <p role="note" className="border-l-4 border-warning pl-4 text-warning">

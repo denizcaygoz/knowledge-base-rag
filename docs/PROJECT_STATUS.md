@@ -1,6 +1,6 @@
 # Project Status
 
-Last updated: 2026-12-23
+Last updated: 2026-12-24
 
 ## Where we are
 
@@ -13,7 +13,7 @@ Last updated: 2026-12-23
 | Phase 4 | Approved on 2026-12-23 |
 | Phase 5 | Approved on 2026-12-23 |
 | Phase 6 | Approved on 2026-12-23, with two targets missed |
-| Code | Health check, indexing, search with role filter, filter for old documents, answers with citations, chat API, measurements, tests, CI |
+| Code | Health check, indexing, search with role filter, filter for old documents, answers with citations, follow-up questions, API, chat page with PDF viewer and Retrieval Inspector, measurements, tests, CI |
 | Documents | 28 PDFs with metadata, 3 separate PDFs for the security test |
 | Test questions | 30 questions and 4 security cases, reviewed by the project owner on 2026-12-23 |
 | Git | Private repository on GitHub, branch `main` |
@@ -117,6 +117,9 @@ The test set grows from 30 towards 100 questions. There is no deadline.
 | 2026-12-23 | Phase 6 approved with 15 of 20 correct answers. No further tuning on the same 20 questions; Phase 7 planning started |
 | 2026-12-23 | Phase 7 plan approved: example questions with their expected answer, only the current conversation, no rating buttons, no landing page |
 | 2026-12-23 | react-markdown displays the answers. Images and links in answers are never shown |
+| 2026-12-24 | Look of the chat page approved |
+| 2026-12-24 | The local model completes follow-up questions before the search, see `docs/decisions/0009-complete-follow-up-questions.md` |
+| 2026-12-24 | The embedding model runs with a context of 2,048 tokens, so that both models fit on the graphics card |
 
 ## Technology stack
 
@@ -137,9 +140,7 @@ Approved on 2026-12-20. Reasons and alternatives are in `docs/decisions/`, the d
 
 ## Open decisions
 
-| Decision | Planned for |
-|---|---|
-| Look of the chat page | Phase 7 |
+None at the moment.
 
 ## Hardware
 
@@ -178,13 +179,17 @@ The estimate assumes 0.373 €/kWh, 75 W idle and 220 W extra while the model ru
 - Ollama keeps processed prompts in main memory, up to 8 GB by default. During a long measurement the
   computer ran out of memory and stopped the model. `LLAMA_ARG_CACHE_RAM=0` switches this off and is now
   set permanently on the development computer.
+- A completed follow-up question can lose a detail. This happened in 3 of 10 cases, and in one of them the
+  needed passage was not found, see `eval/follow_ups/README.md`.
+- The first question after a pause waits until Ollama has loaded the models. The page starts loading them when
+  it opens. A question sent at that same moment got its first word after 3.7 seconds, measured once.
+- All tabs of a browser share one role and one conversation. A tab notices a change when it is opened again.
 - An independent reading of all documents found contradictions that were not planned. They were
   corrected. Others may remain.
-- The automatic start of the database after a restart of the computer is configured but not tested.
 - The database password is set when the database is created. Changing it later in `.env` has no
   effect on the existing database.
 
 ## Next step
 
-The user looks at the first version of the chat page. Then the PDF viewer, the Retrieval Inspector, the
-document list and follow-up questions are added.
+The interface is complete and waits for approval. After that, the experiments are planned: chunk size, hybrid
+search and reranking.

@@ -9,7 +9,7 @@ NODE = if [ -s "$$HOME/.nvm/nvm.sh" ]; then . "$$HOME/.nvm/nvm.sh" --no-use; nvm
 ROLE ?= employee
 Q ?= How many vacation days do I get?
 
-.PHONY: setup db schema pdfs index review search ask measure-search measure-answers backend frontend lint test
+.PHONY: setup db schema pdfs index review search ask measure-search measure-answers measure-follow-ups backend frontend lint test
 
 setup:
 	cd backend && uv sync
@@ -42,6 +42,9 @@ measure-search:
 measure-answers:
 	cd backend && uv run python -m tools.measure_answers --top-k 5 10
 	cd backend && uv run python -m tools.measure_answers --security --top-k 5 10
+
+measure-follow-ups:
+	cd backend && uv run python -m tools.measure_follow_ups
 
 backend:
 	cd backend && uv run uvicorn app.main:app --host 127.0.0.1 --port 8010 --reload

@@ -18,6 +18,9 @@ FORMATS = {
     },
 }
 BATCH_SIZE = 32
+# Enough for the longest chunk. With the default, this small model takes so much video memory that
+# the language model no longer fits next to it, and Ollama loads both again for every question.
+CONTEXT_TOKENS = 2048
 
 
 class Embedder:
@@ -28,7 +31,7 @@ class Embedder:
         self.client, self.url, self.model = client, url, model
         self.formats = FORMATS[family]
         self.on_cpu = on_cpu
-        self.options = {"num_gpu": 0} if on_cpu else {}
+        self.options = {"num_ctx": CONTEXT_TOKENS} | ({"num_gpu": 0} if on_cpu else {})
 
     def question(self, text: str) -> list[float]:
         return self._embed([self.formats["question"].format(text)])[0]

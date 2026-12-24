@@ -15,14 +15,17 @@ from app.access import Role
 from app.answering import Answer, Retrieval, generate, retrieve
 from app.conversations import (
     citation,
+    completed,
     read_messages,
     read_trace,
+    read_turns,
     role_of,
     save_answer,
     start_conversation,
 )
 from app.documents import DATA
 from app.examples import examples_for
+from app.followups import Understood, understand
 from app.health import Health, check_database, check_model
 from app.llm import LanguageModel, ModelError
 from app.reading import file_name, list_documents, read_document, read_passage
@@ -113,6 +116,17 @@ def current_session(settings: SettingsNeeded, reader: ReaderNeeded) -> dict:
     return {"role": reader.role, "today": settings.reference_date, "messages": messages}
 
 
+@app.post("/api/models/load", status_code=204)
+def load_models(settings: SettingsNeeded, client: ClientNeeded, reader: ReaderNeeded) -> None:
+    """Ollama forgets a model after five minutes. The page calls this while the user still writes,
+    so that the first question does not have to wait for it."""
+    try:
+        LanguageModel(client, settings.ollama_url, settings.llm_model).load()
+        embedder_for_index(client, settings).question("Ready?")
+    except (httpx.HTTPError, LookupError) as error:
+        raise HTTPException(503, "The models are not available") from error
+
+
 @app.get("/api/examples")
 def examples(reader: ReaderNeeded) -> list[dict]:
     return [
@@ -164,10 +178,13 @@ def as_line(event: dict) -> str:
     return json.dumps(event, ensure_ascii=False) + "\n"
 
 
-def describe_answer(answer: Answer, retrieval: Retrieval, message_id: int) -> dict:
+def describe_answer(
+    question: str, understood: Understood, answer: Answer, retrieval: Retrieval, message_id: int
+) -> dict:
     return {
         "type": "answer",
         "message_id": message_id,
+        "completed_question": completed(question, understood),
         "text": answer.text,
         "outcome": answer.outcome,
         "cut_off": answer.usage.cut_off,
@@ -184,19 +201,21 @@ def chat(
 ) -> StreamingResponse:
     """Streams one JSON object per line: "piece" while the model writes, then "answer" with the
     checked text and its sources, or "error"."""
-    conninfo = settings.database_conninfo
+    conninfo, today = settings.database_conninfo, settings.reference_date
+    model = LanguageModel(client, settings.ollama_url, settings.llm_model)
     try:
+        turns = read_turns(conninfo, reader.conversation, reader.role)
+        understood = understand(model, turns, body.question)
         embedder = embedder_for_index(client, settings)
         retrieval = retrieve(
-            conninfo, embedder, body.question, reader.role, settings.top_k, settings.reference_date
+            conninfo, embedder, understood.question, reader.role, settings.top_k, today
         )
-    except (psycopg.OperationalError, httpx.HTTPError, LookupError) as error:
+    except (psycopg.OperationalError, httpx.HTTPError, ModelError, LookupError) as error:
         raise HTTPException(503, "The search is not available") from error
-    model = LanguageModel(client, settings.ollama_url, settings.llm_model)
 
     def events() -> Iterator[str]:
         try:
-            for item in generate(model, body.question, retrieval.passages, settings.reference_date):
+            for item in generate(model, understood.question, retrieval.passages, today):
                 if isinstance(item, Answer):
                     answer = item
                 else:
@@ -206,6 +225,7 @@ def chat(
                 reader.conversation,
                 reader.role,
                 body.question,
+                understood,
                 retrieval,
                 answer,
                 embedder.model,
@@ -214,6 +234,6 @@ def chat(
         except (httpx.HTTPError, ModelError, psycopg.Error):
             yield as_line({"type": "error", "text": "The answer could not be completed"})
             return
-        yield as_line(describe_answer(answer, retrieval, message_id))
+        yield as_line(describe_answer(body.question, understood, answer, retrieval, message_id))
 
     return StreamingResponse(events(), media_type="application/x-ndjson")

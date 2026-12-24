@@ -33,6 +33,11 @@ export function Inspector({ messageId, onOpenSource }: Props) {
         <h2 className="text-lg font-semibold">How this answer was found</h2>
         <dl className="mt-3 space-y-3">
           <Entry name="Question">{trace.question}</Entry>
+          {trace.completed_question && (
+            <Entry name="Completed from the conversation, and searched for">
+              {trace.completed_question}
+            </Entry>
+          )}
           <Entry name="Searched in">
             {trace.allowed_access.map((level) => ACCESS_LEVELS[level]).join(' and ')}
           </Entry>
@@ -99,6 +104,9 @@ export function Inspector({ messageId, onOpenSource }: Props) {
       <section>
         <h3 className="font-semibold">Time and models</h3>
         <dl className="mt-3 grid grid-cols-[auto_1fr] gap-x-6 gap-y-1.5 text-sm">
+          {!!seconds.completing && (
+            <Row name="Completing the question">{inSeconds(seconds.completing)}</Row>
+          )}
           <Row name="Question to numbers">
             {inSeconds(seconds.embedding)} with {trace.embedding_model}
           </Row>
