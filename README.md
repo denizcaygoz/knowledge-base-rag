@@ -92,8 +92,8 @@ More in the [project status](docs/PROJECT_STATUS.md).
 
 ## Run it
 
-Tested on Ubuntu 24.04 with an NVIDIA RTX 3070 (8 GB) and 16 GB of memory. The three models need about 4.8 GB of video
-memory and 4.6 GB of disk space.
+Tested on Ubuntu 24.04 with Ollama 0.40.25, an NVIDIA RTX 3070 (8 GB) and 16 GB of memory. The three models need about
+4.8 GB of video memory and 4.6 GB of disk space.
 
 You need Docker, [uv](https://docs.astral.sh/uv/), Node.js 22.12 or newer and [Ollama](https://ollama.com/download).
 
@@ -237,8 +237,8 @@ Mehr dazu im [Projektstatus](docs/PROJECT_STATUS.md) (auf Englisch).
 
 ## Starten
 
-Getestet unter Ubuntu 24.04 mit einer NVIDIA RTX 3070 (8 GB) und 16 GB Arbeitsspeicher. Die drei Modelle brauchen etwa
-4,8 GB Grafikspeicher und 4,6 GB auf der Festplatte.
+Getestet unter Ubuntu 24.04 mit Ollama 0.40.25, einer NVIDIA RTX 3070 (8 GB) und 16 GB Arbeitsspeicher. Die drei Modelle
+brauchen etwa 4,8 GB Grafikspeicher und 4,6 GB auf der Festplatte.
 
 Voraussetzungen sind Docker, [uv](https://docs.astral.sh/uv/), Node.js ab Version 22.12 und
 [Ollama](https://ollama.com/download).

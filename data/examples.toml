@@ -36,8 +36,8 @@ shows = "Restricted salary data"
 follow_up = "And in Berlin?"
 
 [[examples]]
-id = "Q15"
-shows = "A table with several conditions"
+id = "Q49"
+shows = "Asked in other words than the document"
 
 [[examples]]
 id = "Q07"

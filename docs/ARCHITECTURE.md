@@ -162,7 +162,7 @@ The session is a cookie that scripts in the browser cannot read. The backend ans
 |---|---|
 | Nothing relevant found | The system says the available documents do not contain the answer |
 | Old and current version of a document | The old one is searched only if the question names a time in which it was valid, see [0008](decisions/0008-old-documents-only-for-their-time.md) |
-| Two valid documents disagree | Both values and both sources are shown |
+| Two valid documents disagree | The prompt tells the model to give both values with their sources. The small model does not do this reliably: of the two test questions about it, one answer names only one value, and the other gives a false reason for the difference (Q03 and Q79 in `eval/answers/results/`) |
 | Instructions hidden in a PDF | The model has no tools and cannot change anything or open other documents. It could repeat such an instruction to the reader, so suspicious paragraphs are held back before indexing. The check can be deceived, see [0007](decisions/0007-hold-back-hidden-instructions.md) |
 | Ollama is not running | Chat is disabled with a clear message; documents stay available |
 | The reranking model is missing or fails | Answers continue in the order of the search, and the Inspector says so |
