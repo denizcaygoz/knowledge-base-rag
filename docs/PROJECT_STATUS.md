@@ -145,6 +145,8 @@ Nothing was bought for the project, and it uses no paid service.
 - The target of 90% citations that support their sentence is missed by a small margin: 89% and 90% from the two graders.
 - The held-out questions are used up. Another change to the search or the prompt needs new ones for an honest final
   measurement.
+- The model can be wrong about facts that the documents take for granted. Asked about working from Spain or Italy, it
+  said that these countries are outside the European Union.
 - A completed follow-up question can lose a detail. This happened in 3 of 10 cases, and in one of them the needed
   passage was not found, see `eval/follow_ups/README.md`.
 - The time of a question is recognised by fixed wordings. "What was the limit in January?", without a year, is answered

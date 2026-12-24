@@ -1,5 +1,7 @@
 # Brackenlane Knowledge Base
 
+[![Auf Deutsch lesen](docs/images/button-deutsch.svg)](README.de.md)
+
 Ask internal company documents a question and get an answer with the exact page it comes from. Everything runs on one
 computer: the language model, the search and the database. No text leaves it.
 
