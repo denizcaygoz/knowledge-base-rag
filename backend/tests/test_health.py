@@ -2,7 +2,7 @@ import httpx2 as httpx
 import pytest
 from fastapi.testclient import TestClient
 
-from app.health import check_database, check_model
+from app.health import check_database, check_model, check_reranker
 from app.main import app, get_http_client
 from app.settings import get_settings
 
@@ -47,13 +47,21 @@ def test_broken_ollama_is_reported(settings, handler):
     assert status.detail == "Cannot connect to Ollama"
 
 
+def test_the_reranking_model_must_be_the_one_from_the_settings(settings):
+    def serving(name):
+        return ollama_client(lambda request: httpx.Response(200, json={"data": [{"id": name}]}))
+
+    assert check_reranker(settings, serving(settings.reranker_file.stem)).ok
+    assert not check_reranker(settings, serving("another-model")).ok
+
+
 def test_stopped_database_is_reported(settings):
     status = check_database(settings)
     assert not status.ok
     assert status.detail == "Cannot connect to PostgreSQL"
 
 
-def test_endpoint_answers_even_when_both_services_are_down(settings):
+def test_endpoint_answers_even_when_all_services_are_down(settings):
     app.dependency_overrides[get_settings] = lambda: settings
     app.dependency_overrides[get_http_client] = lambda: ollama_client(refuse)
     try:
@@ -64,5 +72,9 @@ def test_endpoint_answers_even_when_both_services_are_down(settings):
     assert response.json() == {
         "database": {"ok": False, "detail": "Cannot connect to PostgreSQL"},
         "model": {"ok": False, "detail": "Cannot connect to Ollama"},
+        "reranker": {
+            "ok": False,
+            "detail": "Not running, passages stay in the order of the search",
+        },
     }
     assert "unused" not in response.text

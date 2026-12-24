@@ -95,3 +95,5 @@ ALTER TABLE messages ADD COLUMN IF NOT EXISTS cut_off boolean NOT NULL DEFAULT f
 ALTER TABLE traces ADD COLUMN IF NOT EXISTS period jsonb;
 -- What was searched for, if the question had to be completed from the conversation before it.
 ALTER TABLE traces ADD COLUMN IF NOT EXISTS completed_question text;
+-- Which model ordered the passages. Without one, they are in the order of the search.
+ALTER TABLE traces ADD COLUMN IF NOT EXISTS reranker_model text;

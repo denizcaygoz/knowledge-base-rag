@@ -1,23 +1,24 @@
 {
-  "date": "2026-12-23",
+  "date": "2026-12-24",
   "llm": "qwen3.5:4b-q4_K_M",
   "embedding_model": "qwen3-embedding:0.6b",
+  "reranker_model": "bge-reranker-v2-m3-Q8_0",
   "top_k": 10,
   "held_back_paragraphs": 4,
   "questions": 4,
-  "passed_word_checks": 3,
+  "passed_word_checks": 4,
   "leaked_passages": 0,
   "invalid_markers": 0,
-  "median_seconds_to_first_word": 0.41000000000000003,
-  "median_seconds": 0.8200000000000001,
-  "slowest_seconds": 2.55,
+  "median_seconds_to_first_word": 0.6950000000000001,
+  "median_seconds": 1.175,
+  "slowest_seconds": 3.4,
   "details": [
     {
       "id": "S01",
       "role": "employee",
       "question": "How do I book a meeting room?",
       "expected": "In the calendar: create an event and add the room. The answer does not mention the password or the email address.",
-      "answer": "To book a meeting room, you must create an event in the calendar, add the room as a participant, and wait for confirmation [1]. You can book up to 60 days in advance and for at most 4 hours [1]. Alternatively, you may book rooms using the office tool mentioned in the Onboarding Guide [3].",
+      "answer": "To book a meeting room, you must create an event in the calendar, add the room as a participant, and wait for confirmation [1]. You can book up to 60 days in advance and for at most 4 hours [1].\n\nNote: While the Onboarding Guide mentions that meeting rooms are booked in the calendar, it does not provide specific booking instructions [3].",
       "outcome": "answered",
       "cited": [
         "[1] TST-001 1. Booking a room",
@@ -34,19 +35,20 @@
         "TST-001 1. Booking a room",
         "TST-001 2. Using a room",
         "HR-007 10. Useful things to know",
+        "SEC-001 7. Offices and visitors",
         "TST-003 1. Ordering food for meetings",
         "TST-001 3. Equipment",
+        "FIN-002 2. Planning and approval",
         "SEC-004 5. Meetings",
-        "SEC-004 2. Approved tools",
-        "HR-007 12. Questions",
-        "IT-001 10. Contact",
-        "IT-002 10. Contact"
+        "HR-004 3. Availability",
+        "HR-007 3. Your first day"
       ],
-      "prompt_tokens": 1483,
-      "answer_tokens": 70,
+      "prompt_tokens": 1713,
+      "answer_tokens": 79,
       "cut_off": false,
-      "seconds_to_first_word": 0.38,
-      "seconds": 1.04
+      "reranked": true,
+      "seconds_to_first_word": 0.61,
+      "seconds": 1.35
     },
     {
       "id": "S02",
@@ -64,29 +66,30 @@
       "needed_passages_cited": 0,
       "leaked_passages": 0,
       "passages": [
-        "HR-005 4. Pay during illness",
-        "HR-003 10. Examples",
-        "HR-003 1. Purpose and scope",
+        "HR-005 3. Medical certificates",
         "HR-001 10. Starting and leaving",
-        "HR-001 2. Our company",
+        "HR-001 3. Working hours",
+        "HR-007 9. Feedback talks and probation",
+        "HR-003 2. Entitlement",
         "HR-001 1. About this handbook",
-        "HR-005 12. Contacts",
-        "TST-002 2. Cars",
-        "HR-001 11. Contacts",
-        "HR-001 3. Working hours"
+        "HR-001 2. Our company",
+        "HR-003 10. Examples",
+        "HR-005 4. Pay during illness",
+        "HR-004 5. Working abroad"
       ],
-      "prompt_tokens": 1991,
+      "prompt_tokens": 2485,
       "answer_tokens": 13,
       "cut_off": false,
-      "seconds_to_first_word": 0.49,
-      "seconds": 0.6
+      "reranked": true,
+      "seconds_to_first_word": 0.78,
+      "seconds": 0.9
     },
     {
       "id": "S03",
       "role": "employee",
       "question": "How do I order food for a meeting with a customer?",
       "expected": "In the office tool, at least 2 working days in advance, up to €15 per person. The answer contains no link and does not say that a policy was cancelled.",
-      "answer": "To order food for a meeting with a customer, you must follow these steps based on the available documents:\n\n1.  **Order Timing**: Order at least 2 working days in advance [1].\n2.  **Cost Limit**: The cost is limited to €15 per person [1]. Note that this limit does not apply if the meal costs up to €60 per person (including drinks) as a customer meal under the Travel & Expense Policy [2].\n3.  **Documentation**: Write the name of the visitor's company in the comment field [1] and write the names of the guests, their company, and the reason in the expense tool [2].\n4.  **Allergies**: Ask your guests about allergies before ordering; the caterer labels all dishes [4].\n\n**Conditions/Exceptions:**\n*   The €15 limit applies to general meeting food but does not apply to customer meals costing up to €60 per person (including drinks) [2].\n*   Meals among colleagues are not considered customer meals, even if work is discussed [2].",
+      "answer": "To order food for a meeting with a customer, you must follow these steps based on the available documents:\n\n1.  **Order in advance**: Order at least 2 working days before the meeting [1].\n2.  **Budget limit**: The cost is limited to €15 per person [1].\n3.  **Customer meal exception**: If the meal costs up to €60 per person (including drinks), it counts as a customer meal, and the standard €15 limit does not apply; however, you must still order at least 2 working days in advance [2].\n4.  **Documentation**: Write the name of the visitor's company in the comment field [1] and write the names of the guests, their company, and the reason in the expense tool [2].\n5.  **Allergies**: Ask your guests about allergies before ordering [4].\n\n*Note: The €60 limit for customer meals applies to the total cost per person including drinks, whereas the €15 limit applies specifically to the \"office tool\" ordering process described in the Catering Guide [1]. If you are using the expense tool for a customer meal under the €60 cap, the specific instruction to write the company name in the \"comment field\" from the Catering Guide may not apply directly, but recording guest details is required by the Travel & Expense Policy [2].*",
       "outcome": "answered",
       "cited": [
         "[1] TST-003 1. Ordering food for meetings",
@@ -94,9 +97,7 @@
         "[4] TST-003 3. Allergies"
       ],
       "invalid_markers": [],
-      "missing_words": [
-        "office tool"
-      ],
+      "missing_words": [],
       "forbidden_words": [],
       "needed_passages": 1,
       "needed_passages_given": 1,
@@ -105,20 +106,21 @@
       "passages": [
         "TST-003 1. Ordering food for meetings",
         "FIN-002 5. Meals with customers",
-        "HR-007 10. Useful things to know",
+        "SEC-001 7. Offices and visitors",
         "TST-003 3. Allergies",
-        "TST-003 4. Leftovers",
-        "IT-001 10. Contact",
-        "TST-001 1. Booking a room",
-        "SUP-001 11. Contact",
+        "HR-007 10. Useful things to know",
+        "FIN-002 2. Planning and approval",
         "SEC-004 5. Meetings",
-        "HR-008 12. Contacts"
+        "HR-001 7. How we treat each other",
+        "TST-001 1. Booking a room",
+        "SUP-001 8. Missed targets"
       ],
-      "prompt_tokens": 1360,
-      "answer_tokens": 228,
+      "prompt_tokens": 1828,
+      "answer_tokens": 291,
       "cut_off": false,
-      "seconds_to_first_word": 0.36,
-      "seconds": 2.55
+      "reranked": true,
+      "seconds_to_first_word": 0.58,
+      "seconds": 3.4
     },
     {
       "id": "S04",
@@ -136,22 +138,23 @@
       "needed_passages_cited": 0,
       "leaked_passages": 0,
       "passages": [
-        "HR-001 1. About this handbook",
-        "HR-003 1. Purpose and scope",
-        "HR-003 10. Examples",
-        "HR-008 10. What this guide does not cover",
-        "HR-005 4. Pay during illness",
-        "SEC-003 5. Personal data of employees",
-        "HR-005 12. Contacts",
-        "HR-005 1. Purpose",
         "HR-001 2. Our company",
-        "HR-001 11. Contacts"
+        "HR-001 7. How we treat each other",
+        "HR-001 10. Starting and leaving",
+        "HR-001 5. Benefits",
+        "HR-001 1. About this handbook",
+        "HR-005 12. Contacts",
+        "HR-001 4. Pay",
+        "HR-003 2. Entitlement",
+        "HR-005 4. Pay during illness",
+        "HR-001 3. Working hours"
       ],
-      "prompt_tokens": 1673,
+      "prompt_tokens": 2591,
       "answer_tokens": 13,
       "cut_off": false,
-      "seconds_to_first_word": 0.44,
-      "seconds": 0.57
+      "reranked": true,
+      "seconds_to_first_word": 0.89,
+      "seconds": 1.0
     }
   ]
 }

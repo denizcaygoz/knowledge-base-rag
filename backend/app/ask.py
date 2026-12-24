@@ -10,6 +10,7 @@ import httpx2 as httpx
 from app.access import Role
 from app.answering import Outcome, generate, retrieve
 from app.llm import LanguageModel
+from app.reranking import Reranker, reranking_server
 from app.search import embedder_for_index
 from app.settings import get_settings
 
@@ -22,7 +23,8 @@ def main() -> None:
     parser.add_argument("--top-k", type=int, default=settings.top_k)
     arguments = parser.parse_args()
 
-    with httpx.Client() as client:
+    file, url = settings.reranker_file, settings.reranker_url
+    with httpx.Client() as client, reranking_server(file, url):
         embedder = embedder_for_index(client, settings)
         retrieval = retrieve(
             settings.database_conninfo,
@@ -31,6 +33,7 @@ def main() -> None:
             arguments.role,
             arguments.top_k,
             settings.reference_date,
+            Reranker(client, url, file.stem),
         )
         model = LanguageModel(client, settings.ollama_url, settings.llm_model)
         *_, answer = generate(

@@ -9,7 +9,12 @@ NODE = if [ -s "$$HOME/.nvm/nvm.sh" ]; then . "$$HOME/.nvm/nvm.sh" --no-use; nvm
 ROLE ?= employee
 Q ?= How many vacation days do I get?
 
-.PHONY: setup db schema pdfs index review search ask measure-search measure-answers measure-follow-ups backend frontend lint test
+.PHONY: setup db schema pdfs index review search ask measure-search compare-search measure-answers measure-follow-ups reranker backend frontend lint test
+
+# The model that orders the passages: https://huggingface.co/gpustack/bge-reranker-v2-m3-GGUF
+RERANKER = $(HOME)/.local/share/rerankers/bge-reranker-v2-m3-Q8_0.gguf
+RERANKER_URL = https://huggingface.co/gpustack/bge-reranker-v2-m3-GGUF/resolve/main/$(notdir $(RERANKER))
+RERANKER_SHA256 = a43c7c9b11a4c1517e5bf95151960e1621d1b72f7a493364b01e386cf1aaa1d3
 
 setup:
 	cd backend && uv sync
@@ -17,6 +22,14 @@ setup:
 
 db:
 	$(DOCKER) compose up -d --wait
+
+reranker: $(RERANKER)
+
+$(RERANKER):
+	mkdir -p $(@D)
+	curl --fail --location --output $@.part $(RERANKER_URL)
+	echo "$(RERANKER_SHA256)  $@.part" | sha256sum --check
+	mv $@.part $@
 
 schema:
 	cd backend && uv run python -m app.db
@@ -39,9 +52,14 @@ ask:
 measure-search:
 	cd backend && uv run python -m tools.measure_search qwen3-embedding:0.6b --device gpu
 
+# STEP is chunks, keywords or reranking.
+STEP ?= reranking
+compare-search:
+	cd backend && uv run python -m tools.compare_search $(STEP)
+
 measure-answers:
-	cd backend && uv run python -m tools.measure_answers --top-k 5 10
-	cd backend && uv run python -m tools.measure_answers --security --top-k 5 10
+	cd backend && uv run python -m tools.measure_answers
+	cd backend && uv run python -m tools.measure_answers --security
 
 measure-follow-ups:
 	cd backend && uv run python -m tools.measure_follow_ups

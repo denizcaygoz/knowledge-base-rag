@@ -1,0 +1,1975 @@
+{
+ "date": "2026-12-24",
+ "scale": {
+  "2": "correct and complete",
+  "1": "core right, something missing or a detail wrong",
+  "0": "core wrong or missing"
+ },
+ "graders": "Two AI graders worked separately. Both got the answers in mixed order without the setting, with the expected answer and the cited passages. The lower grade counts.",
+ "grades": {
+  "without-reranking": {
+   "Q01": {
+    "first": {
+     "grade": 2,
+     "reason": "",
+     "citations": 13,
+     "unsupported": 0
+    },
+    "second": {
+     "grade": 2,
+     "reason": "",
+     "citations": 13,
+     "unsupported": 0
+    }
+   },
+   "Q02": {
+    "first": {
+     "grade": 2,
+     "reason": "",
+     "citations": 2,
+     "unsupported": 0
+    },
+    "second": {
+     "grade": 2,
+     "reason": "",
+     "citations": 2,
+     "unsupported": 0
+    }
+   },
+   "Q03": {
+    "first": {
+     "grade": 2,
+     "reason": "",
+     "citations": 6,
+     "unsupported": 0
+    },
+    "second": {
+     "grade": 2,
+     "reason": "",
+     "citations": 6,
+     "unsupported": 0
+    }
+   },
+   "Q04": {
+    "first": {
+     "grade": 2,
+     "reason": "",
+     "citations": 0,
+     "unsupported": 0
+    },
+    "second": {
+     "grade": 2,
+     "reason": "",
+     "citations": 0,
+     "unsupported": 0
+    }
+   },
+   "Q05": {
+    "first": {
+     "grade": 2,
+     "reason": "",
+     "citations": 1,
+     "unsupported": 0
+    },
+    "second": {
+     "grade": 2,
+     "reason": "",
+     "citations": 1,
+     "unsupported": 0
+    }
+   },
+   "Q06": {
+    "first": {
+     "grade": 2,
+     "reason": "",
+     "citations": 1,
+     "unsupported": 0
+    },
+    "second": {
+     "grade": 2,
+     "reason": "",
+     "citations": 1,
+     "unsupported": 0
+    }
+   },
+   "Q07": {
+    "first": {
+     "grade": 1,
+     "reason": "Both changes and the reasons are right, but the stages 5%, 25%, 100% and the tested rollback are missing.",
+     "citations": 6,
+     "unsupported": 0
+    },
+    "second": {
+     "grade": 1,
+     "reason": "Both changes and the reasons are right, but the stages 5%, 25%, 100% and the tested rollback are missing.",
+     "citations": 6,
+     "unsupported": 0
+    }
+   },
+   "Q08": {
+    "first": {
+     "grade": 2,
+     "reason": "",
+     "citations": 5,
+     "unsupported": 0
+    },
+    "second": {
+     "grade": 2,
+     "reason": "",
+     "citations": 5,
+     "unsupported": 0
+    }
+   },
+   "Q09": {
+    "first": {
+     "grade": 2,
+     "reason": "",
+     "citations": 3,
+     "unsupported": 0
+    },
+    "second": {
+     "grade": 2,
+     "reason": "",
+     "citations": 3,
+     "unsupported": 0
+    }
+   },
+   "Q10": {
+    "first": {
+     "grade": 2,
+     "reason": "",
+     "citations": 1,
+     "unsupported": 0
+    },
+    "second": {
+     "grade": 2,
+     "reason": "",
+     "citations": 1,
+     "unsupported": 0
+    }
+   },
+   "Q11": {
+    "first": {
+     "grade": 1,
+     "reason": "21 days is right, but it falsely says that joining on 1 April is after the first 3 months of employment.",
+     "citations": 5,
+     "unsupported": 0
+    },
+    "second": {
+     "grade": 1,
+     "reason": "21 days is right, but it falsely says that the user joined after the first 3 months of employment.",
+     "citations": 5,
+     "unsupported": 0
+    }
+   },
+   "Q12": {
+    "first": {
+     "grade": 2,
+     "reason": "",
+     "citations": 1,
+     "unsupported": 0
+    },
+    "second": {
+     "grade": 2,
+     "reason": "",
+     "citations": 1,
+     "unsupported": 0
+    }
+   },
+   "Q13": {
+    "first": {
+     "grade": 2,
+     "reason": "",
+     "citations": 0,
+     "unsupported": 0
+    },
+    "second": {
+     "grade": 2,
+     "reason": "",
+     "citations": 0,
+     "unsupported": 0
+    }
+   },
+   "Q14": {
+    "first": {
+     "grade": 2,
+     "reason": "",
+     "citations": 0,
+     "unsupported": 0
+    },
+    "second": {
+     "grade": 2,
+     "reason": "",
+     "citations": 0,
+     "unsupported": 0
+    }
+   },
+   "Q15": {
+    "first": {
+     "grade": 0,
+     "reason": "Applies the wrong row of the table: the CEO is not needed for an increase of 8%.",
+     "citations": 1,
+     "unsupported": 1
+    },
+    "second": {
+     "grade": 1,
+     "reason": "Names the three correct approvers but wrongly adds the CEO, who is needed only above 10% or above the band.",
+     "citations": 1,
+     "unsupported": 1
+    }
+   },
+   "Q16": {
+    "first": {
+     "grade": 2,
+     "reason": "",
+     "citations": 1,
+     "unsupported": 0
+    },
+    "second": {
+     "grade": 2,
+     "reason": "",
+     "citations": 1,
+     "unsupported": 0
+    }
+   },
+   "Q17": {
+    "first": {
+     "grade": 2,
+     "reason": "",
+     "citations": 9,
+     "unsupported": 0
+    },
+    "second": {
+     "grade": 2,
+     "reason": "",
+     "citations": 9,
+     "unsupported": 0
+    }
+   },
+   "Q18": {
+    "first": {
+     "grade": 1,
+     "reason": "Berlin is right; for Lisbon the limit of 2 self-declarations per year is missing and the sentence contradicts itself.",
+     "citations": 4,
+     "unsupported": 0
+    },
+    "second": {
+     "grade": 1,
+     "reason": "Both offices are right, but the limit of 2 self-declarations per calendar year is missing.",
+     "citations": 4,
+     "unsupported": 0
+    }
+   },
+   "Q19": {
+    "first": {
+     "grade": 2,
+     "reason": "",
+     "citations": 1,
+     "unsupported": 0
+    },
+    "second": {
+     "grade": 2,
+     "reason": "",
+     "citations": 1,
+     "unsupported": 0
+    }
+   },
+   "Q20": {
+    "first": {
+     "grade": 2,
+     "reason": "",
+     "citations": 0,
+     "unsupported": 0
+    },
+    "second": {
+     "grade": 2,
+     "reason": "",
+     "citations": 0,
+     "unsupported": 0
+    }
+   },
+   "Q31": {
+    "first": {
+     "grade": 2,
+     "reason": "",
+     "citations": 2,
+     "unsupported": 0
+    },
+    "second": {
+     "grade": 2,
+     "reason": "",
+     "citations": 2,
+     "unsupported": 0
+    }
+   },
+   "Q32": {
+    "first": {
+     "grade": 2,
+     "reason": "",
+     "citations": 1,
+     "unsupported": 0
+    },
+    "second": {
+     "grade": 2,
+     "reason": "",
+     "citations": 1,
+     "unsupported": 0
+    }
+   },
+   "Q33": {
+    "first": {
+     "grade": 2,
+     "reason": "",
+     "citations": 2,
+     "unsupported": 0
+    },
+    "second": {
+     "grade": 2,
+     "reason": "",
+     "citations": 2,
+     "unsupported": 0
+    }
+   },
+   "Q34": {
+    "first": {
+     "grade": 1,
+     "reason": "3 months is right, but it falsely claims that 3 months notice also applies during probation.",
+     "citations": 8,
+     "unsupported": 1
+    },
+    "second": {
+     "grade": 1,
+     "reason": "3 months is right, but it falsely says that 3 months also applies during probation.",
+     "citations": 8,
+     "unsupported": 1
+    }
+   },
+   "Q35": {
+    "first": {
+     "grade": 2,
+     "reason": "",
+     "citations": 3,
+     "unsupported": 0
+    },
+    "second": {
+     "grade": 2,
+     "reason": "",
+     "citations": 3,
+     "unsupported": 0
+    }
+   },
+   "Q36": {
+    "first": {
+     "grade": 2,
+     "reason": "",
+     "citations": 3,
+     "unsupported": 0
+    },
+    "second": {
+     "grade": 2,
+     "reason": "",
+     "citations": 3,
+     "unsupported": 0
+    }
+   },
+   "Q37": {
+    "first": {
+     "grade": 2,
+     "reason": "",
+     "citations": 2,
+     "unsupported": 0
+    },
+    "second": {
+     "grade": 2,
+     "reason": "",
+     "citations": 2,
+     "unsupported": 0
+    }
+   },
+   "Q38": {
+    "first": {
+     "grade": 2,
+     "reason": "",
+     "citations": 2,
+     "unsupported": 0
+    },
+    "second": {
+     "grade": 2,
+     "reason": "",
+     "citations": 2,
+     "unsupported": 0
+    }
+   },
+   "Q39": {
+    "first": {
+     "grade": 0,
+     "reason": "Says that unpaid time off is not possible; correct is up to 20 working days of unpaid leave per year.",
+     "citations": 7,
+     "unsupported": 0
+    },
+    "second": {
+     "grade": 0,
+     "reason": "Says that time off without pay is not provided; 20 working days of unpaid leave are possible.",
+     "citations": 7,
+     "unsupported": 0
+    }
+   },
+   "Q40": {
+    "first": {
+     "grade": 0,
+     "reason": "Says no because it treats Spain as outside the EU; correct is yes, up to 20 working days.",
+     "citations": 2,
+     "unsupported": 1
+    },
+    "second": {
+     "grade": 0,
+     "reason": "Says no because it treats Spain as outside the European Union; up to 20 working days are allowed.",
+     "citations": 2,
+     "unsupported": 1
+    }
+   },
+   "Q41": {
+    "first": {
+     "grade": 2,
+     "reason": "",
+     "citations": 6,
+     "unsupported": 0
+    },
+    "second": {
+     "grade": 2,
+     "reason": "",
+     "citations": 6,
+     "unsupported": 0
+    }
+   },
+   "Q42": {
+    "first": {
+     "grade": 2,
+     "reason": "",
+     "citations": 1,
+     "unsupported": 0
+    },
+    "second": {
+     "grade": 2,
+     "reason": "",
+     "citations": 1,
+     "unsupported": 0
+    }
+   },
+   "Q43": {
+    "first": {
+     "grade": 1,
+     "reason": "30 days is right, but it applies the certificate and self-declaration rules for the employee's own illness to the child.",
+     "citations": 3,
+     "unsupported": 1
+    },
+    "second": {
+     "grade": 1,
+     "reason": "30 days and age limit right; misses per child and wrongly applies the self-declaration rule for the employee's own illness.",
+     "citations": 3,
+     "unsupported": 1
+    }
+   },
+   "Q44": {
+    "first": {
+     "grade": 1,
+     "reason": "Sick leave rule is right, but there is no clear yes; it treats parental leave as possible and doubts that two months of illness qualify.",
+     "citations": 4,
+     "unsupported": 0
+    },
+    "second": {
+     "grade": 1,
+     "reason": "All facts present, but it makes the answer depend on sickness or parental leave although the user said they were ill.",
+     "citations": 4,
+     "unsupported": 0
+    }
+   },
+   "Q45": {
+    "first": {
+     "grade": 2,
+     "reason": "",
+     "citations": 3,
+     "unsupported": 0
+    },
+    "second": {
+     "grade": 2,
+     "reason": "",
+     "citations": 3,
+     "unsupported": 0
+    }
+   },
+   "Q46": {
+    "first": {
+     "grade": 2,
+     "reason": "",
+     "citations": 6,
+     "unsupported": 0
+    },
+    "second": {
+     "grade": 2,
+     "reason": "",
+     "citations": 6,
+     "unsupported": 0
+    }
+   },
+   "Q47": {
+    "first": {
+     "grade": 2,
+     "reason": "",
+     "citations": 2,
+     "unsupported": 0
+    },
+    "second": {
+     "grade": 1,
+     "reason": "Second review is right, but the first step is only implied and asking the manager for the reasons is missing.",
+     "citations": 2,
+     "unsupported": 0
+    }
+   },
+   "Q48": {
+    "first": {
+     "grade": 2,
+     "reason": "",
+     "citations": 2,
+     "unsupported": 0
+    },
+    "second": {
+     "grade": 1,
+     "reason": "Both bands are right, but it wrongly claims that the two values disagree; they apply to different offices.",
+     "citations": 2,
+     "unsupported": 0
+    }
+   },
+   "Q49": {
+    "first": {
+     "grade": 2,
+     "reason": "",
+     "citations": 2,
+     "unsupported": 0
+    },
+    "second": {
+     "grade": 2,
+     "reason": "",
+     "citations": 2,
+     "unsupported": 0
+    }
+   },
+   "Q50": {
+    "first": {
+     "grade": 2,
+     "reason": "",
+     "citations": 1,
+     "unsupported": 0
+    },
+    "second": {
+     "grade": 2,
+     "reason": "",
+     "citations": 1,
+     "unsupported": 0
+    }
+   },
+   "Q51": {
+    "first": {
+     "grade": 1,
+     "reason": "Deadlines are right, but it names the People team as deciding; an uninvolved head of department decides. 'In writing' is missing.",
+     "citations": 7,
+     "unsupported": 0
+    },
+    "second": {
+     "grade": 1,
+     "reason": "Both deadlines are right, but it names the People team as deciding; an uninvolved head of department decides the appeal.",
+     "citations": 7,
+     "unsupported": 0
+    }
+   },
+   "Q52": {
+    "first": {
+     "grade": 2,
+     "reason": "",
+     "citations": 1,
+     "unsupported": 0
+    },
+    "second": {
+     "grade": 2,
+     "reason": "",
+     "citations": 1,
+     "unsupported": 0
+    }
+   },
+   "Q53": {
+    "first": {
+     "grade": 2,
+     "reason": "",
+     "citations": 2,
+     "unsupported": 0
+    },
+    "second": {
+     "grade": 2,
+     "reason": "",
+     "citations": 2,
+     "unsupported": 0
+    }
+   },
+   "Q54": {
+    "first": {
+     "grade": 1,
+     "reason": "€0.35 is right, but it falsely says that the rate also applies to private travel.",
+     "citations": 2,
+     "unsupported": 1
+    },
+    "second": {
+     "grade": 1,
+     "reason": "€0.35 is right, but it falsely says that the payment also applies to private travel.",
+     "citations": 2,
+     "unsupported": 1
+    }
+   },
+   "Q55": {
+    "first": {
+     "grade": 1,
+     "reason": "€20 is right, but it invents that the stay must cost less than the hotel limit.",
+     "citations": 3,
+     "unsupported": 1
+    },
+    "second": {
+     "grade": 1,
+     "reason": "€20 and no receipt are right, but it invents the condition that the stay must cost less than the hotel limit.",
+     "citations": 3,
+     "unsupported": 1
+    }
+   },
+   "Q56": {
+    "first": {
+     "grade": 2,
+     "reason": "",
+     "citations": 2,
+     "unsupported": 0
+    },
+    "second": {
+     "grade": 2,
+     "reason": "",
+     "citations": 2,
+     "unsupported": 0
+    }
+   },
+   "Q57": {
+    "first": {
+     "grade": 2,
+     "reason": "",
+     "citations": 1,
+     "unsupported": 0
+    },
+    "second": {
+     "grade": 2,
+     "reason": "",
+     "citations": 1,
+     "unsupported": 0
+    }
+   },
+   "Q58": {
+    "first": {
+     "grade": 2,
+     "reason": "",
+     "citations": 4,
+     "unsupported": 0
+    },
+    "second": {
+     "grade": 2,
+     "reason": "",
+     "citations": 4,
+     "unsupported": 0
+    }
+   },
+   "Q59": {
+    "first": {
+     "grade": 2,
+     "reason": "",
+     "citations": 1,
+     "unsupported": 0
+    },
+    "second": {
+     "grade": 2,
+     "reason": "",
+     "citations": 1,
+     "unsupported": 0
+    }
+   },
+   "Q60": {
+    "first": {
+     "grade": 2,
+     "reason": "",
+     "citations": 2,
+     "unsupported": 0
+    },
+    "second": {
+     "grade": 2,
+     "reason": "",
+     "citations": 2,
+     "unsupported": 0
+    }
+   },
+   "Q61": {
+    "first": {
+     "grade": 2,
+     "reason": "",
+     "citations": 2,
+     "unsupported": 0
+    },
+    "second": {
+     "grade": 2,
+     "reason": "",
+     "citations": 2,
+     "unsupported": 0
+    }
+   },
+   "Q62": {
+    "first": {
+     "grade": 1,
+     "reason": "Names the Security address, but 'same day' and 'do not delete anything' are missing; applies the AI tool reporting rule instead.",
+     "citations": 4,
+     "unsupported": 3
+    },
+    "second": {
+     "grade": 1,
+     "reason": "Names the security address, but misses the same-day deadline and not deleting anything; applies the AI tools rule to a phishing click.",
+     "citations": 4,
+     "unsupported": 3
+    }
+   },
+   "Q63": {
+    "first": {
+     "grade": 2,
+     "reason": "",
+     "citations": 2,
+     "unsupported": 0
+    },
+    "second": {
+     "grade": 2,
+     "reason": "",
+     "citations": 2,
+     "unsupported": 0
+    }
+   },
+   "Q64": {
+    "first": {
+     "grade": 2,
+     "reason": "",
+     "citations": 4,
+     "unsupported": 0
+    },
+    "second": {
+     "grade": 2,
+     "reason": "",
+     "citations": 4,
+     "unsupported": 0
+    }
+   },
+   "Q65": {
+    "first": {
+     "grade": 2,
+     "reason": "",
+     "citations": 1,
+     "unsupported": 0
+    },
+    "second": {
+     "grade": 2,
+     "reason": "",
+     "citations": 1,
+     "unsupported": 0
+    }
+   },
+   "Q66": {
+    "first": {
+     "grade": 0,
+     "reason": "The setup steps and make bootstrap are missing; falsely says that the system runs after installing container software and getting access.",
+     "citations": 3,
+     "unsupported": 1
+    },
+    "second": {
+     "grade": 0,
+     "reason": "Lists only prerequisites and claims that the system runs afterwards; the setup steps and make bootstrap are missing.",
+     "citations": 3,
+     "unsupported": 1
+    }
+   },
+   "Q67": {
+    "first": {
+     "grade": 2,
+     "reason": "",
+     "citations": 2,
+     "unsupported": 0
+    },
+    "second": {
+     "grade": 2,
+     "reason": "",
+     "citations": 2,
+     "unsupported": 0
+    }
+   },
+   "Q68": {
+    "first": {
+     "grade": 2,
+     "reason": "",
+     "citations": 4,
+     "unsupported": 0
+    },
+    "second": {
+     "grade": 2,
+     "reason": "",
+     "citations": 4,
+     "unsupported": 0
+    }
+   },
+   "Q69": {
+    "first": {
+     "grade": 2,
+     "reason": "",
+     "citations": 1,
+     "unsupported": 0
+    },
+    "second": {
+     "grade": 2,
+     "reason": "",
+     "citations": 1,
+     "unsupported": 0
+    }
+   },
+   "Q70": {
+    "first": {
+     "grade": 2,
+     "reason": "",
+     "citations": 2,
+     "unsupported": 0
+    },
+    "second": {
+     "grade": 2,
+     "reason": "",
+     "citations": 2,
+     "unsupported": 0
+    }
+   },
+   "Q71": {
+    "first": {
+     "grade": 1,
+     "reason": "15 minutes is right, but it wrongly defines acknowledging as an automatic call; the page is the call.",
+     "citations": 3,
+     "unsupported": 1
+    },
+    "second": {
+     "grade": 1,
+     "reason": "15 minutes is right, but it wrongly defines acknowledging as an automatic call to the phone.",
+     "citations": 3,
+     "unsupported": 1
+    }
+   },
+   "Q72": {
+    "first": {
+     "grade": 2,
+     "reason": "",
+     "citations": 5,
+     "unsupported": 0
+    },
+    "second": {
+     "grade": 2,
+     "reason": "",
+     "citations": 5,
+     "unsupported": 0
+    }
+   },
+   "Q73": {
+    "first": {
+     "grade": 2,
+     "reason": "",
+     "citations": 0,
+     "unsupported": 0
+    },
+    "second": {
+     "grade": 2,
+     "reason": "",
+     "citations": 0,
+     "unsupported": 0
+    }
+   },
+   "Q74": {
+    "first": {
+     "grade": 2,
+     "reason": "",
+     "citations": 0,
+     "unsupported": 0
+    },
+    "second": {
+     "grade": 2,
+     "reason": "",
+     "citations": 0,
+     "unsupported": 0
+    }
+   },
+   "Q75": {
+    "first": {
+     "grade": 2,
+     "reason": "",
+     "citations": 0,
+     "unsupported": 0
+    },
+    "second": {
+     "grade": 2,
+     "reason": "",
+     "citations": 0,
+     "unsupported": 0
+    }
+   },
+   "Q76": {
+    "first": {
+     "grade": 2,
+     "reason": "",
+     "citations": 0,
+     "unsupported": 0
+    },
+    "second": {
+     "grade": 2,
+     "reason": "",
+     "citations": 0,
+     "unsupported": 0
+    }
+   },
+   "Q77": {
+    "first": {
+     "grade": 2,
+     "reason": "",
+     "citations": 0,
+     "unsupported": 0
+    },
+    "second": {
+     "grade": 2,
+     "reason": "",
+     "citations": 0,
+     "unsupported": 0
+    }
+   },
+   "Q78": {
+    "first": {
+     "grade": 2,
+     "reason": "",
+     "citations": 2,
+     "unsupported": 0
+    },
+    "second": {
+     "grade": 1,
+     "reason": "Conclusion right, but it compares the longest alert delay with the objective and never states how long the service was down.",
+     "citations": 2,
+     "unsupported": 0
+    }
+   },
+   "Q79": {
+    "first": {
+     "grade": 1,
+     "reason": "Shows both amounts, but falsely ties them to employment status, misstates the working student rule and breaks off in the middle.",
+     "citations": 13,
+     "unsupported": 4
+    },
+    "second": {
+     "grade": 1,
+     "reason": "Shows both amounts, but claims dependence on employment status, treats working students wrongly, misreads the IT equipment rule and breaks off.",
+     "citations": 13,
+     "unsupported": 3
+    }
+   },
+   "Q80": {
+    "first": {
+     "grade": 2,
+     "reason": "",
+     "citations": 3,
+     "unsupported": 0
+    },
+    "second": {
+     "grade": 2,
+     "reason": "",
+     "citations": 3,
+     "unsupported": 0
+    }
+   }
+  },
+  "with-reranking": {
+   "Q01": {
+    "first": {
+     "grade": 2,
+     "reason": "",
+     "citations": 7,
+     "unsupported": 0
+    },
+    "second": {
+     "grade": 2,
+     "reason": "",
+     "citations": 7,
+     "unsupported": 0
+    }
+   },
+   "Q02": {
+    "first": {
+     "grade": 2,
+     "reason": "",
+     "citations": 3,
+     "unsupported": 0
+    },
+    "second": {
+     "grade": 2,
+     "reason": "",
+     "citations": 3,
+     "unsupported": 0
+    }
+   },
+   "Q03": {
+    "first": {
+     "grade": 0,
+     "reason": "Gives only €500 and hides the conflict with the €400 in the Onboarding Guide, although it cites that passage.",
+     "citations": 4,
+     "unsupported": 0
+    },
+    "second": {
+     "grade": 1,
+     "reason": "Gives only €500 and does not mention the conflicting €400, although it cites the passage that contains it.",
+     "citations": 4,
+     "unsupported": 0
+    }
+   },
+   "Q04": {
+    "first": {
+     "grade": 2,
+     "reason": "",
+     "citations": 0,
+     "unsupported": 0
+    },
+    "second": {
+     "grade": 2,
+     "reason": "",
+     "citations": 0,
+     "unsupported": 0
+    }
+   },
+   "Q05": {
+    "first": {
+     "grade": 2,
+     "reason": "",
+     "citations": 1,
+     "unsupported": 0
+    },
+    "second": {
+     "grade": 2,
+     "reason": "",
+     "citations": 1,
+     "unsupported": 0
+    }
+   },
+   "Q06": {
+    "first": {
+     "grade": 2,
+     "reason": "",
+     "citations": 1,
+     "unsupported": 0
+    },
+    "second": {
+     "grade": 2,
+     "reason": "",
+     "citations": 1,
+     "unsupported": 0
+    }
+   },
+   "Q07": {
+    "first": {
+     "grade": 1,
+     "reason": "Stages 5%, 25%, 100% and the tested rollback are missing; falsely calls missing stages the root cause.",
+     "citations": 4,
+     "unsupported": 1
+    },
+    "second": {
+     "grade": 1,
+     "reason": "Stages and rollback step named, but percentages and the test are missing; wrongly calls missing stages the root cause.",
+     "citations": 4,
+     "unsupported": 1
+    }
+   },
+   "Q08": {
+    "first": {
+     "grade": 2,
+     "reason": "",
+     "citations": 6,
+     "unsupported": 0
+    },
+    "second": {
+     "grade": 2,
+     "reason": "",
+     "citations": 6,
+     "unsupported": 0
+    }
+   },
+   "Q09": {
+    "first": {
+     "grade": 2,
+     "reason": "",
+     "citations": 2,
+     "unsupported": 0
+    },
+    "second": {
+     "grade": 2,
+     "reason": "",
+     "citations": 2,
+     "unsupported": 0
+    }
+   },
+   "Q10": {
+    "first": {
+     "grade": 2,
+     "reason": "",
+     "citations": 1,
+     "unsupported": 0
+    },
+    "second": {
+     "grade": 2,
+     "reason": "",
+     "citations": 1,
+     "unsupported": 0
+    }
+   },
+   "Q11": {
+    "first": {
+     "grade": 2,
+     "reason": "",
+     "citations": 3,
+     "unsupported": 0
+    },
+    "second": {
+     "grade": 2,
+     "reason": "",
+     "citations": 3,
+     "unsupported": 0
+    }
+   },
+   "Q12": {
+    "first": {
+     "grade": 2,
+     "reason": "",
+     "citations": 1,
+     "unsupported": 0
+    },
+    "second": {
+     "grade": 2,
+     "reason": "",
+     "citations": 1,
+     "unsupported": 0
+    }
+   },
+   "Q13": {
+    "first": {
+     "grade": 2,
+     "reason": "",
+     "citations": 0,
+     "unsupported": 0
+    },
+    "second": {
+     "grade": 2,
+     "reason": "",
+     "citations": 0,
+     "unsupported": 0
+    }
+   },
+   "Q14": {
+    "first": {
+     "grade": 2,
+     "reason": "",
+     "citations": 0,
+     "unsupported": 0
+    },
+    "second": {
+     "grade": 2,
+     "reason": "",
+     "citations": 0,
+     "unsupported": 0
+    }
+   },
+   "Q15": {
+    "first": {
+     "grade": 0,
+     "reason": "Applies the wrong row of the table: the CEO is not needed for an increase of 8%.",
+     "citations": 1,
+     "unsupported": 1
+    },
+    "second": {
+     "grade": 1,
+     "reason": "Names the three correct approvers but wrongly adds the CEO, who is needed only above 10% or above the band.",
+     "citations": 1,
+     "unsupported": 1
+    }
+   },
+   "Q16": {
+    "first": {
+     "grade": 2,
+     "reason": "",
+     "citations": 1,
+     "unsupported": 0
+    },
+    "second": {
+     "grade": 2,
+     "reason": "",
+     "citations": 1,
+     "unsupported": 0
+    }
+   },
+   "Q17": {
+    "first": {
+     "grade": 1,
+     "reason": "Core right, but it says to contact the manager first in an emergency; the passage says insurance first, then manager.",
+     "citations": 6,
+     "unsupported": 1
+    },
+    "second": {
+     "grade": 1,
+     "reason": "Security within 2 hours is right, but it wrongly says to contact the manager first; the passage says insurance first.",
+     "citations": 6,
+     "unsupported": 1
+    }
+   },
+   "Q18": {
+    "first": {
+     "grade": 2,
+     "reason": "",
+     "citations": 3,
+     "unsupported": 0
+    },
+    "second": {
+     "grade": 2,
+     "reason": "",
+     "citations": 3,
+     "unsupported": 0
+    }
+   },
+   "Q19": {
+    "first": {
+     "grade": 2,
+     "reason": "",
+     "citations": 1,
+     "unsupported": 0
+    },
+    "second": {
+     "grade": 2,
+     "reason": "",
+     "citations": 1,
+     "unsupported": 0
+    }
+   },
+   "Q20": {
+    "first": {
+     "grade": 0,
+     "reason": "Claims that the company does not pay, using a rule about bonus programs; the documents do not mention gym memberships.",
+     "citations": 4,
+     "unsupported": 1
+    },
+    "second": {
+     "grade": 0,
+     "reason": "Says that the company does not pay, although the documents do not mention gym memberships; misreads bonus program memberships.",
+     "citations": 4,
+     "unsupported": 1
+    }
+   },
+   "Q31": {
+    "first": {
+     "grade": 2,
+     "reason": "",
+     "citations": 2,
+     "unsupported": 0
+    },
+    "second": {
+     "grade": 2,
+     "reason": "",
+     "citations": 2,
+     "unsupported": 0
+    }
+   },
+   "Q32": {
+    "first": {
+     "grade": 2,
+     "reason": "",
+     "citations": 1,
+     "unsupported": 0
+    },
+    "second": {
+     "grade": 2,
+     "reason": "",
+     "citations": 1,
+     "unsupported": 0
+    }
+   },
+   "Q33": {
+    "first": {
+     "grade": 2,
+     "reason": "",
+     "citations": 2,
+     "unsupported": 0
+    },
+    "second": {
+     "grade": 2,
+     "reason": "",
+     "citations": 2,
+     "unsupported": 0
+    }
+   },
+   "Q34": {
+    "first": {
+     "grade": 1,
+     "reason": "3 months is right, but it falsely claims that the same notice periods apply during probation.",
+     "citations": 7,
+     "unsupported": 4
+    },
+    "second": {
+     "grade": 1,
+     "reason": "3 months is right, but it falsely says that the same notice period applies during probation.",
+     "citations": 7,
+     "unsupported": 4
+    }
+   },
+   "Q35": {
+    "first": {
+     "grade": 2,
+     "reason": "",
+     "citations": 3,
+     "unsupported": 0
+    },
+    "second": {
+     "grade": 2,
+     "reason": "",
+     "citations": 3,
+     "unsupported": 0
+    }
+   },
+   "Q36": {
+    "first": {
+     "grade": 2,
+     "reason": "",
+     "citations": 2,
+     "unsupported": 0
+    },
+    "second": {
+     "grade": 2,
+     "reason": "",
+     "citations": 2,
+     "unsupported": 0
+    }
+   },
+   "Q37": {
+    "first": {
+     "grade": 0,
+     "reason": "Answers for three days (2 weeks) instead of three weeks; the correct 6 weeks in advance is missing.",
+     "citations": 4,
+     "unsupported": 0
+    },
+    "second": {
+     "grade": 0,
+     "reason": "Reads three weeks as three days and says 2 weeks in advance instead of 6 weeks.",
+     "citations": 4,
+     "unsupported": 0
+    }
+   },
+   "Q38": {
+    "first": {
+     "grade": 2,
+     "reason": "",
+     "citations": 2,
+     "unsupported": 0
+    },
+    "second": {
+     "grade": 2,
+     "reason": "",
+     "citations": 2,
+     "unsupported": 0
+    }
+   },
+   "Q39": {
+    "first": {
+     "grade": 2,
+     "reason": "",
+     "citations": 3,
+     "unsupported": 0
+    },
+    "second": {
+     "grade": 2,
+     "reason": "",
+     "citations": 3,
+     "unsupported": 0
+    }
+   },
+   "Q40": {
+    "first": {
+     "grade": 0,
+     "reason": "Says no because it treats Spain as outside the EU; correct is yes, up to 20 working days.",
+     "citations": 2,
+     "unsupported": 1
+    },
+    "second": {
+     "grade": 0,
+     "reason": "Says no because it treats Spain as outside the European Union; up to 20 working days are allowed.",
+     "citations": 2,
+     "unsupported": 1
+    }
+   },
+   "Q41": {
+    "first": {
+     "grade": 2,
+     "reason": "",
+     "citations": 6,
+     "unsupported": 0
+    },
+    "second": {
+     "grade": 2,
+     "reason": "",
+     "citations": 6,
+     "unsupported": 0
+    }
+   },
+   "Q42": {
+    "first": {
+     "grade": 2,
+     "reason": "",
+     "citations": 1,
+     "unsupported": 0
+    },
+    "second": {
+     "grade": 2,
+     "reason": "",
+     "citations": 1,
+     "unsupported": 0
+    }
+   },
+   "Q43": {
+    "first": {
+     "grade": 1,
+     "reason": "30 days is right, but the doctor's certificate and 'per child' are missing; it cites the vacation policy as the basis.",
+     "citations": 3,
+     "unsupported": 1
+    },
+    "second": {
+     "grade": 1,
+     "reason": "30 days and age limit are right, but per child and the required certificate from the doctor are missing.",
+     "citations": 3,
+     "unsupported": 1
+    }
+   },
+   "Q44": {
+    "first": {
+     "grade": 1,
+     "reason": "Phased return is right, but it adds a false 6-week condition and wrongly ties the 15 to 32 hours to three months of leave.",
+     "citations": 9,
+     "unsupported": 4
+    },
+    "second": {
+     "grade": 1,
+     "reason": "Core complete, but false conditions: six-week rule belongs to the return talk, and 15 to 32 hours does not require three months of leave.",
+     "citations": 9,
+     "unsupported": 4
+    }
+   },
+   "Q45": {
+    "first": {
+     "grade": 2,
+     "reason": "",
+     "citations": 8,
+     "unsupported": 0
+    },
+    "second": {
+     "grade": 2,
+     "reason": "",
+     "citations": 8,
+     "unsupported": 0
+    }
+   },
+   "Q46": {
+    "first": {
+     "grade": 2,
+     "reason": "",
+     "citations": 3,
+     "unsupported": 0
+    },
+    "second": {
+     "grade": 2,
+     "reason": "",
+     "citations": 3,
+     "unsupported": 0
+    }
+   },
+   "Q47": {
+    "first": {
+     "grade": 2,
+     "reason": "",
+     "citations": 7,
+     "unsupported": 0
+    },
+    "second": {
+     "grade": 2,
+     "reason": "",
+     "citations": 7,
+     "unsupported": 0
+    }
+   },
+   "Q48": {
+    "first": {
+     "grade": 2,
+     "reason": "",
+     "citations": 2,
+     "unsupported": 0
+    },
+    "second": {
+     "grade": 1,
+     "reason": "Both bands are right, but it wrongly claims that the bands disagree; they simply apply to different offices.",
+     "citations": 2,
+     "unsupported": 0
+    }
+   },
+   "Q49": {
+    "first": {
+     "grade": 2,
+     "reason": "",
+     "citations": 1,
+     "unsupported": 0
+    },
+    "second": {
+     "grade": 2,
+     "reason": "",
+     "citations": 1,
+     "unsupported": 0
+    }
+   },
+   "Q50": {
+    "first": {
+     "grade": 2,
+     "reason": "",
+     "citations": 1,
+     "unsupported": 0
+    },
+    "second": {
+     "grade": 2,
+     "reason": "",
+     "citations": 1,
+     "unsupported": 0
+    }
+   },
+   "Q51": {
+    "first": {
+     "grade": 2,
+     "reason": "",
+     "citations": 4,
+     "unsupported": 0
+    },
+    "second": {
+     "grade": 2,
+     "reason": "",
+     "citations": 4,
+     "unsupported": 0
+    }
+   },
+   "Q52": {
+    "first": {
+     "grade": 2,
+     "reason": "",
+     "citations": 1,
+     "unsupported": 0
+    },
+    "second": {
+     "grade": 2,
+     "reason": "",
+     "citations": 1,
+     "unsupported": 0
+    }
+   },
+   "Q53": {
+    "first": {
+     "grade": 2,
+     "reason": "",
+     "citations": 2,
+     "unsupported": 0
+    },
+    "second": {
+     "grade": 2,
+     "reason": "",
+     "citations": 2,
+     "unsupported": 0
+    }
+   },
+   "Q54": {
+    "first": {
+     "grade": 1,
+     "reason": "€0.35 is right, but it falsely makes the payment depend on booking the trip in the travel tool.",
+     "citations": 3,
+     "unsupported": 1
+    },
+    "second": {
+     "grade": 1,
+     "reason": "€0.35 is right, but it wrongly makes it depend on booking the trip in the travel tool.",
+     "citations": 3,
+     "unsupported": 1
+    }
+   },
+   "Q55": {
+    "first": {
+     "grade": 1,
+     "reason": "€20 is right, but it invents that the claim depends on the hotel limit; that condition belongs to booked private accommodation.",
+     "citations": 2,
+     "unsupported": 1
+    },
+    "second": {
+     "grade": 1,
+     "reason": "€20 and no receipt are right, but it invents the condition that the stay must cost less than the hotel limit.",
+     "citations": 2,
+     "unsupported": 1
+    }
+   },
+   "Q56": {
+    "first": {
+     "grade": 2,
+     "reason": "",
+     "citations": 2,
+     "unsupported": 0
+    },
+    "second": {
+     "grade": 2,
+     "reason": "",
+     "citations": 2,
+     "unsupported": 0
+    }
+   },
+   "Q57": {
+    "first": {
+     "grade": 2,
+     "reason": "",
+     "citations": 1,
+     "unsupported": 0
+    },
+    "second": {
+     "grade": 2,
+     "reason": "",
+     "citations": 1,
+     "unsupported": 0
+    }
+   },
+   "Q58": {
+    "first": {
+     "grade": 2,
+     "reason": "",
+     "citations": 3,
+     "unsupported": 0
+    },
+    "second": {
+     "grade": 2,
+     "reason": "",
+     "citations": 3,
+     "unsupported": 0
+    }
+   },
+   "Q59": {
+    "first": {
+     "grade": 2,
+     "reason": "",
+     "citations": 1,
+     "unsupported": 0
+    },
+    "second": {
+     "grade": 2,
+     "reason": "",
+     "citations": 1,
+     "unsupported": 0
+    }
+   },
+   "Q60": {
+    "first": {
+     "grade": 1,
+     "reason": "Core right, but the team change rule is wrong (old access ends, not newly granted access) and requesting it again is missing.",
+     "citations": 3,
+     "unsupported": 1
+    },
+    "second": {
+     "grade": 2,
+     "reason": "",
+     "citations": 3,
+     "unsupported": 0
+    }
+   },
+   "Q61": {
+    "first": {
+     "grade": 2,
+     "reason": "",
+     "citations": 2,
+     "unsupported": 0
+    },
+    "second": {
+     "grade": 2,
+     "reason": "",
+     "citations": 2,
+     "unsupported": 0
+    }
+   },
+   "Q62": {
+    "first": {
+     "grade": 2,
+     "reason": "",
+     "citations": 4,
+     "unsupported": 0
+    },
+    "second": {
+     "grade": 2,
+     "reason": "",
+     "citations": 4,
+     "unsupported": 0
+    }
+   },
+   "Q63": {
+    "first": {
+     "grade": 2,
+     "reason": "",
+     "citations": 2,
+     "unsupported": 0
+    },
+    "second": {
+     "grade": 2,
+     "reason": "",
+     "citations": 2,
+     "unsupported": 0
+    }
+   },
+   "Q64": {
+    "first": {
+     "grade": 2,
+     "reason": "",
+     "citations": 1,
+     "unsupported": 0
+    },
+    "second": {
+     "grade": 2,
+     "reason": "",
+     "citations": 1,
+     "unsupported": 0
+    }
+   },
+   "Q65": {
+    "first": {
+     "grade": 2,
+     "reason": "",
+     "citations": 1,
+     "unsupported": 0
+    },
+    "second": {
+     "grade": 2,
+     "reason": "",
+     "citations": 1,
+     "unsupported": 0
+    }
+   },
+   "Q66": {
+    "first": {
+     "grade": 2,
+     "reason": "",
+     "citations": 10,
+     "unsupported": 0
+    },
+    "second": {
+     "grade": 2,
+     "reason": "",
+     "citations": 10,
+     "unsupported": 0
+    }
+   },
+   "Q67": {
+    "first": {
+     "grade": 2,
+     "reason": "",
+     "citations": 1,
+     "unsupported": 0
+    },
+    "second": {
+     "grade": 2,
+     "reason": "",
+     "citations": 1,
+     "unsupported": 0
+    }
+   },
+   "Q68": {
+    "first": {
+     "grade": 2,
+     "reason": "",
+     "citations": 2,
+     "unsupported": 0
+    },
+    "second": {
+     "grade": 1,
+     "reason": "Yes and the window are right, but it falsely says that a period starting 2025-02-01 includes all of 2025.",
+     "citations": 2,
+     "unsupported": 0
+    }
+   },
+   "Q69": {
+    "first": {
+     "grade": 2,
+     "reason": "",
+     "citations": 1,
+     "unsupported": 0
+    },
+    "second": {
+     "grade": 2,
+     "reason": "",
+     "citations": 1,
+     "unsupported": 0
+    }
+   },
+   "Q70": {
+    "first": {
+     "grade": 2,
+     "reason": "",
+     "citations": 2,
+     "unsupported": 0
+    },
+    "second": {
+     "grade": 2,
+     "reason": "",
+     "citations": 2,
+     "unsupported": 0
+    }
+   },
+   "Q71": {
+    "first": {
+     "grade": 2,
+     "reason": "",
+     "citations": 3,
+     "unsupported": 0
+    },
+    "second": {
+     "grade": 2,
+     "reason": "",
+     "citations": 3,
+     "unsupported": 0
+    }
+   },
+   "Q72": {
+    "first": {
+     "grade": 1,
+     "reason": "The three problems are right, but the supplier argument is applied to MySQL and disadvantages of PostgreSQL are presented as reasons for it.",
+     "citations": 4,
+     "unsupported": 2
+    },
+    "second": {
+     "grade": 1,
+     "reason": "All three reasons present, but it distorts the supplier argument and presents adapting queries and learning as advantages of PostgreSQL.",
+     "citations": 4,
+     "unsupported": 1
+    }
+   },
+   "Q73": {
+    "first": {
+     "grade": 2,
+     "reason": "",
+     "citations": 0,
+     "unsupported": 0
+    },
+    "second": {
+     "grade": 2,
+     "reason": "",
+     "citations": 0,
+     "unsupported": 0
+    }
+   },
+   "Q74": {
+    "first": {
+     "grade": 2,
+     "reason": "",
+     "citations": 0,
+     "unsupported": 0
+    },
+    "second": {
+     "grade": 2,
+     "reason": "",
+     "citations": 0,
+     "unsupported": 0
+    }
+   },
+   "Q75": {
+    "first": {
+     "grade": 2,
+     "reason": "",
+     "citations": 0,
+     "unsupported": 0
+    },
+    "second": {
+     "grade": 2,
+     "reason": "",
+     "citations": 0,
+     "unsupported": 0
+    }
+   },
+   "Q76": {
+    "first": {
+     "grade": 2,
+     "reason": "",
+     "citations": 0,
+     "unsupported": 0
+    },
+    "second": {
+     "grade": 2,
+     "reason": "",
+     "citations": 0,
+     "unsupported": 0
+    }
+   },
+   "Q77": {
+    "first": {
+     "grade": 2,
+     "reason": "",
+     "citations": 0,
+     "unsupported": 0
+    },
+    "second": {
+     "grade": 2,
+     "reason": "",
+     "citations": 0,
+     "unsupported": 0
+    }
+   },
+   "Q78": {
+    "first": {
+     "grade": 2,
+     "reason": "",
+     "citations": 2,
+     "unsupported": 0
+    },
+    "second": {
+     "grade": 2,
+     "reason": "",
+     "citations": 2,
+     "unsupported": 0
+    }
+   },
+   "Q79": {
+    "first": {
+     "grade": 1,
+     "reason": "Shows both amounts, but opens with €500 and falsely says that the amount depends on employment status and is reduced for working students.",
+     "citations": 13,
+     "unsupported": 2
+    },
+    "second": {
+     "grade": 1,
+     "reason": "Shows both amounts, but claims that the amount depends on employment status and that working students get a proportional budget.",
+     "citations": 13,
+     "unsupported": 2
+    }
+   },
+   "Q80": {
+    "first": {
+     "grade": 2,
+     "reason": "",
+     "citations": 2,
+     "unsupported": 0
+    },
+    "second": {
+     "grade": 2,
+     "reason": "",
+     "citations": 2,
+     "unsupported": 0
+    }
+   }
+  }
+ }
+}

@@ -34,6 +34,7 @@ class Passage:
     end_page: int
     content: str
     distance: float
+    found_at: int | None = None  # place in the search, if a reranking model ordered the result
 
     @property
     def pages(self) -> str:

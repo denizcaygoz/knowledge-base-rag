@@ -67,6 +67,7 @@ def save_answer(
             "position": passage.position,
             "section": passage.section,
             "similarity": round(1 - passage.distance, 4),
+            "found_at": passage.found_at,
         }
         for number, passage in enumerate(retrieval.passages, 1)
     ]
@@ -74,6 +75,7 @@ def save_answer(
         "completing": round(understood.seconds, 3),
         "embedding": round(retrieval.embedding_seconds, 3),
         "search": round(retrieval.search_seconds, 3),
+        "reranking": round(retrieval.reranking_seconds, 3),
         "first_piece": round(answer.first_piece_seconds, 3),
         "answer": round(answer.total_seconds, 3),
     }
@@ -100,8 +102,8 @@ def save_answer(
             """
             INSERT INTO traces (message_id, allowed_access, passages, invalid_markers,
                 embedding_model, llm_model, prompt_tokens, answer_tokens, seconds, period,
-                completed_question)
-            VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+                completed_question, reranker_model)
+            VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
             """,
             (
                 message_id,
@@ -117,6 +119,7 @@ def save_answer(
                 if retrieval.period
                 else None,
                 completed(question, understood),
+                retrieval.reranker_model,
             ),
         )
     return message_id
@@ -167,8 +170,8 @@ def read_trace(conninfo: str, conversation_id: str, role: Role, message_id: int)
         trace = connection.execute(
             """
             SELECT t.completed_question, t.allowed_access, t.period, t.passages,
-                t.invalid_markers, t.embedding_model, t.llm_model, t.prompt_tokens,
-                t.answer_tokens, t.seconds, m.citations,
+                t.invalid_markers, t.embedding_model, t.reranker_model, t.llm_model,
+                t.prompt_tokens, t.answer_tokens, t.seconds, m.citations,
                 (
                     SELECT q.content FROM messages q
                     WHERE q.conversation_id = m.conversation_id AND q.sender = 'user'

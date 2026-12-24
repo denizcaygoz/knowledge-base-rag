@@ -1,7 +1,8 @@
 """The HTTP interface. Run it with `make backend`."""
 
 import json
-from collections.abc import Iterator
+from collections.abc import AsyncIterator, Iterator
+from contextlib import asynccontextmanager, suppress
 from dataclasses import dataclass
 from typing import Annotated
 
@@ -26,13 +27,22 @@ from app.conversations import (
 from app.documents import DATA
 from app.examples import examples_for
 from app.followups import Understood, understand
-from app.health import Health, check_database, check_model
+from app.health import Health, check_database, check_model, check_reranker
 from app.llm import LanguageModel, ModelError
 from app.reading import file_name, list_documents, read_document, read_passage
+from app.reranking import Reranker, reranking_server
 from app.search import embedder_for_index
 from app.settings import Settings, get_settings
 
-app = FastAPI(title="Brackenlane Knowledge Base")
+
+@asynccontextmanager
+async def lifespan(app: FastAPI) -> AsyncIterator[None]:
+    settings = get_settings()
+    with reranking_server(settings.reranker_file, settings.reranker_url):
+        yield
+
+
+app = FastAPI(title="Brackenlane Knowledge Base", lifespan=lifespan)
 
 
 @app.middleware("http")
@@ -84,6 +94,10 @@ def found[Item](item: Item | None) -> Item:
     return item
 
 
+def reranker_of(settings: Settings, client: httpx.Client) -> Reranker:
+    return Reranker(client, settings.reranker_url, settings.reranker_file.stem)
+
+
 class Session(BaseModel):
     role: Role
 
@@ -96,7 +110,11 @@ class Question(BaseModel):
 
 @app.get("/api/health")
 def health(settings: SettingsNeeded, client: ClientNeeded) -> Health:
-    return Health(database=check_database(settings), model=check_model(settings, client))
+    return Health(
+        database=check_database(settings),
+        model=check_model(settings, client),
+        reranker=check_reranker(settings, client),
+    )
 
 
 @app.post("/api/session")
@@ -125,6 +143,8 @@ def load_models(settings: SettingsNeeded, client: ClientNeeded, reader: ReaderNe
         embedder_for_index(client, settings).question("Ready?")
     except (httpx.HTTPError, LookupError) as error:
         raise HTTPException(503, "The models are not available") from error
+    with suppress(httpx.HTTPError):  # answers are possible without it
+        reranker_of(settings, client).scores("Ready?", ["Yes."])
 
 
 @app.get("/api/examples")
@@ -208,7 +228,13 @@ def chat(
         understood = understand(model, turns, body.question)
         embedder = embedder_for_index(client, settings)
         retrieval = retrieve(
-            conninfo, embedder, understood.question, reader.role, settings.top_k, today
+            conninfo,
+            embedder,
+            understood.question,
+            reader.role,
+            settings.top_k,
+            today,
+            reranker_of(settings, client),
         )
     except (psycopg.OperationalError, httpx.HTTPError, ModelError, LookupError) as error:
         raise HTTPException(503, "The search is not available") from error

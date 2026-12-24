@@ -52,6 +52,11 @@ export function Inspector({ messageId, onOpenSource }: Props) {
       <section>
         <h3 className="font-semibold">Passages the model received</h3>
         <p className="mt-1 max-w-prose text-sm text-muted">
+          {trace.reranker_model
+            ? 'The search found these passages by similarity. Then a second model read each one together with the question and put them in this order.'
+            : 'The passages are in the order of the search, the most similar one first.'}
+        </p>
+        <p className="mt-1 max-w-prose text-sm text-muted">
           Yellow numbers are cited in the answer. Similarity says how close the text is to the question. It
           does not say how likely the answer is to be correct.
         </p>
@@ -81,6 +86,9 @@ export function Inspector({ messageId, onOpenSource }: Props) {
                   <p className="text-sm text-muted">
                     {passage.section}, {pages(passage.start_page, passage.end_page)}
                   </p>
+                  {passage.found_at && passage.found_at !== passage.number && (
+                    <p className="text-sm text-muted">Place {passage.found_at} in the search</p>
+                  )}
                   <details className="mt-1 text-sm">
                     <summary className="text-muted">Text</summary>
                     <p className="mt-1 whitespace-pre-line wrap-anywhere">{passage.content}</p>
@@ -111,6 +119,11 @@ export function Inspector({ messageId, onOpenSource }: Props) {
             {inSeconds(seconds.embedding)} with {trace.embedding_model}
           </Row>
           <Row name="Search">{inSeconds(seconds.search)}</Row>
+          {trace.reranker_model && !!seconds.reranking && (
+            <Row name="New order">
+              {inSeconds(seconds.reranking)} with {trace.reranker_model}
+            </Row>
+          )}
           <Row name="First word">
             {inSeconds(seconds.first_piece)}, after reading {trace.prompt_tokens} tokens
           </Row>
@@ -122,7 +135,7 @@ export function Inspector({ messageId, onOpenSource }: Props) {
             {writing > 0 && `, ${Math.round(trace.answer_tokens / writing)} per second`}
           </Row>
         </dl>
-        <p className="mt-3 text-sm text-muted">Both models run on this computer.</p>
+        <p className="mt-3 text-sm text-muted">All models run on this computer.</p>
       </section>
     </div>
   )

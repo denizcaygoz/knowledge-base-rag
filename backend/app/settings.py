@@ -25,6 +25,12 @@ class Settings(BaseSettings):
     embedding_model: str = "qwen3-embedding:0.6b"
     embedding_on_cpu: bool = False
 
+    # Orders the passages that the search has found. The backend starts it, see app/reranking.py.
+    reranker_file: Path = (
+        Path.home() / ".local" / "share" / "rerankers" / "bge-reranker-v2-m3-Q8_0.gguf"
+    )
+    reranker_url: str = "http://127.0.0.1:8099"
+
     top_k: int = 10  # passages that the language model receives
     # The fictional documents describe the company on this day, so it counts as "today".
     reference_date: date = date(2026, 6, 30)

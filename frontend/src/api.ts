@@ -1,7 +1,7 @@
 export type Role = 'employee' | 'hr' | 'engineer'
 
 export type ServiceStatus = { ok: boolean; detail: string }
-export type Health = { database: ServiceStatus; model: ServiceStatus }
+export type Health = { database: ServiceStatus; model: ServiceStatus; reranker: ServiceStatus }
 
 export type Citation = {
   number: number
@@ -62,13 +62,27 @@ export type Trace = {
   completed_question: string | null
   allowed_access: DocumentRecord['access'][]
   period: [string, string] | null
-  passages: (Citation & { similarity: number; content: string; cited: boolean })[]
+  passages: (Citation & {
+    similarity: number
+    /** Place in the search, if the reranking model ordered the passages. */
+    found_at: number | null
+    content: string
+    cited: boolean
+  })[]
   invalid_markers: number[]
   embedding_model: string
+  reranker_model: string | null
   llm_model: string
   prompt_tokens: number
   answer_tokens: number
-  seconds: { completing?: number; embedding: number; search: number; first_piece: number; answer: number }
+  seconds: {
+    completing?: number
+    embedding: number
+    search: number
+    reranking?: number
+    first_piece: number
+    answer: number
+  }
   index_is_newer: boolean
 }
 

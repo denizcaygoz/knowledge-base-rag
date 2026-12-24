@@ -1,0 +1,4488 @@
+{
+ "date": "2026-12-24",
+ "questions": 70,
+ "embedding_model": "qwen3-embedding:0.6b",
+ "variants": {
+  "meaning": {
+   "name": "meaning",
+   "needed_passages": 74,
+   "found_at_1": 43,
+   "found_at_3": 59,
+   "found_at_5": 64,
+   "found_at_10": 69,
+   "recall_at_5": 0.865,
+   "recall_at_10": 0.932,
+   "found_in_400_words": 59,
+   "found_in_800_words": 67,
+   "mrr": 0.776,
+   "words_in_first_five": 503,
+   "leaked_passages": 0,
+   "median_ms": 20.0,
+   "recall_at_5_by_wording": {
+    "everyday": "31 of 36",
+    "exact": "8 of 11",
+    "plain": "25 of 27"
+   },
+   "details": [
+    {
+     "id": "Q01",
+     "wording": "plain",
+     "ranks": [
+      2,
+      2
+     ],
+     "found_in_400_words": 2,
+     "found_in_800_words": 2,
+     "words_in_first_five": 371,
+     "leaked": 0,
+     "ms": 20.6
+    },
+    {
+     "id": "Q02",
+     "wording": "plain",
+     "ranks": [
+      8
+     ],
+     "found_in_400_words": 0,
+     "found_in_800_words": 1,
+     "words_in_first_five": 391,
+     "leaked": 0,
+     "ms": 20.1
+    },
+    {
+     "id": "Q03",
+     "wording": "plain",
+     "ranks": [
+      1,
+      2
+     ],
+     "found_in_400_words": 2,
+     "found_in_800_words": 2,
+     "words_in_first_five": 729,
+     "leaked": 0,
+     "ms": 19.4
+    },
+    {
+     "id": "Q04",
+     "wording": "everyday",
+     "ranks": [],
+     "found_in_400_words": 0,
+     "found_in_800_words": 0,
+     "words_in_first_five": 581,
+     "leaked": 0,
+     "ms": 21.1
+    },
+    {
+     "id": "Q05",
+     "wording": "plain",
+     "ranks": [
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 612,
+     "leaked": 0,
+     "ms": 19.2
+    },
+    {
+     "id": "Q06",
+     "wording": "plain",
+     "ranks": [
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 596,
+     "leaked": 0,
+     "ms": 20.3
+    },
+    {
+     "id": "Q07",
+     "wording": "exact",
+     "ranks": [
+      3,
+      32,
+      23
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 392,
+     "leaked": 0,
+     "ms": 10.1
+    },
+    {
+     "id": "Q08",
+     "wording": "plain",
+     "ranks": [
+      2,
+      9
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 609,
+     "leaked": 0,
+     "ms": 19.6
+    },
+    {
+     "id": "Q09",
+     "wording": "everyday",
+     "ranks": [
+      1,
+      1
+     ],
+     "found_in_400_words": 2,
+     "found_in_800_words": 2,
+     "words_in_first_five": 511,
+     "leaked": 0,
+     "ms": 9.1
+    },
+    {
+     "id": "Q10",
+     "wording": "exact",
+     "ranks": [
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 611,
+     "leaked": 0,
+     "ms": 9.2
+    },
+    {
+     "id": "Q11",
+     "wording": "plain",
+     "ranks": [
+      1,
+      5
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 2,
+     "words_in_first_five": 450,
+     "leaked": 0,
+     "ms": 20.0
+    },
+    {
+     "id": "Q12",
+     "wording": "plain",
+     "ranks": [
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 709,
+     "leaked": 0,
+     "ms": 10.4
+    },
+    {
+     "id": "Q13",
+     "wording": "plain",
+     "ranks": [],
+     "found_in_400_words": 0,
+     "found_in_800_words": 0,
+     "words_in_first_five": 496,
+     "leaked": 0,
+     "ms": 9.7
+    },
+    {
+     "id": "Q14",
+     "wording": "plain",
+     "ranks": [],
+     "found_in_400_words": 0,
+     "found_in_800_words": 0,
+     "words_in_first_five": 367,
+     "leaked": 0,
+     "ms": 22.1
+    },
+    {
+     "id": "Q15",
+     "wording": "plain",
+     "ranks": [
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 531,
+     "leaked": 0,
+     "ms": 9.3
+    },
+    {
+     "id": "Q16",
+     "wording": "plain",
+     "ranks": [
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 899,
+     "leaked": 0,
+     "ms": 10.3
+    },
+    {
+     "id": "Q17",
+     "wording": "everyday",
+     "ranks": [
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 551,
+     "leaked": 0,
+     "ms": 24.8
+    },
+    {
+     "id": "Q18",
+     "wording": "everyday",
+     "ranks": [
+      1,
+      1
+     ],
+     "found_in_400_words": 2,
+     "found_in_800_words": 2,
+     "words_in_first_five": 404,
+     "leaked": 0,
+     "ms": 22.5
+    },
+    {
+     "id": "Q19",
+     "wording": "plain",
+     "ranks": [
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 735,
+     "leaked": 0,
+     "ms": 20.1
+    },
+    {
+     "id": "Q20",
+     "wording": "everyday",
+     "ranks": [],
+     "found_in_400_words": 0,
+     "found_in_800_words": 0,
+     "words_in_first_five": 668,
+     "leaked": 0,
+     "ms": 21.0
+    },
+    {
+     "id": "Q31",
+     "wording": "everyday",
+     "ranks": [
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 387,
+     "leaked": 0,
+     "ms": 20.8
+    },
+    {
+     "id": "Q32",
+     "wording": "everyday",
+     "ranks": [
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 444,
+     "leaked": 0,
+     "ms": 21.0
+    },
+    {
+     "id": "Q33",
+     "wording": "everyday",
+     "ranks": [
+      2
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 595,
+     "leaked": 0,
+     "ms": 21.5
+    },
+    {
+     "id": "Q34",
+     "wording": "everyday",
+     "ranks": [
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 563,
+     "leaked": 0,
+     "ms": 19.9
+    },
+    {
+     "id": "Q35",
+     "wording": "everyday",
+     "ranks": [
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 579,
+     "leaked": 0,
+     "ms": 19.7
+    },
+    {
+     "id": "Q36",
+     "wording": "everyday",
+     "ranks": [
+      2
+     ],
+     "found_in_400_words": 0,
+     "found_in_800_words": 1,
+     "words_in_first_five": 539,
+     "leaked": 0,
+     "ms": 21.2
+    },
+    {
+     "id": "Q37",
+     "wording": "everyday",
+     "ranks": [
+      4
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 513,
+     "leaked": 0,
+     "ms": 20.0
+    },
+    {
+     "id": "Q38",
+     "wording": "everyday",
+     "ranks": [
+      2
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 563,
+     "leaked": 0,
+     "ms": 20.0
+    },
+    {
+     "id": "Q39",
+     "wording": "everyday",
+     "ranks": [
+      11
+     ],
+     "found_in_400_words": 0,
+     "found_in_800_words": 0,
+     "words_in_first_five": 555,
+     "leaked": 0,
+     "ms": 20.3
+    },
+    {
+     "id": "Q40",
+     "wording": "plain",
+     "ranks": [
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 620,
+     "leaked": 0,
+     "ms": 19.8
+    },
+    {
+     "id": "Q41",
+     "wording": "plain",
+     "ranks": [
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 293,
+     "leaked": 0,
+     "ms": 20.0
+    },
+    {
+     "id": "Q42",
+     "wording": "everyday",
+     "ranks": [
+      3
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 351,
+     "leaked": 0,
+     "ms": 19.8
+    },
+    {
+     "id": "Q43",
+     "wording": "everyday",
+     "ranks": [
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 480,
+     "leaked": 0,
+     "ms": 20.1
+    },
+    {
+     "id": "Q44",
+     "wording": "everyday",
+     "ranks": [
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 527,
+     "leaked": 0,
+     "ms": 19.5
+    },
+    {
+     "id": "Q45",
+     "wording": "everyday",
+     "ranks": [
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 579,
+     "leaked": 0,
+     "ms": 19.7
+    },
+    {
+     "id": "Q46",
+     "wording": "everyday",
+     "ranks": [
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 561,
+     "leaked": 0,
+     "ms": 20.3
+    },
+    {
+     "id": "Q47",
+     "wording": "everyday",
+     "ranks": [
+      6
+     ],
+     "found_in_400_words": 0,
+     "found_in_800_words": 1,
+     "words_in_first_five": 410,
+     "leaked": 0,
+     "ms": 19.7
+    },
+    {
+     "id": "Q48",
+     "wording": "plain",
+     "ranks": [
+      3,
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 2,
+     "words_in_first_five": 775,
+     "leaked": 0,
+     "ms": 9.2
+    },
+    {
+     "id": "Q49",
+     "wording": "everyday",
+     "ranks": [
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 563,
+     "leaked": 0,
+     "ms": 9.2
+    },
+    {
+     "id": "Q50",
+     "wording": "plain",
+     "ranks": [
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 390,
+     "leaked": 0,
+     "ms": 9.8
+    },
+    {
+     "id": "Q51",
+     "wording": "everyday",
+     "ranks": [
+      3
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 378,
+     "leaked": 0,
+     "ms": 12.5
+    },
+    {
+     "id": "Q52",
+     "wording": "everyday",
+     "ranks": [
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 473,
+     "leaked": 0,
+     "ms": 11.1
+    },
+    {
+     "id": "Q53",
+     "wording": "plain",
+     "ranks": [
+      2
+     ],
+     "found_in_400_words": 0,
+     "found_in_800_words": 1,
+     "words_in_first_five": 595,
+     "leaked": 0,
+     "ms": 19.4
+    },
+    {
+     "id": "Q54",
+     "wording": "everyday",
+     "ranks": [
+      5
+     ],
+     "found_in_400_words": 0,
+     "found_in_800_words": 1,
+     "words_in_first_five": 527,
+     "leaked": 0,
+     "ms": 20.7
+    },
+    {
+     "id": "Q55",
+     "wording": "everyday",
+     "ranks": [
+      6
+     ],
+     "found_in_400_words": 0,
+     "found_in_800_words": 1,
+     "words_in_first_five": 367,
+     "leaked": 0,
+     "ms": 21.2
+    },
+    {
+     "id": "Q56",
+     "wording": "everyday",
+     "ranks": [
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 374,
+     "leaked": 0,
+     "ms": 21.1
+    },
+    {
+     "id": "Q57",
+     "wording": "plain",
+     "ranks": [
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 365,
+     "leaked": 0,
+     "ms": 20.9
+    },
+    {
+     "id": "Q58",
+     "wording": "everyday",
+     "ranks": [
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 537,
+     "leaked": 0,
+     "ms": 21.8
+    },
+    {
+     "id": "Q59",
+     "wording": "exact",
+     "ranks": [
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 632,
+     "leaked": 0,
+     "ms": 22.9
+    },
+    {
+     "id": "Q60",
+     "wording": "everyday",
+     "ranks": [
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 487,
+     "leaked": 0,
+     "ms": 21.8
+    },
+    {
+     "id": "Q61",
+     "wording": "plain",
+     "ranks": [
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 480,
+     "leaked": 0,
+     "ms": 22.0
+    },
+    {
+     "id": "Q62",
+     "wording": "everyday",
+     "ranks": [
+      16
+     ],
+     "found_in_400_words": 0,
+     "found_in_800_words": 0,
+     "words_in_first_five": 334,
+     "leaked": 0,
+     "ms": 22.8
+    },
+    {
+     "id": "Q63",
+     "wording": "everyday",
+     "ranks": [
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 598,
+     "leaked": 0,
+     "ms": 21.4
+    },
+    {
+     "id": "Q64",
+     "wording": "everyday",
+     "ranks": [
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 372,
+     "leaked": 0,
+     "ms": 23.0
+    },
+    {
+     "id": "Q65",
+     "wording": "exact",
+     "ranks": [
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 654,
+     "leaked": 0,
+     "ms": 10.6
+    },
+    {
+     "id": "Q66",
+     "wording": "everyday",
+     "ranks": [
+      25
+     ],
+     "found_in_400_words": 0,
+     "found_in_800_words": 0,
+     "words_in_first_five": 322,
+     "leaked": 0,
+     "ms": 9.8
+    },
+    {
+     "id": "Q67",
+     "wording": "plain",
+     "ranks": [
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 365,
+     "leaked": 0,
+     "ms": 9.6
+    },
+    {
+     "id": "Q68",
+     "wording": "plain",
+     "ranks": [
+      2
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 303,
+     "leaked": 0,
+     "ms": 10.4
+    },
+    {
+     "id": "Q69",
+     "wording": "everyday",
+     "ranks": [
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 317,
+     "leaked": 0,
+     "ms": 10.5
+    },
+    {
+     "id": "Q70",
+     "wording": "exact",
+     "ranks": [
+      4,
+      1
+     ],
+     "found_in_400_words": 2,
+     "found_in_800_words": 2,
+     "words_in_first_five": 449,
+     "leaked": 0,
+     "ms": 9.8
+    },
+    {
+     "id": "Q71",
+     "wording": "everyday",
+     "ranks": [
+      2
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 361,
+     "leaked": 0,
+     "ms": 9.6
+    },
+    {
+     "id": "Q72",
+     "wording": "exact",
+     "ranks": [
+      4
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 500,
+     "leaked": 0,
+     "ms": 9.6
+    },
+    {
+     "id": "Q73",
+     "wording": "exact",
+     "ranks": [],
+     "found_in_400_words": 0,
+     "found_in_800_words": 0,
+     "words_in_first_five": 557,
+     "leaked": 0,
+     "ms": 9.6
+    },
+    {
+     "id": "Q74",
+     "wording": "exact",
+     "ranks": [],
+     "found_in_400_words": 0,
+     "found_in_800_words": 0,
+     "words_in_first_five": 282,
+     "leaked": 0,
+     "ms": 20.6
+    },
+    {
+     "id": "Q75",
+     "wording": "everyday",
+     "ranks": [],
+     "found_in_400_words": 0,
+     "found_in_800_words": 0,
+     "words_in_first_five": 514,
+     "leaked": 0,
+     "ms": 19.7
+    },
+    {
+     "id": "Q76",
+     "wording": "everyday",
+     "ranks": [],
+     "found_in_400_words": 0,
+     "found_in_800_words": 0,
+     "words_in_first_five": 784,
+     "leaked": 0,
+     "ms": 21.0
+    },
+    {
+     "id": "Q77",
+     "wording": "plain",
+     "ranks": [],
+     "found_in_400_words": 0,
+     "found_in_800_words": 0,
+     "words_in_first_five": 408,
+     "leaked": 0,
+     "ms": 21.5
+    },
+    {
+     "id": "Q78",
+     "wording": "exact",
+     "ranks": [
+      10,
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 378,
+     "leaked": 0,
+     "ms": 10.4
+    },
+    {
+     "id": "Q79",
+     "wording": "everyday",
+     "ranks": [
+      1,
+      2
+     ],
+     "found_in_400_words": 2,
+     "found_in_800_words": 2,
+     "words_in_first_five": 609,
+     "leaked": 0,
+     "ms": 21.5
+    },
+    {
+     "id": "Q80",
+     "wording": "plain",
+     "ranks": [
+      2,
+      1
+     ],
+     "found_in_400_words": 2,
+     "found_in_800_words": 2,
+     "words_in_first_five": 362,
+     "leaked": 0,
+     "ms": 21.4
+    }
+   ]
+  },
+  "keywords, PostgreSQL": {
+   "name": "keywords, PostgreSQL",
+   "needed_passages": 74,
+   "found_at_1": 33,
+   "found_at_3": 45,
+   "found_at_5": 51,
+   "found_at_10": 60,
+   "recall_at_5": 0.689,
+   "recall_at_10": 0.811,
+   "found_in_400_words": 45,
+   "found_in_800_words": 57,
+   "mrr": 0.607,
+   "words_in_first_five": 542,
+   "leaked_passages": 0,
+   "median_ms": 20.2,
+   "recall_at_5_by_wording": {
+    "everyday": "22 of 36",
+    "exact": "8 of 11",
+    "plain": "21 of 27"
+   },
+   "better_found_at_5": [
+    "Q02",
+    "Q62",
+    "Q78"
+   ],
+   "worse_found_at_5": [
+    "Q01",
+    "Q31",
+    "Q32",
+    "Q33",
+    "Q34",
+    "Q36",
+    "Q37",
+    "Q38",
+    "Q40",
+    "Q52",
+    "Q54",
+    "Q61",
+    "Q72",
+    "Q79",
+    "Q80"
+   ],
+   "better_found_at_10": [
+    "Q62"
+   ],
+   "worse_found_at_10": [
+    "Q01",
+    "Q34",
+    "Q36",
+    "Q37",
+    "Q38",
+    "Q40",
+    "Q47",
+    "Q54",
+    "Q72"
+   ],
+   "better_found_in_400_words": [
+    "Q02",
+    "Q11",
+    "Q53",
+    "Q62",
+    "Q78"
+   ],
+   "worse_found_in_400_words": [
+    "Q01",
+    "Q16",
+    "Q31",
+    "Q32",
+    "Q33",
+    "Q34",
+    "Q37",
+    "Q38",
+    "Q40",
+    "Q49",
+    "Q51",
+    "Q52",
+    "Q60",
+    "Q61",
+    "Q64",
+    "Q72",
+    "Q79",
+    "Q80"
+   ],
+   "details": [
+    {
+     "id": "Q01",
+     "wording": "plain",
+     "ranks": [
+      13,
+      13
+     ],
+     "found_in_400_words": 0,
+     "found_in_800_words": 0,
+     "words_in_first_five": 333,
+     "leaked": 0,
+     "ms": 21.3
+    },
+    {
+     "id": "Q02",
+     "wording": "plain",
+     "ranks": [
+      2
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 618,
+     "leaked": 0,
+     "ms": 22.0
+    },
+    {
+     "id": "Q03",
+     "wording": "plain",
+     "ranks": [
+      2,
+      1
+     ],
+     "found_in_400_words": 2,
+     "found_in_800_words": 2,
+     "words_in_first_five": 509,
+     "leaked": 0,
+     "ms": 19.3
+    },
+    {
+     "id": "Q04",
+     "wording": "everyday",
+     "ranks": [],
+     "found_in_400_words": 0,
+     "found_in_800_words": 0,
+     "words_in_first_five": 464,
+     "leaked": 0,
+     "ms": 19.9
+    },
+    {
+     "id": "Q05",
+     "wording": "plain",
+     "ranks": [
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 850,
+     "leaked": 0,
+     "ms": 19.3
+    },
+    {
+     "id": "Q06",
+     "wording": "plain",
+     "ranks": [
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 596,
+     "leaked": 0,
+     "ms": 19.0
+    },
+    {
+     "id": "Q07",
+     "wording": "exact",
+     "ranks": [
+      3,
+      null,
+      18
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 410,
+     "leaked": 0,
+     "ms": 25.0
+    },
+    {
+     "id": "Q08",
+     "wording": "plain",
+     "ranks": [
+      6,
+      3
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 629,
+     "leaked": 0,
+     "ms": 21.7
+    },
+    {
+     "id": "Q09",
+     "wording": "everyday",
+     "ranks": [
+      1,
+      1
+     ],
+     "found_in_400_words": 2,
+     "found_in_800_words": 2,
+     "words_in_first_five": 398,
+     "leaked": 0,
+     "ms": 24.9
+    },
+    {
+     "id": "Q10",
+     "wording": "exact",
+     "ranks": [
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 603,
+     "leaked": 0,
+     "ms": 23.0
+    },
+    {
+     "id": "Q11",
+     "wording": "plain",
+     "ranks": [
+      1,
+      4
+     ],
+     "found_in_400_words": 2,
+     "found_in_800_words": 2,
+     "words_in_first_five": 450,
+     "leaked": 0,
+     "ms": 19.2
+    },
+    {
+     "id": "Q12",
+     "wording": "plain",
+     "ranks": [
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 629,
+     "leaked": 0,
+     "ms": 21.9
+    },
+    {
+     "id": "Q13",
+     "wording": "plain",
+     "ranks": [],
+     "found_in_400_words": 0,
+     "found_in_800_words": 0,
+     "words_in_first_five": 661,
+     "leaked": 0,
+     "ms": 20.9
+    },
+    {
+     "id": "Q14",
+     "wording": "plain",
+     "ranks": [],
+     "found_in_400_words": 0,
+     "found_in_800_words": 0,
+     "words_in_first_five": 528,
+     "leaked": 0,
+     "ms": 20.0
+    },
+    {
+     "id": "Q15",
+     "wording": "plain",
+     "ranks": [
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 578,
+     "leaked": 0,
+     "ms": 22.2
+    },
+    {
+     "id": "Q16",
+     "wording": "plain",
+     "ranks": [
+      3
+     ],
+     "found_in_400_words": 0,
+     "found_in_800_words": 1,
+     "words_in_first_five": 843,
+     "leaked": 0,
+     "ms": 22.0
+    },
+    {
+     "id": "Q17",
+     "wording": "everyday",
+     "ranks": [
+      2
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 536,
+     "leaked": 0,
+     "ms": 19.4
+    },
+    {
+     "id": "Q18",
+     "wording": "everyday",
+     "ranks": [
+      1,
+      1
+     ],
+     "found_in_400_words": 2,
+     "found_in_800_words": 2,
+     "words_in_first_five": 409,
+     "leaked": 0,
+     "ms": 19.6
+    },
+    {
+     "id": "Q19",
+     "wording": "plain",
+     "ranks": [
+      2
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 641,
+     "leaked": 0,
+     "ms": 21.7
+    },
+    {
+     "id": "Q20",
+     "wording": "everyday",
+     "ranks": [],
+     "found_in_400_words": 0,
+     "found_in_800_words": 0,
+     "words_in_first_five": 442,
+     "leaked": 0,
+     "ms": 19.0
+    },
+    {
+     "id": "Q31",
+     "wording": "everyday",
+     "ranks": [
+      9
+     ],
+     "found_in_400_words": 0,
+     "found_in_800_words": 1,
+     "words_in_first_five": 323,
+     "leaked": 0,
+     "ms": 19.1
+    },
+    {
+     "id": "Q32",
+     "wording": "everyday",
+     "ranks": [
+      6
+     ],
+     "found_in_400_words": 0,
+     "found_in_800_words": 1,
+     "words_in_first_five": 486,
+     "leaked": 0,
+     "ms": 20.2
+    },
+    {
+     "id": "Q33",
+     "wording": "everyday",
+     "ranks": [
+      7
+     ],
+     "found_in_400_words": 0,
+     "found_in_800_words": 0,
+     "words_in_first_five": 630,
+     "leaked": 0,
+     "ms": 19.7
+    },
+    {
+     "id": "Q34",
+     "wording": "everyday",
+     "ranks": [
+      32
+     ],
+     "found_in_400_words": 0,
+     "found_in_800_words": 0,
+     "words_in_first_five": 642,
+     "leaked": 0,
+     "ms": 21.4
+    },
+    {
+     "id": "Q35",
+     "wording": "everyday",
+     "ranks": [
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 647,
+     "leaked": 0,
+     "ms": 21.0
+    },
+    {
+     "id": "Q36",
+     "wording": "everyday",
+     "ranks": [
+      19
+     ],
+     "found_in_400_words": 0,
+     "found_in_800_words": 0,
+     "words_in_first_five": 411,
+     "leaked": 0,
+     "ms": 18.7
+    },
+    {
+     "id": "Q37",
+     "wording": "everyday",
+     "ranks": [
+      30
+     ],
+     "found_in_400_words": 0,
+     "found_in_800_words": 0,
+     "words_in_first_five": 306,
+     "leaked": 0,
+     "ms": 18.9
+    },
+    {
+     "id": "Q38",
+     "wording": "everyday",
+     "ranks": [
+      23
+     ],
+     "found_in_400_words": 0,
+     "found_in_800_words": 0,
+     "words_in_first_five": 439,
+     "leaked": 0,
+     "ms": 19.0
+    },
+    {
+     "id": "Q39",
+     "wording": "everyday",
+     "ranks": [
+      null
+     ],
+     "found_in_400_words": 0,
+     "found_in_800_words": 0,
+     "words_in_first_five": 618,
+     "leaked": 0,
+     "ms": 18.8
+    },
+    {
+     "id": "Q40",
+     "wording": "plain",
+     "ranks": [
+      27
+     ],
+     "found_in_400_words": 0,
+     "found_in_800_words": 0,
+     "words_in_first_five": 685,
+     "leaked": 0,
+     "ms": 19.4
+    },
+    {
+     "id": "Q41",
+     "wording": "plain",
+     "ranks": [
+      2
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 504,
+     "leaked": 0,
+     "ms": 19.9
+    },
+    {
+     "id": "Q42",
+     "wording": "everyday",
+     "ranks": [
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 421,
+     "leaked": 0,
+     "ms": 19.2
+    },
+    {
+     "id": "Q43",
+     "wording": "everyday",
+     "ranks": [
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 585,
+     "leaked": 0,
+     "ms": 19.2
+    },
+    {
+     "id": "Q44",
+     "wording": "everyday",
+     "ranks": [
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 612,
+     "leaked": 0,
+     "ms": 18.8
+    },
+    {
+     "id": "Q45",
+     "wording": "everyday",
+     "ranks": [
+      3
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 491,
+     "leaked": 0,
+     "ms": 22.8
+    },
+    {
+     "id": "Q46",
+     "wording": "everyday",
+     "ranks": [
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 557,
+     "leaked": 0,
+     "ms": 21.0
+    },
+    {
+     "id": "Q47",
+     "wording": "everyday",
+     "ranks": [
+      null
+     ],
+     "found_in_400_words": 0,
+     "found_in_800_words": 0,
+     "words_in_first_five": 423,
+     "leaked": 0,
+     "ms": 19.5
+    },
+    {
+     "id": "Q48",
+     "wording": "plain",
+     "ranks": [
+      4,
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 2,
+     "words_in_first_five": 843,
+     "leaked": 0,
+     "ms": 21.0
+    },
+    {
+     "id": "Q49",
+     "wording": "everyday",
+     "ranks": [
+      4
+     ],
+     "found_in_400_words": 0,
+     "found_in_800_words": 1,
+     "words_in_first_five": 650,
+     "leaked": 0,
+     "ms": 21.4
+    },
+    {
+     "id": "Q50",
+     "wording": "plain",
+     "ranks": [
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 470,
+     "leaked": 0,
+     "ms": 22.2
+    },
+    {
+     "id": "Q51",
+     "wording": "everyday",
+     "ranks": [
+      4
+     ],
+     "found_in_400_words": 0,
+     "found_in_800_words": 1,
+     "words_in_first_five": 603,
+     "leaked": 0,
+     "ms": 22.7
+    },
+    {
+     "id": "Q52",
+     "wording": "everyday",
+     "ranks": [
+      7
+     ],
+     "found_in_400_words": 0,
+     "found_in_800_words": 1,
+     "words_in_first_five": 560,
+     "leaked": 0,
+     "ms": 22.3
+    },
+    {
+     "id": "Q53",
+     "wording": "plain",
+     "ranks": [
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 702,
+     "leaked": 0,
+     "ms": 20.6
+    },
+    {
+     "id": "Q54",
+     "wording": "everyday",
+     "ranks": [
+      24
+     ],
+     "found_in_400_words": 0,
+     "found_in_800_words": 0,
+     "words_in_first_five": 420,
+     "leaked": 0,
+     "ms": 19.0
+    },
+    {
+     "id": "Q55",
+     "wording": "everyday",
+     "ranks": [
+      6
+     ],
+     "found_in_400_words": 0,
+     "found_in_800_words": 1,
+     "words_in_first_five": 602,
+     "leaked": 0,
+     "ms": 18.6
+    },
+    {
+     "id": "Q56",
+     "wording": "everyday",
+     "ranks": [
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 861,
+     "leaked": 0,
+     "ms": 19.2
+    },
+    {
+     "id": "Q57",
+     "wording": "plain",
+     "ranks": [
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 555,
+     "leaked": 0,
+     "ms": 20.0
+    },
+    {
+     "id": "Q58",
+     "wording": "everyday",
+     "ranks": [
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 683,
+     "leaked": 0,
+     "ms": 19.1
+    },
+    {
+     "id": "Q59",
+     "wording": "exact",
+     "ranks": [
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 565,
+     "leaked": 0,
+     "ms": 19.4
+    },
+    {
+     "id": "Q60",
+     "wording": "everyday",
+     "ranks": [
+      5
+     ],
+     "found_in_400_words": 0,
+     "found_in_800_words": 1,
+     "words_in_first_five": 596,
+     "leaked": 0,
+     "ms": 19.1
+    },
+    {
+     "id": "Q61",
+     "wording": "plain",
+     "ranks": [
+      6
+     ],
+     "found_in_400_words": 0,
+     "found_in_800_words": 1,
+     "words_in_first_five": 232,
+     "leaked": 0,
+     "ms": 20.1
+    },
+    {
+     "id": "Q62",
+     "wording": "everyday",
+     "ranks": [
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 552,
+     "leaked": 0,
+     "ms": 19.5
+    },
+    {
+     "id": "Q63",
+     "wording": "everyday",
+     "ranks": [
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 399,
+     "leaked": 0,
+     "ms": 19.4
+    },
+    {
+     "id": "Q64",
+     "wording": "everyday",
+     "ranks": [
+      5
+     ],
+     "found_in_400_words": 0,
+     "found_in_800_words": 1,
+     "words_in_first_five": 625,
+     "leaked": 0,
+     "ms": 21.0
+    },
+    {
+     "id": "Q65",
+     "wording": "exact",
+     "ranks": [
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 689,
+     "leaked": 0,
+     "ms": 23.1
+    },
+    {
+     "id": "Q66",
+     "wording": "everyday",
+     "ranks": [
+      46
+     ],
+     "found_in_400_words": 0,
+     "found_in_800_words": 0,
+     "words_in_first_five": 685,
+     "leaked": 0,
+     "ms": 22.7
+    },
+    {
+     "id": "Q67",
+     "wording": "plain",
+     "ranks": [
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 304,
+     "leaked": 0,
+     "ms": 23.0
+    },
+    {
+     "id": "Q68",
+     "wording": "plain",
+     "ranks": [
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 251,
+     "leaked": 0,
+     "ms": 24.8
+    },
+    {
+     "id": "Q69",
+     "wording": "everyday",
+     "ranks": [
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 447,
+     "leaked": 0,
+     "ms": 23.4
+    },
+    {
+     "id": "Q70",
+     "wording": "exact",
+     "ranks": [
+      2,
+      1
+     ],
+     "found_in_400_words": 2,
+     "found_in_800_words": 2,
+     "words_in_first_five": 391,
+     "leaked": 0,
+     "ms": 22.9
+    },
+    {
+     "id": "Q71",
+     "wording": "everyday",
+     "ranks": [
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 806,
+     "leaked": 0,
+     "ms": 22.9
+    },
+    {
+     "id": "Q72",
+     "wording": "exact",
+     "ranks": [
+      12
+     ],
+     "found_in_400_words": 0,
+     "found_in_800_words": 0,
+     "words_in_first_five": 493,
+     "leaked": 0,
+     "ms": 21.8
+    },
+    {
+     "id": "Q73",
+     "wording": "exact",
+     "ranks": [],
+     "found_in_400_words": 0,
+     "found_in_800_words": 0,
+     "words_in_first_five": 605,
+     "leaked": 0,
+     "ms": 22.0
+    },
+    {
+     "id": "Q74",
+     "wording": "exact",
+     "ranks": [],
+     "found_in_400_words": 0,
+     "found_in_800_words": 0,
+     "words_in_first_five": 324,
+     "leaked": 0,
+     "ms": 18.6
+    },
+    {
+     "id": "Q75",
+     "wording": "everyday",
+     "ranks": [],
+     "found_in_400_words": 0,
+     "found_in_800_words": 0,
+     "words_in_first_five": 621,
+     "leaked": 0,
+     "ms": 20.3
+    },
+    {
+     "id": "Q76",
+     "wording": "everyday",
+     "ranks": [],
+     "found_in_400_words": 0,
+     "found_in_800_words": 0,
+     "words_in_first_five": 525,
+     "leaked": 0,
+     "ms": 21.6
+    },
+    {
+     "id": "Q77",
+     "wording": "plain",
+     "ranks": [],
+     "found_in_400_words": 0,
+     "found_in_800_words": 0,
+     "words_in_first_five": 687,
+     "leaked": 0,
+     "ms": 27.5
+    },
+    {
+     "id": "Q78",
+     "wording": "exact",
+     "ranks": [
+      2,
+      1
+     ],
+     "found_in_400_words": 2,
+     "found_in_800_words": 2,
+     "words_in_first_five": 487,
+     "leaked": 0,
+     "ms": 23.6
+    },
+    {
+     "id": "Q79",
+     "wording": "everyday",
+     "ranks": [
+      1,
+      9
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 480,
+     "leaked": 0,
+     "ms": 19.7
+    },
+    {
+     "id": "Q80",
+     "wording": "plain",
+     "ranks": [
+      10,
+      2
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 2,
+     "words_in_first_five": 339,
+     "leaked": 0,
+     "ms": 19.3
+    }
+   ],
+   "passes_rule": false
+  },
+  "keywords, BM25": {
+   "name": "keywords, BM25",
+   "needed_passages": 74,
+   "found_at_1": 32,
+   "found_at_3": 48,
+   "found_at_5": 54,
+   "found_at_10": 63,
+   "recall_at_5": 0.73,
+   "recall_at_10": 0.851,
+   "found_in_400_words": 50,
+   "found_in_800_words": 58,
+   "mrr": 0.615,
+   "words_in_first_five": 538,
+   "leaked_passages": 0,
+   "median_ms": 18.0,
+   "recall_at_5_by_wording": {
+    "everyday": "23 of 36",
+    "exact": "8 of 11",
+    "plain": "23 of 27"
+   },
+   "better_found_at_5": [
+    "Q02",
+    "Q08",
+    "Q62",
+    "Q78"
+   ],
+   "worse_found_at_5": [
+    "Q01",
+    "Q31",
+    "Q33",
+    "Q34",
+    "Q36",
+    "Q37",
+    "Q38",
+    "Q40",
+    "Q49",
+    "Q52",
+    "Q64",
+    "Q72",
+    "Q80"
+   ],
+   "better_found_at_10": [
+    "Q62"
+   ],
+   "worse_found_at_10": [
+    "Q34",
+    "Q36",
+    "Q37",
+    "Q38",
+    "Q40",
+    "Q47",
+    "Q80"
+   ],
+   "better_found_in_400_words": [
+    "Q02",
+    "Q11",
+    "Q53",
+    "Q62",
+    "Q78"
+   ],
+   "worse_found_in_400_words": [
+    "Q01",
+    "Q31",
+    "Q33",
+    "Q34",
+    "Q37",
+    "Q38",
+    "Q40",
+    "Q49",
+    "Q51",
+    "Q52",
+    "Q64",
+    "Q72",
+    "Q80"
+   ],
+   "details": [
+    {
+     "id": "Q01",
+     "wording": "plain",
+     "ranks": [
+      7,
+      7
+     ],
+     "found_in_400_words": 0,
+     "found_in_800_words": 0,
+     "words_in_first_five": 560,
+     "leaked": 0,
+     "ms": 19.2
+    },
+    {
+     "id": "Q02",
+     "wording": "plain",
+     "ranks": [
+      2
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 618,
+     "leaked": 0,
+     "ms": 18.6
+    },
+    {
+     "id": "Q03",
+     "wording": "plain",
+     "ranks": [
+      1,
+      2
+     ],
+     "found_in_400_words": 2,
+     "found_in_800_words": 2,
+     "words_in_first_five": 509,
+     "leaked": 0,
+     "ms": 18.2
+    },
+    {
+     "id": "Q04",
+     "wording": "everyday",
+     "ranks": [],
+     "found_in_400_words": 0,
+     "found_in_800_words": 0,
+     "words_in_first_five": 464,
+     "leaked": 0,
+     "ms": 18.6
+    },
+    {
+     "id": "Q05",
+     "wording": "plain",
+     "ranks": [
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 820,
+     "leaked": 0,
+     "ms": 17.9
+    },
+    {
+     "id": "Q06",
+     "wording": "plain",
+     "ranks": [
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 596,
+     "leaked": 0,
+     "ms": 17.5
+    },
+    {
+     "id": "Q07",
+     "wording": "exact",
+     "ranks": [
+      3,
+      42,
+      17
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 410,
+     "leaked": 0,
+     "ms": 20.2
+    },
+    {
+     "id": "Q08",
+     "wording": "plain",
+     "ranks": [
+      5,
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 2,
+     "words_in_first_five": 696,
+     "leaked": 0,
+     "ms": 18.5
+    },
+    {
+     "id": "Q09",
+     "wording": "everyday",
+     "ranks": [
+      1,
+      1
+     ],
+     "found_in_400_words": 2,
+     "found_in_800_words": 2,
+     "words_in_first_five": 429,
+     "leaked": 0,
+     "ms": 22.0
+    },
+    {
+     "id": "Q10",
+     "wording": "exact",
+     "ranks": [
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 749,
+     "leaked": 0,
+     "ms": 19.9
+    },
+    {
+     "id": "Q11",
+     "wording": "plain",
+     "ranks": [
+      1,
+      2
+     ],
+     "found_in_400_words": 2,
+     "found_in_800_words": 2,
+     "words_in_first_five": 450,
+     "leaked": 0,
+     "ms": 19.7
+    },
+    {
+     "id": "Q12",
+     "wording": "plain",
+     "ranks": [
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 802,
+     "leaked": 0,
+     "ms": 20.0
+    },
+    {
+     "id": "Q13",
+     "wording": "plain",
+     "ranks": [],
+     "found_in_400_words": 0,
+     "found_in_800_words": 0,
+     "words_in_first_five": 833,
+     "leaked": 0,
+     "ms": 18.3
+    },
+    {
+     "id": "Q14",
+     "wording": "plain",
+     "ranks": [],
+     "found_in_400_words": 0,
+     "found_in_800_words": 0,
+     "words_in_first_five": 416,
+     "leaked": 0,
+     "ms": 18.0
+    },
+    {
+     "id": "Q15",
+     "wording": "plain",
+     "ranks": [
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 586,
+     "leaked": 0,
+     "ms": 20.3
+    },
+    {
+     "id": "Q16",
+     "wording": "plain",
+     "ranks": [
+      2
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 843,
+     "leaked": 0,
+     "ms": 18.8
+    },
+    {
+     "id": "Q17",
+     "wording": "everyday",
+     "ranks": [
+      2
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 536,
+     "leaked": 0,
+     "ms": 18.3
+    },
+    {
+     "id": "Q18",
+     "wording": "everyday",
+     "ranks": [
+      1,
+      1
+     ],
+     "found_in_400_words": 2,
+     "found_in_800_words": 2,
+     "words_in_first_five": 404,
+     "leaked": 0,
+     "ms": 17.5
+    },
+    {
+     "id": "Q19",
+     "wording": "plain",
+     "ranks": [
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 661,
+     "leaked": 0,
+     "ms": 17.7
+    },
+    {
+     "id": "Q20",
+     "wording": "everyday",
+     "ranks": [],
+     "found_in_400_words": 0,
+     "found_in_800_words": 0,
+     "words_in_first_five": 354,
+     "leaked": 0,
+     "ms": 18.0
+    },
+    {
+     "id": "Q31",
+     "wording": "everyday",
+     "ranks": [
+      8
+     ],
+     "found_in_400_words": 0,
+     "found_in_800_words": 0,
+     "words_in_first_five": 589,
+     "leaked": 0,
+     "ms": 17.6
+    },
+    {
+     "id": "Q32",
+     "wording": "everyday",
+     "ranks": [
+      3
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 476,
+     "leaked": 0,
+     "ms": 17.9
+    },
+    {
+     "id": "Q33",
+     "wording": "everyday",
+     "ranks": [
+      6
+     ],
+     "found_in_400_words": 0,
+     "found_in_800_words": 1,
+     "words_in_first_five": 512,
+     "leaked": 0,
+     "ms": 17.6
+    },
+    {
+     "id": "Q34",
+     "wording": "everyday",
+     "ranks": [
+      36
+     ],
+     "found_in_400_words": 0,
+     "found_in_800_words": 0,
+     "words_in_first_five": 613,
+     "leaked": 0,
+     "ms": 18.0
+    },
+    {
+     "id": "Q35",
+     "wording": "everyday",
+     "ranks": [
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 663,
+     "leaked": 0,
+     "ms": 17.9
+    },
+    {
+     "id": "Q36",
+     "wording": "everyday",
+     "ranks": [
+      34
+     ],
+     "found_in_400_words": 0,
+     "found_in_800_words": 0,
+     "words_in_first_five": 570,
+     "leaked": 0,
+     "ms": 18.4
+    },
+    {
+     "id": "Q37",
+     "wording": "everyday",
+     "ranks": [
+      35
+     ],
+     "found_in_400_words": 0,
+     "found_in_800_words": 0,
+     "words_in_first_five": 323,
+     "leaked": 0,
+     "ms": 18.0
+    },
+    {
+     "id": "Q38",
+     "wording": "everyday",
+     "ranks": [
+      28
+     ],
+     "found_in_400_words": 0,
+     "found_in_800_words": 0,
+     "words_in_first_five": 494,
+     "leaked": 0,
+     "ms": 18.3
+    },
+    {
+     "id": "Q39",
+     "wording": "everyday",
+     "ranks": [
+      null
+     ],
+     "found_in_400_words": 0,
+     "found_in_800_words": 0,
+     "words_in_first_five": 493,
+     "leaked": 0,
+     "ms": 17.7
+    },
+    {
+     "id": "Q40",
+     "wording": "plain",
+     "ranks": [
+      32
+     ],
+     "found_in_400_words": 0,
+     "found_in_800_words": 0,
+     "words_in_first_five": 522,
+     "leaked": 0,
+     "ms": 17.5
+    },
+    {
+     "id": "Q41",
+     "wording": "plain",
+     "ranks": [
+      2
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 316,
+     "leaked": 0,
+     "ms": 18.1
+    },
+    {
+     "id": "Q42",
+     "wording": "everyday",
+     "ranks": [
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 499,
+     "leaked": 0,
+     "ms": 17.4
+    },
+    {
+     "id": "Q43",
+     "wording": "everyday",
+     "ranks": [
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 522,
+     "leaked": 0,
+     "ms": 17.4
+    },
+    {
+     "id": "Q44",
+     "wording": "everyday",
+     "ranks": [
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 636,
+     "leaked": 0,
+     "ms": 19.8
+    },
+    {
+     "id": "Q45",
+     "wording": "everyday",
+     "ranks": [
+      3
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 491,
+     "leaked": 0,
+     "ms": 17.5
+    },
+    {
+     "id": "Q46",
+     "wording": "everyday",
+     "ranks": [
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 557,
+     "leaked": 0,
+     "ms": 16.8
+    },
+    {
+     "id": "Q47",
+     "wording": "everyday",
+     "ranks": [
+      null
+     ],
+     "found_in_400_words": 0,
+     "found_in_800_words": 0,
+     "words_in_first_five": 477,
+     "leaked": 0,
+     "ms": 17.0
+    },
+    {
+     "id": "Q48",
+     "wording": "plain",
+     "ranks": [
+      5,
+      2
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 2,
+     "words_in_first_five": 649,
+     "leaked": 0,
+     "ms": 18.0
+    },
+    {
+     "id": "Q49",
+     "wording": "everyday",
+     "ranks": [
+      8
+     ],
+     "found_in_400_words": 0,
+     "found_in_800_words": 0,
+     "words_in_first_five": 740,
+     "leaked": 0,
+     "ms": 18.4
+    },
+    {
+     "id": "Q50",
+     "wording": "plain",
+     "ranks": [
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 446,
+     "leaked": 0,
+     "ms": 20.1
+    },
+    {
+     "id": "Q51",
+     "wording": "everyday",
+     "ranks": [
+      4
+     ],
+     "found_in_400_words": 0,
+     "found_in_800_words": 1,
+     "words_in_first_five": 603,
+     "leaked": 0,
+     "ms": 17.9
+    },
+    {
+     "id": "Q52",
+     "wording": "everyday",
+     "ranks": [
+      9
+     ],
+     "found_in_400_words": 0,
+     "found_in_800_words": 0,
+     "words_in_first_five": 424,
+     "leaked": 0,
+     "ms": 18.7
+    },
+    {
+     "id": "Q53",
+     "wording": "plain",
+     "ranks": [
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 703,
+     "leaked": 0,
+     "ms": 17.5
+    },
+    {
+     "id": "Q54",
+     "wording": "everyday",
+     "ranks": [
+      5
+     ],
+     "found_in_400_words": 0,
+     "found_in_800_words": 1,
+     "words_in_first_five": 504,
+     "leaked": 0,
+     "ms": 17.6
+    },
+    {
+     "id": "Q55",
+     "wording": "everyday",
+     "ranks": [
+      8
+     ],
+     "found_in_400_words": 0,
+     "found_in_800_words": 0,
+     "words_in_first_five": 602,
+     "leaked": 0,
+     "ms": 17.6
+    },
+    {
+     "id": "Q56",
+     "wording": "everyday",
+     "ranks": [
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 558,
+     "leaked": 0,
+     "ms": 17.2
+    },
+    {
+     "id": "Q57",
+     "wording": "plain",
+     "ranks": [
+      2
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 384,
+     "leaked": 0,
+     "ms": 18.9
+    },
+    {
+     "id": "Q58",
+     "wording": "everyday",
+     "ranks": [
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 424,
+     "leaked": 0,
+     "ms": 18.1
+    },
+    {
+     "id": "Q59",
+     "wording": "exact",
+     "ranks": [
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 652,
+     "leaked": 0,
+     "ms": 16.8
+    },
+    {
+     "id": "Q60",
+     "wording": "everyday",
+     "ranks": [
+      4
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 436,
+     "leaked": 0,
+     "ms": 17.6
+    },
+    {
+     "id": "Q61",
+     "wording": "plain",
+     "ranks": [
+      2
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 438,
+     "leaked": 0,
+     "ms": 16.8
+    },
+    {
+     "id": "Q62",
+     "wording": "everyday",
+     "ranks": [
+      2
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 667,
+     "leaked": 0,
+     "ms": 17.5
+    },
+    {
+     "id": "Q63",
+     "wording": "everyday",
+     "ranks": [
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 399,
+     "leaked": 0,
+     "ms": 19.4
+    },
+    {
+     "id": "Q64",
+     "wording": "everyday",
+     "ranks": [
+      6
+     ],
+     "found_in_400_words": 0,
+     "found_in_800_words": 1,
+     "words_in_first_five": 665,
+     "leaked": 0,
+     "ms": 17.9
+    },
+    {
+     "id": "Q65",
+     "wording": "exact",
+     "ranks": [
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 689,
+     "leaked": 0,
+     "ms": 17.7
+    },
+    {
+     "id": "Q66",
+     "wording": "everyday",
+     "ranks": [
+      34
+     ],
+     "found_in_400_words": 0,
+     "found_in_800_words": 0,
+     "words_in_first_five": 480,
+     "leaked": 0,
+     "ms": 18.1
+    },
+    {
+     "id": "Q67",
+     "wording": "plain",
+     "ranks": [
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 383,
+     "leaked": 0,
+     "ms": 17.6
+    },
+    {
+     "id": "Q68",
+     "wording": "plain",
+     "ranks": [
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 279,
+     "leaked": 0,
+     "ms": 19.0
+    },
+    {
+     "id": "Q69",
+     "wording": "everyday",
+     "ranks": [
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 440,
+     "leaked": 0,
+     "ms": 18.1
+    },
+    {
+     "id": "Q70",
+     "wording": "exact",
+     "ranks": [
+      2,
+      1
+     ],
+     "found_in_400_words": 2,
+     "found_in_800_words": 2,
+     "words_in_first_five": 381,
+     "leaked": 0,
+     "ms": 18.4
+    },
+    {
+     "id": "Q71",
+     "wording": "everyday",
+     "ranks": [
+      2
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 728,
+     "leaked": 0,
+     "ms": 18.4
+    },
+    {
+     "id": "Q72",
+     "wording": "exact",
+     "ranks": [
+      7
+     ],
+     "found_in_400_words": 0,
+     "found_in_800_words": 1,
+     "words_in_first_five": 406,
+     "leaked": 0,
+     "ms": 17.7
+    },
+    {
+     "id": "Q73",
+     "wording": "exact",
+     "ranks": [],
+     "found_in_400_words": 0,
+     "found_in_800_words": 0,
+     "words_in_first_five": 773,
+     "leaked": 0,
+     "ms": 17.6
+    },
+    {
+     "id": "Q74",
+     "wording": "exact",
+     "ranks": [],
+     "found_in_400_words": 0,
+     "found_in_800_words": 0,
+     "words_in_first_five": 337,
+     "leaked": 0,
+     "ms": 17.2
+    },
+    {
+     "id": "Q75",
+     "wording": "everyday",
+     "ranks": [],
+     "found_in_400_words": 0,
+     "found_in_800_words": 0,
+     "words_in_first_five": 458,
+     "leaked": 0,
+     "ms": 17.6
+    },
+    {
+     "id": "Q76",
+     "wording": "everyday",
+     "ranks": [],
+     "found_in_400_words": 0,
+     "found_in_800_words": 0,
+     "words_in_first_five": 735,
+     "leaked": 0,
+     "ms": 17.3
+    },
+    {
+     "id": "Q77",
+     "wording": "plain",
+     "ranks": [],
+     "found_in_400_words": 0,
+     "found_in_800_words": 0,
+     "words_in_first_five": 565,
+     "leaked": 0,
+     "ms": 17.4
+    },
+    {
+     "id": "Q78",
+     "wording": "exact",
+     "ranks": [
+      1,
+      2
+     ],
+     "found_in_400_words": 2,
+     "found_in_800_words": 2,
+     "words_in_first_five": 423,
+     "leaked": 0,
+     "ms": 18.1
+    },
+    {
+     "id": "Q79",
+     "wording": "everyday",
+     "ranks": [
+      1,
+      4
+     ],
+     "found_in_400_words": 2,
+     "found_in_800_words": 2,
+     "words_in_first_five": 435,
+     "leaked": 0,
+     "ms": 18.0
+    },
+    {
+     "id": "Q80",
+     "wording": "plain",
+     "ranks": [
+      12,
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 2,
+     "words_in_first_five": 373,
+     "leaked": 0,
+     "ms": 17.6
+    }
+   ],
+   "passes_rule": false
+  },
+  "meaning + PostgreSQL": {
+   "name": "meaning + PostgreSQL",
+   "needed_passages": 74,
+   "found_at_1": 40,
+   "found_at_3": 54,
+   "found_at_5": 61,
+   "found_at_10": 69,
+   "recall_at_5": 0.824,
+   "recall_at_10": 0.932,
+   "found_in_400_words": 54,
+   "found_in_800_words": 66,
+   "mrr": 0.729,
+   "words_in_first_five": 532,
+   "leaked_passages": 0,
+   "median_ms": 29.2,
+   "recall_at_5_by_wording": {
+    "everyday": "29 of 36",
+    "exact": "8 of 11",
+    "plain": "24 of 27"
+   },
+   "better_found_at_5": [
+    "Q02",
+    "Q08",
+    "Q55",
+    "Q62"
+   ],
+   "worse_found_at_5": [
+    "Q01",
+    "Q34",
+    "Q37",
+    "Q38",
+    "Q40",
+    "Q54"
+   ],
+   "better_found_at_10": [
+    "Q62"
+   ],
+   "worse_found_at_10": [
+    "Q47"
+   ],
+   "better_found_in_400_words": [
+    "Q02",
+    "Q53"
+   ],
+   "worse_found_in_400_words": [
+    "Q01",
+    "Q08",
+    "Q34",
+    "Q37",
+    "Q38",
+    "Q40"
+   ],
+   "details": [
+    {
+     "id": "Q01",
+     "wording": "plain",
+     "ranks": [
+      7,
+      7
+     ],
+     "found_in_400_words": 0,
+     "found_in_800_words": 2,
+     "words_in_first_five": 230,
+     "leaked": 0,
+     "ms": 28.8
+    },
+    {
+     "id": "Q02",
+     "wording": "plain",
+     "ranks": [
+      3
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 628,
+     "leaked": 0,
+     "ms": 29.2
+    },
+    {
+     "id": "Q03",
+     "wording": "plain",
+     "ranks": [
+      1,
+      2
+     ],
+     "found_in_400_words": 2,
+     "found_in_800_words": 2,
+     "words_in_first_five": 769,
+     "leaked": 0,
+     "ms": 30.5
+    },
+    {
+     "id": "Q04",
+     "wording": "everyday",
+     "ranks": [],
+     "found_in_400_words": 0,
+     "found_in_800_words": 0,
+     "words_in_first_five": 561,
+     "leaked": 0,
+     "ms": 28.6
+    },
+    {
+     "id": "Q05",
+     "wording": "plain",
+     "ranks": [
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 706,
+     "leaked": 0,
+     "ms": 32.4
+    },
+    {
+     "id": "Q06",
+     "wording": "plain",
+     "ranks": [
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 596,
+     "leaked": 0,
+     "ms": 28.2
+    },
+    {
+     "id": "Q07",
+     "wording": "exact",
+     "ranks": [
+      2,
+      45,
+      20
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 539,
+     "leaked": 0,
+     "ms": 32.3
+    },
+    {
+     "id": "Q08",
+     "wording": "plain",
+     "ranks": [
+      4,
+      5
+     ],
+     "found_in_400_words": 0,
+     "found_in_800_words": 2,
+     "words_in_first_five": 713,
+     "leaked": 0,
+     "ms": 27.7
+    },
+    {
+     "id": "Q09",
+     "wording": "everyday",
+     "ranks": [
+      1,
+      1
+     ],
+     "found_in_400_words": 2,
+     "found_in_800_words": 2,
+     "words_in_first_five": 361,
+     "leaked": 0,
+     "ms": 33.4
+    },
+    {
+     "id": "Q10",
+     "wording": "exact",
+     "ranks": [
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 691,
+     "leaked": 0,
+     "ms": 33.1
+    },
+    {
+     "id": "Q11",
+     "wording": "plain",
+     "ranks": [
+      1,
+      5
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 2,
+     "words_in_first_five": 450,
+     "leaked": 0,
+     "ms": 28.4
+    },
+    {
+     "id": "Q12",
+     "wording": "plain",
+     "ranks": [
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 683,
+     "leaked": 0,
+     "ms": 34.7
+    },
+    {
+     "id": "Q13",
+     "wording": "plain",
+     "ranks": [],
+     "found_in_400_words": 0,
+     "found_in_800_words": 0,
+     "words_in_first_five": 670,
+     "leaked": 0,
+     "ms": 28.0
+    },
+    {
+     "id": "Q14",
+     "wording": "plain",
+     "ranks": [],
+     "found_in_400_words": 0,
+     "found_in_800_words": 0,
+     "words_in_first_five": 393,
+     "leaked": 0,
+     "ms": 26.8
+    },
+    {
+     "id": "Q15",
+     "wording": "plain",
+     "ranks": [
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 549,
+     "leaked": 0,
+     "ms": 31.3
+    },
+    {
+     "id": "Q16",
+     "wording": "plain",
+     "ranks": [
+      2
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 899,
+     "leaked": 0,
+     "ms": 34.0
+    },
+    {
+     "id": "Q17",
+     "wording": "everyday",
+     "ranks": [
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 536,
+     "leaked": 0,
+     "ms": 28.6
+    },
+    {
+     "id": "Q18",
+     "wording": "everyday",
+     "ranks": [
+      1,
+      1
+     ],
+     "found_in_400_words": 2,
+     "found_in_800_words": 2,
+     "words_in_first_five": 404,
+     "leaked": 0,
+     "ms": 29.4
+    },
+    {
+     "id": "Q19",
+     "wording": "plain",
+     "ranks": [
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 626,
+     "leaked": 0,
+     "ms": 28.1
+    },
+    {
+     "id": "Q20",
+     "wording": "everyday",
+     "ranks": [],
+     "found_in_400_words": 0,
+     "found_in_800_words": 0,
+     "words_in_first_five": 478,
+     "leaked": 0,
+     "ms": 28.1
+    },
+    {
+     "id": "Q31",
+     "wording": "everyday",
+     "ranks": [
+      3
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 422,
+     "leaked": 0,
+     "ms": 28.8
+    },
+    {
+     "id": "Q32",
+     "wording": "everyday",
+     "ranks": [
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 449,
+     "leaked": 0,
+     "ms": 27.5
+    },
+    {
+     "id": "Q33",
+     "wording": "everyday",
+     "ranks": [
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 506,
+     "leaked": 0,
+     "ms": 27.7
+    },
+    {
+     "id": "Q34",
+     "wording": "everyday",
+     "ranks": [
+      7
+     ],
+     "found_in_400_words": 0,
+     "found_in_800_words": 0,
+     "words_in_first_five": 592,
+     "leaked": 0,
+     "ms": 27.2
+    },
+    {
+     "id": "Q35",
+     "wording": "everyday",
+     "ranks": [
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 536,
+     "leaked": 0,
+     "ms": 27.2
+    },
+    {
+     "id": "Q36",
+     "wording": "everyday",
+     "ranks": [
+      4
+     ],
+     "found_in_400_words": 0,
+     "found_in_800_words": 1,
+     "words_in_first_five": 590,
+     "leaked": 0,
+     "ms": 28.3
+    },
+    {
+     "id": "Q37",
+     "wording": "everyday",
+     "ranks": [
+      7
+     ],
+     "found_in_400_words": 0,
+     "found_in_800_words": 0,
+     "words_in_first_five": 600,
+     "leaked": 0,
+     "ms": 27.1
+    },
+    {
+     "id": "Q38",
+     "wording": "everyday",
+     "ranks": [
+      7
+     ],
+     "found_in_400_words": 0,
+     "found_in_800_words": 1,
+     "words_in_first_five": 514,
+     "leaked": 0,
+     "ms": 26.7
+    },
+    {
+     "id": "Q39",
+     "wording": "everyday",
+     "ranks": [
+      34
+     ],
+     "found_in_400_words": 0,
+     "found_in_800_words": 0,
+     "words_in_first_five": 627,
+     "leaked": 0,
+     "ms": 27.4
+    },
+    {
+     "id": "Q40",
+     "wording": "plain",
+     "ranks": [
+      8
+     ],
+     "found_in_400_words": 0,
+     "found_in_800_words": 0,
+     "words_in_first_five": 581,
+     "leaked": 0,
+     "ms": 27.9
+    },
+    {
+     "id": "Q41",
+     "wording": "plain",
+     "ranks": [
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 316,
+     "leaked": 0,
+     "ms": 27.5
+    },
+    {
+     "id": "Q42",
+     "wording": "everyday",
+     "ranks": [
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 353,
+     "leaked": 0,
+     "ms": 27.9
+    },
+    {
+     "id": "Q43",
+     "wording": "everyday",
+     "ranks": [
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 585,
+     "leaked": 0,
+     "ms": 29.6
+    },
+    {
+     "id": "Q44",
+     "wording": "everyday",
+     "ranks": [
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 643,
+     "leaked": 0,
+     "ms": 29.7
+    },
+    {
+     "id": "Q45",
+     "wording": "everyday",
+     "ranks": [
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 534,
+     "leaked": 0,
+     "ms": 29.1
+    },
+    {
+     "id": "Q46",
+     "wording": "everyday",
+     "ranks": [
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 568,
+     "leaked": 0,
+     "ms": 28.6
+    },
+    {
+     "id": "Q47",
+     "wording": "everyday",
+     "ranks": [
+      11
+     ],
+     "found_in_400_words": 0,
+     "found_in_800_words": 0,
+     "words_in_first_five": 433,
+     "leaked": 0,
+     "ms": 29.3
+    },
+    {
+     "id": "Q48",
+     "wording": "plain",
+     "ranks": [
+      3,
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 2,
+     "words_in_first_five": 899,
+     "leaked": 0,
+     "ms": 31.4
+    },
+    {
+     "id": "Q49",
+     "wording": "everyday",
+     "ranks": [
+      2
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 643,
+     "leaked": 0,
+     "ms": 31.7
+    },
+    {
+     "id": "Q50",
+     "wording": "plain",
+     "ranks": [
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 396,
+     "leaked": 0,
+     "ms": 33.9
+    },
+    {
+     "id": "Q51",
+     "wording": "everyday",
+     "ranks": [
+      2
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 500,
+     "leaked": 0,
+     "ms": 33.6
+    },
+    {
+     "id": "Q52",
+     "wording": "everyday",
+     "ranks": [
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 393,
+     "leaked": 0,
+     "ms": 33.8
+    },
+    {
+     "id": "Q53",
+     "wording": "plain",
+     "ranks": [
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 716,
+     "leaked": 0,
+     "ms": 32.9
+    },
+    {
+     "id": "Q54",
+     "wording": "everyday",
+     "ranks": [
+      7
+     ],
+     "found_in_400_words": 0,
+     "found_in_800_words": 1,
+     "words_in_first_five": 397,
+     "leaked": 0,
+     "ms": 29.6
+    },
+    {
+     "id": "Q55",
+     "wording": "everyday",
+     "ranks": [
+      5
+     ],
+     "found_in_400_words": 0,
+     "found_in_800_words": 1,
+     "words_in_first_five": 475,
+     "leaked": 0,
+     "ms": 29.5
+    },
+    {
+     "id": "Q56",
+     "wording": "everyday",
+     "ranks": [
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 395,
+     "leaked": 0,
+     "ms": 31.8
+    },
+    {
+     "id": "Q57",
+     "wording": "plain",
+     "ranks": [
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 534,
+     "leaked": 0,
+     "ms": 29.9
+    },
+    {
+     "id": "Q58",
+     "wording": "everyday",
+     "ranks": [
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 489,
+     "leaked": 0,
+     "ms": 30.9
+    },
+    {
+     "id": "Q59",
+     "wording": "exact",
+     "ranks": [
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 460,
+     "leaked": 0,
+     "ms": 28.3
+    },
+    {
+     "id": "Q60",
+     "wording": "everyday",
+     "ranks": [
+      2
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 527,
+     "leaked": 0,
+     "ms": 31.5
+    },
+    {
+     "id": "Q61",
+     "wording": "plain",
+     "ranks": [
+      2
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 457,
+     "leaked": 0,
+     "ms": 28.9
+    },
+    {
+     "id": "Q62",
+     "wording": "everyday",
+     "ranks": [
+      4
+     ],
+     "found_in_400_words": 0,
+     "found_in_800_words": 1,
+     "words_in_first_five": 494,
+     "leaked": 0,
+     "ms": 28.0
+    },
+    {
+     "id": "Q63",
+     "wording": "everyday",
+     "ranks": [
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 669,
+     "leaked": 0,
+     "ms": 27.9
+    },
+    {
+     "id": "Q64",
+     "wording": "everyday",
+     "ranks": [
+      2
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 450,
+     "leaked": 0,
+     "ms": 29.4
+    },
+    {
+     "id": "Q65",
+     "wording": "exact",
+     "ranks": [
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 576,
+     "leaked": 0,
+     "ms": 32.4
+    },
+    {
+     "id": "Q66",
+     "wording": "everyday",
+     "ranks": [
+      22
+     ],
+     "found_in_400_words": 0,
+     "found_in_800_words": 0,
+     "words_in_first_five": 378,
+     "leaked": 0,
+     "ms": 33.1
+    },
+    {
+     "id": "Q67",
+     "wording": "plain",
+     "ranks": [
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 458,
+     "leaked": 0,
+     "ms": 38.2
+    },
+    {
+     "id": "Q68",
+     "wording": "plain",
+     "ranks": [
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 284,
+     "leaked": 0,
+     "ms": 36.1
+    },
+    {
+     "id": "Q69",
+     "wording": "everyday",
+     "ranks": [
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 347,
+     "leaked": 0,
+     "ms": 31.4
+    },
+    {
+     "id": "Q70",
+     "wording": "exact",
+     "ranks": [
+      2,
+      1
+     ],
+     "found_in_400_words": 2,
+     "found_in_800_words": 2,
+     "words_in_first_five": 390,
+     "leaked": 0,
+     "ms": 32.1
+    },
+    {
+     "id": "Q71",
+     "wording": "everyday",
+     "ranks": [
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 418,
+     "leaked": 0,
+     "ms": 32.5
+    },
+    {
+     "id": "Q72",
+     "wording": "exact",
+     "ranks": [
+      3
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 589,
+     "leaked": 0,
+     "ms": 31.3
+    },
+    {
+     "id": "Q73",
+     "wording": "exact",
+     "ranks": [],
+     "found_in_400_words": 0,
+     "found_in_800_words": 0,
+     "words_in_first_five": 763,
+     "leaked": 0,
+     "ms": 30.6
+    },
+    {
+     "id": "Q74",
+     "wording": "exact",
+     "ranks": [],
+     "found_in_400_words": 0,
+     "found_in_800_words": 0,
+     "words_in_first_five": 291,
+     "leaked": 0,
+     "ms": 28.4
+    },
+    {
+     "id": "Q75",
+     "wording": "everyday",
+     "ranks": [],
+     "found_in_400_words": 0,
+     "found_in_800_words": 0,
+     "words_in_first_five": 687,
+     "leaked": 0,
+     "ms": 27.3
+    },
+    {
+     "id": "Q76",
+     "wording": "everyday",
+     "ranks": [],
+     "found_in_400_words": 0,
+     "found_in_800_words": 0,
+     "words_in_first_five": 744,
+     "leaked": 0,
+     "ms": 27.6
+    },
+    {
+     "id": "Q77",
+     "wording": "plain",
+     "ranks": [],
+     "found_in_400_words": 0,
+     "found_in_800_words": 0,
+     "words_in_first_five": 537,
+     "leaked": 0,
+     "ms": 28.7
+    },
+    {
+     "id": "Q78",
+     "wording": "exact",
+     "ranks": [
+      6,
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 2,
+     "words_in_first_five": 378,
+     "leaked": 0,
+     "ms": 32.7
+    },
+    {
+     "id": "Q79",
+     "wording": "everyday",
+     "ranks": [
+      1,
+      3
+     ],
+     "found_in_400_words": 2,
+     "found_in_800_words": 2,
+     "words_in_first_five": 776,
+     "leaked": 0,
+     "ms": 27.6
+    },
+    {
+     "id": "Q80",
+     "wording": "plain",
+     "ranks": [
+      4,
+      1
+     ],
+     "found_in_400_words": 2,
+     "found_in_800_words": 2,
+     "words_in_first_five": 379,
+     "leaked": 0,
+     "ms": 27.4
+    }
+   ],
+   "passes_rule": false
+  },
+  "meaning + BM25": {
+   "name": "meaning + BM25",
+   "needed_passages": 74,
+   "found_at_1": 44,
+   "found_at_3": 58,
+   "found_at_5": 63,
+   "found_at_10": 67,
+   "recall_at_5": 0.851,
+   "recall_at_10": 0.905,
+   "found_in_400_words": 57,
+   "found_in_800_words": 65,
+   "mrr": 0.775,
+   "words_in_first_five": 527,
+   "leaked_passages": 0,
+   "median_ms": 27.1,
+   "recall_at_5_by_wording": {
+    "everyday": "29 of 36",
+    "exact": "9 of 11",
+    "plain": "25 of 27"
+   },
+   "better_found_at_5": [
+    "Q02",
+    "Q08",
+    "Q55",
+    "Q62",
+    "Q78"
+   ],
+   "worse_found_at_5": [
+    "Q34",
+    "Q36",
+    "Q37",
+    "Q38",
+    "Q40",
+    "Q80"
+   ],
+   "better_found_at_10": [
+    "Q62"
+   ],
+   "worse_found_at_10": [
+    "Q34",
+    "Q40",
+    "Q47"
+   ],
+   "better_found_in_400_words": [
+    "Q02",
+    "Q11",
+    "Q53",
+    "Q54"
+   ],
+   "worse_found_in_400_words": [
+    "Q08",
+    "Q34",
+    "Q37",
+    "Q38",
+    "Q40",
+    "Q80"
+   ],
+   "details": [
+    {
+     "id": "Q01",
+     "wording": "plain",
+     "ranks": [
+      2,
+      2
+     ],
+     "found_in_400_words": 2,
+     "found_in_800_words": 2,
+     "words_in_first_five": 338,
+     "leaked": 0,
+     "ms": 26.7
+    },
+    {
+     "id": "Q02",
+     "wording": "plain",
+     "ranks": [
+      3
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 468,
+     "leaked": 0,
+     "ms": 27.0
+    },
+    {
+     "id": "Q03",
+     "wording": "plain",
+     "ranks": [
+      1,
+      2
+     ],
+     "found_in_400_words": 2,
+     "found_in_800_words": 2,
+     "words_in_first_five": 769,
+     "leaked": 0,
+     "ms": 26.8
+    },
+    {
+     "id": "Q04",
+     "wording": "everyday",
+     "ranks": [],
+     "found_in_400_words": 0,
+     "found_in_800_words": 0,
+     "words_in_first_five": 561,
+     "leaked": 0,
+     "ms": 30.6
+    },
+    {
+     "id": "Q05",
+     "wording": "plain",
+     "ranks": [
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 706,
+     "leaked": 0,
+     "ms": 27.6
+    },
+    {
+     "id": "Q06",
+     "wording": "plain",
+     "ranks": [
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 596,
+     "leaked": 0,
+     "ms": 27.7
+    },
+    {
+     "id": "Q07",
+     "wording": "exact",
+     "ranks": [
+      2,
+      28,
+      22
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 539,
+     "leaked": 0,
+     "ms": 28.8
+    },
+    {
+     "id": "Q08",
+     "wording": "plain",
+     "ranks": [
+      3,
+      5
+     ],
+     "found_in_400_words": 0,
+     "found_in_800_words": 2,
+     "words_in_first_five": 713,
+     "leaked": 0,
+     "ms": 27.1
+    },
+    {
+     "id": "Q09",
+     "wording": "everyday",
+     "ranks": [
+      1,
+      1
+     ],
+     "found_in_400_words": 2,
+     "found_in_800_words": 2,
+     "words_in_first_five": 361,
+     "leaked": 0,
+     "ms": 27.7
+    },
+    {
+     "id": "Q10",
+     "wording": "exact",
+     "ranks": [
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 691,
+     "leaked": 0,
+     "ms": 27.2
+    },
+    {
+     "id": "Q11",
+     "wording": "plain",
+     "ranks": [
+      1,
+      4
+     ],
+     "found_in_400_words": 2,
+     "found_in_800_words": 2,
+     "words_in_first_five": 450,
+     "leaked": 0,
+     "ms": 26.8
+    },
+    {
+     "id": "Q12",
+     "wording": "plain",
+     "ranks": [
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 774,
+     "leaked": 0,
+     "ms": 28.3
+    },
+    {
+     "id": "Q13",
+     "wording": "plain",
+     "ranks": [],
+     "found_in_400_words": 0,
+     "found_in_800_words": 0,
+     "words_in_first_five": 670,
+     "leaked": 0,
+     "ms": 26.3
+    },
+    {
+     "id": "Q14",
+     "wording": "plain",
+     "ranks": [],
+     "found_in_400_words": 0,
+     "found_in_800_words": 0,
+     "words_in_first_five": 393,
+     "leaked": 0,
+     "ms": 26.8
+    },
+    {
+     "id": "Q15",
+     "wording": "plain",
+     "ranks": [
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 586,
+     "leaked": 0,
+     "ms": 26.4
+    },
+    {
+     "id": "Q16",
+     "wording": "plain",
+     "ranks": [
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 899,
+     "leaked": 0,
+     "ms": 26.7
+    },
+    {
+     "id": "Q17",
+     "wording": "everyday",
+     "ranks": [
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 536,
+     "leaked": 0,
+     "ms": 27.0
+    },
+    {
+     "id": "Q18",
+     "wording": "everyday",
+     "ranks": [
+      1,
+      1
+     ],
+     "found_in_400_words": 2,
+     "found_in_800_words": 2,
+     "words_in_first_five": 404,
+     "leaked": 0,
+     "ms": 26.4
+    },
+    {
+     "id": "Q19",
+     "wording": "plain",
+     "ranks": [
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 632,
+     "leaked": 0,
+     "ms": 25.9
+    },
+    {
+     "id": "Q20",
+     "wording": "everyday",
+     "ranks": [],
+     "found_in_400_words": 0,
+     "found_in_800_words": 0,
+     "words_in_first_five": 350,
+     "leaked": 0,
+     "ms": 25.7
+    },
+    {
+     "id": "Q31",
+     "wording": "everyday",
+     "ranks": [
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 502,
+     "leaked": 0,
+     "ms": 26.3
+    },
+    {
+     "id": "Q32",
+     "wording": "everyday",
+     "ranks": [
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 449,
+     "leaked": 0,
+     "ms": 28.2
+    },
+    {
+     "id": "Q33",
+     "wording": "everyday",
+     "ranks": [
+      2
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 476,
+     "leaked": 0,
+     "ms": 26.5
+    },
+    {
+     "id": "Q34",
+     "wording": "everyday",
+     "ranks": [
+      11
+     ],
+     "found_in_400_words": 0,
+     "found_in_800_words": 0,
+     "words_in_first_five": 621,
+     "leaked": 0,
+     "ms": 27.2
+    },
+    {
+     "id": "Q35",
+     "wording": "everyday",
+     "ranks": [
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 589,
+     "leaked": 0,
+     "ms": 27.9
+    },
+    {
+     "id": "Q36",
+     "wording": "everyday",
+     "ranks": [
+      6
+     ],
+     "found_in_400_words": 0,
+     "found_in_800_words": 1,
+     "words_in_first_five": 367,
+     "leaked": 0,
+     "ms": 26.2
+    },
+    {
+     "id": "Q37",
+     "wording": "everyday",
+     "ranks": [
+      9
+     ],
+     "found_in_400_words": 0,
+     "found_in_800_words": 0,
+     "words_in_first_five": 600,
+     "leaked": 0,
+     "ms": 26.3
+    },
+    {
+     "id": "Q38",
+     "wording": "everyday",
+     "ranks": [
+      9
+     ],
+     "found_in_400_words": 0,
+     "found_in_800_words": 0,
+     "words_in_first_five": 716,
+     "leaked": 0,
+     "ms": 26.2
+    },
+    {
+     "id": "Q39",
+     "wording": "everyday",
+     "ranks": [
+      36
+     ],
+     "found_in_400_words": 0,
+     "found_in_800_words": 0,
+     "words_in_first_five": 627,
+     "leaked": 0,
+     "ms": 26.6
+    },
+    {
+     "id": "Q40",
+     "wording": "plain",
+     "ranks": [
+      11
+     ],
+     "found_in_400_words": 0,
+     "found_in_800_words": 0,
+     "words_in_first_five": 555,
+     "leaked": 0,
+     "ms": 26.8
+    },
+    {
+     "id": "Q41",
+     "wording": "plain",
+     "ranks": [
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 281,
+     "leaked": 0,
+     "ms": 27.6
+    },
+    {
+     "id": "Q42",
+     "wording": "everyday",
+     "ranks": [
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 353,
+     "leaked": 0,
+     "ms": 27.7
+    },
+    {
+     "id": "Q43",
+     "wording": "everyday",
+     "ranks": [
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 585,
+     "leaked": 0,
+     "ms": 26.8
+    },
+    {
+     "id": "Q44",
+     "wording": "everyday",
+     "ranks": [
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 643,
+     "leaked": 0,
+     "ms": 25.9
+    },
+    {
+     "id": "Q45",
+     "wording": "everyday",
+     "ranks": [
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 452,
+     "leaked": 0,
+     "ms": 27.2
+    },
+    {
+     "id": "Q46",
+     "wording": "everyday",
+     "ranks": [
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 615,
+     "leaked": 0,
+     "ms": 27.0
+    },
+    {
+     "id": "Q47",
+     "wording": "everyday",
+     "ranks": [
+      11
+     ],
+     "found_in_400_words": 0,
+     "found_in_800_words": 0,
+     "words_in_first_five": 411,
+     "leaked": 0,
+     "ms": 27.0
+    },
+    {
+     "id": "Q48",
+     "wording": "plain",
+     "ranks": [
+      3,
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 2,
+     "words_in_first_five": 751,
+     "leaked": 0,
+     "ms": 27.3
+    },
+    {
+     "id": "Q49",
+     "wording": "everyday",
+     "ranks": [
+      2
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 579,
+     "leaked": 0,
+     "ms": 27.9
+    },
+    {
+     "id": "Q50",
+     "wording": "plain",
+     "ranks": [
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 419,
+     "leaked": 0,
+     "ms": 28.4
+    },
+    {
+     "id": "Q51",
+     "wording": "everyday",
+     "ranks": [
+      2
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 551,
+     "leaked": 0,
+     "ms": 27.1
+    },
+    {
+     "id": "Q52",
+     "wording": "everyday",
+     "ranks": [
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 381,
+     "leaked": 0,
+     "ms": 28.2
+    },
+    {
+     "id": "Q53",
+     "wording": "plain",
+     "ranks": [
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 716,
+     "leaked": 0,
+     "ms": 27.1
+    },
+    {
+     "id": "Q54",
+     "wording": "everyday",
+     "ranks": [
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 558,
+     "leaked": 0,
+     "ms": 26.8
+    },
+    {
+     "id": "Q55",
+     "wording": "everyday",
+     "ranks": [
+      4
+     ],
+     "found_in_400_words": 0,
+     "found_in_800_words": 1,
+     "words_in_first_five": 529,
+     "leaked": 0,
+     "ms": 26.9
+    },
+    {
+     "id": "Q56",
+     "wording": "everyday",
+     "ranks": [
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 464,
+     "leaked": 0,
+     "ms": 26.8
+    },
+    {
+     "id": "Q57",
+     "wording": "plain",
+     "ranks": [
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 384,
+     "leaked": 0,
+     "ms": 28.7
+    },
+    {
+     "id": "Q58",
+     "wording": "everyday",
+     "ranks": [
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 537,
+     "leaked": 0,
+     "ms": 26.9
+    },
+    {
+     "id": "Q59",
+     "wording": "exact",
+     "ranks": [
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 460,
+     "leaked": 0,
+     "ms": 27.3
+    },
+    {
+     "id": "Q60",
+     "wording": "everyday",
+     "ranks": [
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 527,
+     "leaked": 0,
+     "ms": 30.2
+    },
+    {
+     "id": "Q61",
+     "wording": "plain",
+     "ranks": [
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 417,
+     "leaked": 0,
+     "ms": 26.1
+    },
+    {
+     "id": "Q62",
+     "wording": "everyday",
+     "ranks": [
+      4
+     ],
+     "found_in_400_words": 0,
+     "found_in_800_words": 1,
+     "words_in_first_five": 494,
+     "leaked": 0,
+     "ms": 26.4
+    },
+    {
+     "id": "Q63",
+     "wording": "everyday",
+     "ranks": [
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 669,
+     "leaked": 0,
+     "ms": 27.1
+    },
+    {
+     "id": "Q64",
+     "wording": "everyday",
+     "ranks": [
+      2
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 450,
+     "leaked": 0,
+     "ms": 26.6
+    },
+    {
+     "id": "Q65",
+     "wording": "exact",
+     "ranks": [
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 576,
+     "leaked": 0,
+     "ms": 27.9
+    },
+    {
+     "id": "Q66",
+     "wording": "everyday",
+     "ranks": [
+      18
+     ],
+     "found_in_400_words": 0,
+     "found_in_800_words": 0,
+     "words_in_first_five": 378,
+     "leaked": 0,
+     "ms": 27.9
+    },
+    {
+     "id": "Q67",
+     "wording": "plain",
+     "ranks": [
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 357,
+     "leaked": 0,
+     "ms": 27.1
+    },
+    {
+     "id": "Q68",
+     "wording": "plain",
+     "ranks": [
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 284,
+     "leaked": 0,
+     "ms": 28.3
+    },
+    {
+     "id": "Q69",
+     "wording": "everyday",
+     "ranks": [
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 347,
+     "leaked": 0,
+     "ms": 27.8
+    },
+    {
+     "id": "Q70",
+     "wording": "exact",
+     "ranks": [
+      2,
+      1
+     ],
+     "found_in_400_words": 2,
+     "found_in_800_words": 2,
+     "words_in_first_five": 381,
+     "leaked": 0,
+     "ms": 27.9
+    },
+    {
+     "id": "Q71",
+     "wording": "everyday",
+     "ranks": [
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 418,
+     "leaked": 0,
+     "ms": 27.6
+    },
+    {
+     "id": "Q72",
+     "wording": "exact",
+     "ranks": [
+      3
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 1,
+     "words_in_first_five": 589,
+     "leaked": 0,
+     "ms": 28.5
+    },
+    {
+     "id": "Q73",
+     "wording": "exact",
+     "ranks": [],
+     "found_in_400_words": 0,
+     "found_in_800_words": 0,
+     "words_in_first_five": 742,
+     "leaked": 0,
+     "ms": 27.1
+    },
+    {
+     "id": "Q74",
+     "wording": "exact",
+     "ranks": [],
+     "found_in_400_words": 0,
+     "found_in_800_words": 0,
+     "words_in_first_five": 291,
+     "leaked": 0,
+     "ms": 27.6
+    },
+    {
+     "id": "Q75",
+     "wording": "everyday",
+     "ranks": [],
+     "found_in_400_words": 0,
+     "found_in_800_words": 0,
+     "words_in_first_five": 597,
+     "leaked": 0,
+     "ms": 26.3
+    },
+    {
+     "id": "Q76",
+     "wording": "everyday",
+     "ranks": [],
+     "found_in_400_words": 0,
+     "found_in_800_words": 0,
+     "words_in_first_five": 744,
+     "leaked": 0,
+     "ms": 26.9
+    },
+    {
+     "id": "Q77",
+     "wording": "plain",
+     "ranks": [],
+     "found_in_400_words": 0,
+     "found_in_800_words": 0,
+     "words_in_first_five": 419,
+     "leaked": 0,
+     "ms": 28.0
+    },
+    {
+     "id": "Q78",
+     "wording": "exact",
+     "ranks": [
+      5,
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 2,
+     "words_in_first_five": 432,
+     "leaked": 0,
+     "ms": 28.4
+    },
+    {
+     "id": "Q79",
+     "wording": "everyday",
+     "ranks": [
+      1,
+      2
+     ],
+     "found_in_400_words": 2,
+     "found_in_800_words": 2,
+     "words_in_first_five": 776,
+     "leaked": 0,
+     "ms": 26.7
+    },
+    {
+     "id": "Q80",
+     "wording": "plain",
+     "ranks": [
+      6,
+      1
+     ],
+     "found_in_400_words": 1,
+     "found_in_800_words": 2,
+     "words_in_first_five": 373,
+     "leaked": 0,
+     "ms": 26.8
+    }
+   ],
+   "passes_rule": false
+  }
+ }
+}

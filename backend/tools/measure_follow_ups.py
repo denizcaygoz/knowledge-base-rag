@@ -22,6 +22,7 @@ from app.embeddings import Embedder
 from app.followups import Turn, understand
 from app.index import read_checked_folder, write_index
 from app.llm import LanguageModel
+from app.reranking import Reranker, reranking_server
 from app.settings import get_settings
 from tools.measure_answers import load_models
 from tools.measure_search import MAY_READ, wanted_chunks
@@ -39,7 +40,15 @@ def main() -> None:
     settings, today = get_settings(), get_settings().reference_date
     cases = tomllib.loads((FOLDER / "cases.toml").read_text())["cases"]
     details = []
-    with httpx.Client() as client, temporary_schema(settings.database_conninfo) as conninfo:
+    file, url = settings.reranker_file, settings.reranker_url
+    with (
+        httpx.Client() as client,
+        temporary_schema(settings.database_conninfo) as conninfo,
+        reranking_server(file, url) as is_ready,
+    ):
+        if not is_ready:
+            raise SystemExit("The reranking model does not run")
+        reranker = Reranker(client, url, file.stem)
         embedder = Embedder(
             client, settings.ollama_url, settings.embedding_model, settings.embedding_on_cpu
         )
@@ -50,7 +59,7 @@ def main() -> None:
         access = {document["id"]: document["access"] for document, _ in contents}
 
         def find(question: str, role: Role):
-            return retrieve(conninfo, embedder, question, role, settings.top_k, today)
+            return retrieve(conninfo, embedder, question, role, settings.top_k, today, reranker)
 
         for case in cases:
             role = Role(case["role"])
@@ -85,10 +94,7 @@ def main() -> None:
                     "missing_in_answer": missing(case["must"], answer.text),
                     "seconds_to_complete": round(understood.seconds, 2),
                     "seconds_to_first_word": round(
-                        understood.seconds
-                        + found.embedding_seconds
-                        + found.search_seconds
-                        + answer.first_piece_seconds,
+                        understood.seconds + found.seconds + answer.first_piece_seconds,
                         2,
                     ),
                 }

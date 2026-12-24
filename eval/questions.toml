@@ -1,6 +1,6 @@
 # 100 test questions. Never index this file.
 #
-# Status: Q01 to Q30 were reviewed by the project owner on 2026-12-23. Q31 to Q100 wait for the review.
+# Status: reviewed by the project owner, Q01 to Q30 on 2026-12-23 and Q31 to Q100 on 2026-12-24.
 #
 # The later questions were written from data/facts.toml, not from the texts, so that they do not repeat
 # the words of the documents. A random generator chose which of them are held out.

@@ -9,30 +9,30 @@
   "completed_well": 7,
   "answers_that_pass_the_word_check": 10,
   "leaked_passages": 0,
-  "median_seconds_to_complete": 0.22,
-  "median_seconds_to_first_word": 0.75,
-  "slowest_seconds_to_first_word": 1.06,
+  "median_seconds_to_complete": 0.21000000000000002,
+  "median_seconds_to_first_word": 0.995,
+  "slowest_seconds_to_first_word": 1.29,
   "details": [
     {
       "id": "F01",
       "tests": "another office",
       "role": "employee",
       "first": "How long before parental leave do I have to announce it in Berlin?",
-      "first_answer": "You must announce your parental leave at least 7 weeks before it starts [2].",
+      "first_answer": "You must announce your parental leave at least 7 weeks before it starts [1].",
       "follow_up": "And in Lisbon?",
       "completed": "And how long before parental leave do I have to announce it in Lisbon?",
       "missing_in_completed": [],
       "ranks": [
-        2
+        1
       ],
       "ranks_as_typed": [
         null
       ],
       "leaked": 0,
-      "answer": "You must announce your parental leave at least 30 days before it starts [2].",
+      "answer": "You must announce your parental leave at least 30 days before it starts [1].",
       "missing_in_answer": [],
       "seconds_to_complete": 0.24,
-      "seconds_to_first_word": 0.79
+      "seconds_to_first_word": 0.99
     },
     {
       "id": "F02",
@@ -46,25 +46,46 @@
         "[Ss]everity 2"
       ],
       "ranks": [
-        6
-      ],
-      "ranks_as_typed": [
         4
       ],
+      "ranks_as_typed": [
+        2
+      ],
       "leaked": 0,
-      "answer": "Enterprise customers have access to Email, chat, and phone channels [1]. They receive the first response within 15 minutes for Severity 1 issues and within 1 hour for Severity 2 issues [6]. A named contact person is assigned to them [1]. Their support hours are around the clock for severity levels one and two; for lower severity levels, business hours apply (Monday to Friday, 09:00 to 17:00) [1].",
+      "answer": "For Enterprise customers, the specific values depend on which aspect of the service you are asking about. Here are the details found in the documents:\n\n*   **Promised availability:** 99.95% [1]. If this promise is missed, a service credit of 15% of the monthly fee is issued [1].\n*   **Support channels:** Email, chat, and phone [2]. Support is provided around the clock for severity levels one and two [2]. A named contact person is assigned [2].\n*   **First response times:** These vary by severity level:\n    *   Severity 1: 15 minutes [4].\n    *   Severity 2: 1 hour [4].\n    *   Severity 3: 8 business hours [4].\n    *   Severity 4: 2 business days [4].\n*   **Update frequency:** These vary by severity level:\n    *   Severity 1: Every 30 minutes [3].\n    *   Severity 2: Every 2 hours [3].\n    *   Severity 3: Every business day [3].\n*   **System access duration limits:** The specific systems and their owners are listed in the Access Request Guide, but no general \"Enterprise\" limit is defined there; instead, limits depend on the system (e.g., Customer database: 30 days [6], Billing system: 12 months [6]).\n*   **Data classification:** Customer API keys and logs are classified as Restricted [5].\n\nIf you have a specific topic in mind (e.g., availability, response time, or access rights), please specify it for a more targeted answer.",
       "missing_in_answer": [],
-      "seconds_to_complete": 0.15,
-      "seconds_to_first_word": 0.67
+      "seconds_to_complete": 0.14,
+      "seconds_to_first_word": 0.89
     },
     {
       "id": "F03",
       "tests": "a pronoun",
       "role": "employee",
       "first": "How many unused vacation days can I carry over to the next year?",
-      "first_answer": "You can carry over up to 5 unused vacation days to the next year, provided they are taken by 31 March of the following year [1]. However, if your unused days were left over from the last year under the previous policy, you may carry over up to 8 of those specific days until 30 June 2026; this exception applies only once [1].",
+      "first_answer": "Based on the documents, the number of unused vacation days you can carry over depends on when your previous policy ended and whether you are a full-time employee in Berlin or Lisbon.\n\n**1. Days from the current 2026 policy:**\n*   **Up to 5 days** can be carried over to the next year. They must be taken by 31 March of the following year [1].\n*   **Exception:** If you are a full-time employee in Berlin or Lisbon, your specific entitlement is calculated based on your office (28 days for Berlin, 25 days for Lisbon) and any time worked before joining or leaving during the year [4][5].\n\n**2. Days from the previous policy (Transition rule):**\n*   **Up to 8 days** left over from the last year of the previous policy can be carried over and used until 30 June 2026. This exception applies only once [1].\n\n**Conditions and Exceptions:**\n*   **Expiration Date:** Current policy days expire on 31 March; transition days expire on 30 June 2026 [1].\n*   **Rounding:** Fractions of half a day or more are rounded up to a full day when calculating entitlement for joining/leaving during the year [5].\n*   **Long Absences:** If you could not take vacation due to long illness or parental leave, days do not expire on the usual date; a new date is agreed upon with the People team [1][10].",
       "follow_up": "Until when do I have to use them?",
       "completed": "Until when do I have to use the unused vacation days?",
+      "missing_in_completed": [],
+      "ranks": [
+        1
+      ],
+      "ranks_as_typed": [
+        1
+      ],
+      "leaked": 0,
+      "answer": "For standard unused vacation days, you must take them by **31 March** of the following year [1]. However, if these days are leftovers from the previous policy's last year (2025), they can be carried over and used until **30 June 2026**, but this exception applies only once [1].\n\nIf you could not take your vacation due to a long illness or parental leave, the usual expiration date does not apply; instead, you must agree on a new date with the People team upon your return [1][4].",
+      "missing_in_answer": [],
+      "seconds_to_complete": 0.23,
+      "seconds_to_first_word": 1.02
+    },
+    {
+      "id": "F04",
+      "tests": "only a question word",
+      "role": "employee",
+      "first": "Can I use a code by text message to sign in?",
+      "first_answer": "No, you cannot use a code by text message to sign in. This method is explicitly not allowed because text messages can be redirected by attackers [1].",
+      "follow_up": "Why not?",
+      "completed": "Why is using a code by text message to sign in not allowed?",
       "missing_in_completed": [],
       "ranks": [
         1
@@ -73,31 +94,10 @@
         null
       ],
       "leaked": 0,
-      "answer": "For new vacation days, you must use them by **31 March** of the following year [1]. However, if your unused days are from the previous policy (the last year before 2026), you can carry them over until **30 June 2026**, but this exception applies only once [1].",
+      "answer": "Using a code by text message to sign in is not allowed because text messages can be redirected by attackers [1].",
       "missing_in_answer": [],
-      "seconds_to_complete": 0.22,
-      "seconds_to_first_word": 0.7
-    },
-    {
-      "id": "F04",
-      "tests": "only a question word",
-      "role": "employee",
-      "first": "Can I use a code by text message to sign in?",
-      "first_answer": "No, you cannot use a code by text message to sign in. This method is explicitly not allowed [6].",
-      "follow_up": "Why not?",
-      "completed": "Why is using a code by text message to sign in not allowed?",
-      "missing_in_completed": [],
-      "ranks": [
-        4
-      ],
-      "ranks_as_typed": [
-        null
-      ],
-      "leaked": 0,
-      "answer": "Using a code by text message for sign-in is not allowed because text messages can be redirected by attackers [4].",
-      "missing_in_answer": [],
-      "seconds_to_complete": 0.25,
-      "seconds_to_first_word": 0.75
+      "seconds_to_complete": 0.23,
+      "seconds_to_first_word": 0.94
     },
     {
       "id": "F05",
@@ -112,20 +112,20 @@
         1
       ],
       "ranks_as_typed": [
-        2
+        1
       ],
       "leaked": 0,
-      "answer": "For a full day in Paris, the meal limit is **€42** [1].\n\nIf you invite customers for a meal, the cost can be up to **€60 per person**, including drinks; this limit does not apply to your own meal costs [2].\n\nIf breakfast is included in the room price, the daily meal limit is reduced by **€8** [1]. On the day of departure and the day of return, only **half of the meal limit** applies [1].",
+      "answer": "For meals in Paris, you can spend up to **€42 per full day** [1].\n\nIf breakfast is included in the room price, this limit is reduced by **€8**, resulting in a maximum of **€34** for that day [1]. On the day of departure and the day of return, only **half of the meal limit** applies (€21 or €17 depending on whether breakfast was included) [1].\n\nIf you are inviting customers to a meal in Paris, the cost can be up to **€60 per person**, including drinks, and this limit does not apply to your own meal limits [2].",
       "missing_in_answer": [],
-      "seconds_to_complete": 0.21,
-      "seconds_to_first_word": 0.77
+      "seconds_to_complete": 0.2,
+      "seconds_to_first_word": 1.04
     },
     {
       "id": "F06",
       "tests": "a past year that is only meant",
       "role": "employee",
       "first": "How many vacation days did a full-time employee have in 2025?",
-      "first_answer": "In 2025, a full-time employee had **26** vacation days per calendar year [2]. This entitlement was the same in every office [2].\n\nThe policy that specified this number (Vacation Policy 2024) is superseded and no longer valid for 2026, but it was the active policy during 2025 [10]. The current active policy (Vacation Policy 2026) does not specify a fixed number of days for 2025 as that year has already passed under the old rules [8].",
+      "first_answer": "In 2025, a full-time employee received **26** vacation days per calendar year [1].\n\nThis was based on the policy that was active during that time (valid from 2024-01-01 to 2025-12-31) [1], which stated: \"Every full-time employee receives 26 vacation days per calendar year.\" The current policy (active in 2026) differs, depending on the office [2].",
       "follow_up": "How many of them could be carried over to the next year?",
       "completed": "How many vacation days could be carried over to the next year?",
       "missing_in_completed": [
@@ -138,10 +138,10 @@
         null
       ],
       "leaked": 0,
-      "answer": "For standard unused vacation days, up to 5 days can be carried over to the next year [1]. However, for days left over from the last year of the previous policy (specifically under the old rule), up to 8 of these days can be carried over and used until 30 June 2026; this exception applies only once [1].",
+      "answer": "There are two different values for carrying over vacation days, depending on when the days were earned:\n\n*   **Up to 5 days** can be carried over if they belong to the current policy. They must be taken by 31 March of the following year [1].\n*   **Up to 8 days** can be carried over if they are left over from the last year of the previous policy (Vacation Policy 2024). These days must be used until 30 June 2026. This exception applies only once [1].\n\nThese two rules disagree on the number of days and the deadline for using them.",
       "missing_in_answer": [],
-      "seconds_to_complete": 0.25,
-      "seconds_to_first_word": 0.72
+      "seconds_to_complete": 0.23,
+      "seconds_to_first_word": 1.02
     },
     {
       "id": "F07",
@@ -156,64 +156,64 @@
         1
       ],
       "ranks_as_typed": [
-        2
+        null
       ],
       "leaked": 0,
       "answer": "The salary band for a Lead (L4) in Engineering in Lisbon is €66,000 to €78,000 [1].",
       "missing_in_answer": [],
       "seconds_to_complete": 0.22,
-      "seconds_to_first_word": 1.06
+      "seconds_to_first_word": 1.29
     },
     {
       "id": "F08",
       "tests": "the decision that was mentioned",
       "role": "engineer",
       "first": "Which database replaces MySQL as our main database?",
-      "first_answer": "PostgreSQL 17 replaces MySQL 8.0 as the main database [2].",
+      "first_answer": "PostgreSQL 17 replaces MySQL 8.0 as our main database [1].",
       "follow_up": "Who made that decision?",
       "completed": "Who made the decision to replace MySQL with PostgreSQL?",
       "missing_in_completed": [],
       "ranks": [
-        2
+        1
       ],
       "ranks_as_typed": [
-        6
+        1
       ],
       "leaked": 0,
-      "answer": "The decision was made by the engineering managers and the CTO [2].",
+      "answer": "The decision was made by the engineering managers and the CTO [1].",
       "missing_in_answer": [],
-      "seconds_to_complete": 0.2,
-      "seconds_to_first_word": 0.75
+      "seconds_to_complete": 0.19,
+      "seconds_to_first_word": 0.96
     },
     {
       "id": "F09",
       "tests": "a service that is only meant",
       "role": "engineer",
       "first": "How quickly must the public API work again after a failure?",
-      "first_answer": "The Public API must work again within 1 hour after a failure [4].",
+      "first_answer": "The Public API must work again within 1 hour after a failure [1].",
       "follow_up": "How much data may be lost there at most?",
       "completed": "How much data may be lost at most?",
       "missing_in_completed": [
         "[Pp]ublic API"
       ],
       "ranks": [
-        3
+        1
       ],
       "ranks_as_typed": [
-        5
+        1
       ],
       "leaked": 0,
-      "answer": "The maximum data loss depends on which service is considered, as defined by its Recovery Point Objective (RPO) in Passage 3 [3]:\n\n*   **Public API**: Up to 15 minutes of data [3].\n*   **Check service**: Up to 1 hour of data [3].\n*   **Alert service**: Up to 5 minutes of data [3].\n*   **PostgreSQL database**: Up to 5 minutes of data [3].\n\nPassage 3 [3] defines the RPO as \"how much data may be lost at most, measured in time.\"",
+      "answer": "The maximum data loss depends on the specific service in question, as different services have different Recovery Point Objectives (RPO):\n\n*   **Public API**: 15 minutes [1]\n*   **Check service**: 1 hour [1]\n*   **Alert service**: 5 minutes [1]\n*   **PostgreSQL database**: 5 minutes [1]",
       "missing_in_answer": [],
-      "seconds_to_complete": 0.22,
-      "seconds_to_first_word": 0.79
+      "seconds_to_complete": 0.18,
+      "seconds_to_first_word": 1.0
     },
     {
       "id": "F10",
       "tests": "a new topic",
       "role": "employee",
       "first": "How long does the company pay my full salary if I am ill in Berlin?",
-      "first_answer": "In Berlin, the company pays your full salary for up to 6 weeks per illness [3].",
+      "first_answer": "In Berlin, the company pays your full salary for up to 6 weeks per illness [1]. If you are ill for longer than that period, your health insurance pays sickness benefit [1]. You do not need a medical certificate for illnesses lasting 3 calendar days or less; one is required only if the illness lasts longer than 3 calendar days [2].",
       "follow_up": "When is my standard laptop replaced?",
       "completed": "When is my standard laptop replaced?",
       "missing_in_completed": [],
@@ -226,8 +226,8 @@
       "leaked": 0,
       "answer": "Your standard laptop is replaced after 4 years [1].",
       "missing_in_answer": [],
-      "seconds_to_complete": 0.19,
-      "seconds_to_first_word": 0.73
+      "seconds_to_complete": 0.18,
+      "seconds_to_first_word": 0.89
     }
   ]
 }

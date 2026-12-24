@@ -107,8 +107,19 @@ test('shows how an answer was found', async () => {
   const text = screen.getByRole('complementary').textContent
   expect(text).toContain('valid between 1 January 2025 and 31 December 2025')
   expect(text).toContain('0.78')
+  expect(text).toContain('Place 4 in the search')
+  expect(text).not.toContain('Place 2 in the search')
+  expect(text).toContain('0.2 s with test-reranker')
   expect(text).toContain('50 tokens written, 50 per second')
   expect(text).toContain('sources that do not exist (9)')
+})
+
+test('the inspector says so when nothing changed the order of the search', async () => {
+  server.trace.reranker_model = null
+  render(<App />)
+  await askQuestion('How many days?')
+  fireEvent.click(await screen.findByRole('button', { name: 'How this answer was found' }))
+  expect(await screen.findByText(/in the order of the search/)).toBeTruthy()
 })
 
 test('lists the documents of the role and opens one without a marking', async () => {

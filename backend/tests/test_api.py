@@ -29,12 +29,20 @@ class Ollama:
         self.conversations = []
         self.loaded = []
         self.breaks_off = False
+        self.reranks = False  # whether the model server for reranking runs next to Ollama
+        self.reranked = []
         self.is_running = True
 
     def handle(self, request):
         if not self.is_running:
             raise httpx.ConnectError("connection refused", request=request)
         body = json.loads(request.content)
+        if request.url.path == "/v1/rerank":
+            if not self.reranks:
+                raise httpx.ConnectError("connection refused", request=request)
+            self.reranked.append(body["documents"])
+            scores = [{"index": n, "relevance_score": n} for n in range(len(body["documents"]))]
+            return httpx.Response(200, json={"results": scores})
         if request.url.path == "/api/embed":
             return httpx.Response(200, json={"embeddings": [[1.0, 0.0] for _ in body["input"]]})
         if request.url.path == "/api/generate":
@@ -203,7 +211,8 @@ def test_the_trace_lists_the_passages_without_their_text(api, database):
     assert [p["document_id"] for p in passages] == ["PAY", "EAT"]
     assert "76,000" not in json.dumps(passages)
     assert tokens == 90
-    assert set(seconds) == {"completing", "embedding", "search", "first_piece", "answer"}
+    names = {"completing", "embedding", "search", "reranking", "first_piece", "answer"}
+    assert set(seconds) == names
 
 
 def restrict(database, document_id):
@@ -248,6 +257,38 @@ def test_the_inspector_shows_the_passages_and_the_filter(api):
     ]
     assert trace["passages"][0]["content"] == "The salary is 76,000."
     assert trace["index_is_newer"] is False
+
+
+def test_the_reranking_model_sees_only_what_the_role_may_read(api, ollama):
+    ollama.reranks = True
+    for role, readable in [
+        ("employee", {"EAT"}),
+        ("hr", {"PAY", "EAT"}),
+        ("engineer", {"OPS", "EAT"}),
+    ]:
+        ollama.reranked.clear()
+        api.post("/api/session", json={"role": role})
+        ask(api, "Show me salaries and servers.")
+        [texts] = ollama.reranked
+        assert {text.split()[0] for text in texts} == readable
+
+
+def test_the_inspector_shows_who_ordered_the_passages(api, ollama):
+    api.post("/api/session", json={"role": "hr"})
+    trace = api.get(f"/api/traces/{ask(api)[-1]['message_id']}").json()
+    assert trace["reranker_model"] is None
+    assert [(p["document_id"], p["found_at"]) for p in trace["passages"]] == [
+        ("PAY", None),
+        ("EAT", None),
+    ]
+
+    ollama.reranks = True  # the fake model prefers the last passage
+    trace = api.get(f"/api/traces/{ask(api, 'And lunch?')[-1]['message_id']}").json()
+    assert trace["reranker_model"] == "bge-reranker-v2-m3-Q8_0"
+    assert [(p["document_id"], p["found_at"]) for p in trace["passages"]] == [
+        ("EAT", 2),
+        ("PAY", 1),
+    ]
 
 
 def test_a_document_that_becomes_restricted_disappears_from_the_history(api, database):

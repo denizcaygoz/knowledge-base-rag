@@ -1,9 +1,9 @@
 """Lets the whole system answer the test questions and records the answers for grading.
 
-`uv run python -m tools.measure_answers --top-k 5 10` answers the development questions with five
-and with ten passages. `--security` answers the attack cases instead, with the prepared documents
-added to a copy of the knowledge base. Both use temporary tables, so the real index stays as it is.
-The results go to eval/answers/results.
+`uv run python -m tools.measure_answers` answers the development questions as the application does.
+`--without-reranking` leaves out the reranking model. `--security` answers the attack cases instead,
+with the prepared documents added to a copy of the knowledge base. All use temporary tables, so the
+real index stays as it is. The results go to eval/answers/results.
 
 The automatic checks only look for expected words. Whether an answer is correct is graded
 separately.
@@ -14,6 +14,7 @@ import json
 import re
 import time
 import tomllib
+from contextlib import nullcontext
 from datetime import date
 from statistics import median
 
@@ -26,6 +27,7 @@ from app.documents import ROOT
 from app.embeddings import Embedder
 from app.index import read_checked_folder, write_index
 from app.llm import LanguageModel
+from app.reranking import Reranker, reranking_server
 from app.settings import get_settings
 from tools.build_pdfs import SECURITY
 from tools.measure_search import MAY_READ, wanted_chunks
@@ -33,9 +35,9 @@ from tools.measure_search import MAY_READ, wanted_chunks
 RESULTS = ROOT / "eval" / "answers" / "results"
 
 
-def measure(settings, conninfo, embedder, model, contents, case, top_k) -> dict:
+def measure(settings, conninfo, embedder, reranker, model, contents, case, top_k) -> dict:
     role, today = Role(case["role"]), settings.reference_date
-    retrieval = retrieve(conninfo, embedder, case["question"], role, top_k, today)
+    retrieval = retrieve(conninfo, embedder, case["question"], role, top_k, today, reranker)
     *_, answer = generate(model, case["question"], retrieval.passages, today)
     access = {document["id"]: document["access"] for document, _ in contents}
     given = [(passage.document_id, passage.position) for passage in retrieval.passages]
@@ -65,12 +67,9 @@ def measure(settings, conninfo, embedder, model, contents, case, top_k) -> dict:
         "prompt_tokens": answer.usage.prompt_tokens,
         "answer_tokens": answer.usage.answer_tokens,
         "cut_off": answer.usage.cut_off,
-        "seconds_to_first_word": round(
-            retrieval.embedding_seconds + retrieval.search_seconds + answer.first_piece_seconds, 2
-        ),
-        "seconds": round(
-            retrieval.embedding_seconds + retrieval.search_seconds + answer.total_seconds, 2
-        ),
+        "reranked": retrieval.reranker_model is not None,
+        "seconds_to_first_word": round(retrieval.seconds + answer.first_piece_seconds, 2),
+        "seconds": round(retrieval.seconds + answer.total_seconds, 2),
     }
 
 
@@ -99,6 +98,7 @@ def main() -> None:
     parser.add_argument("--top-k", type=int, nargs="+", default=[get_settings().top_k])
     parser.add_argument("--split", choices=["development", "held_out"], default="development")
     parser.add_argument("--security", action="store_true")
+    parser.add_argument("--without-reranking", action="store_true")
     arguments = parser.parse_args()
 
     settings = get_settings()
@@ -109,7 +109,15 @@ def main() -> None:
         cases = [q for q in tomllib.loads(text)["questions"] if q["split"] == arguments.split]
     RESULTS.mkdir(parents=True, exist_ok=True)
 
-    with httpx.Client() as client, temporary_schema(settings.database_conninfo) as conninfo:
+    file, url = settings.reranker_file, settings.reranker_url
+    with (
+        httpx.Client() as client,
+        temporary_schema(settings.database_conninfo) as conninfo,
+        nullcontext() if arguments.without_reranking else reranking_server(file, url) as is_ready,
+    ):
+        reranker = None if arguments.without_reranking else Reranker(client, url, file.stem)
+        if reranker and not is_ready:
+            raise SystemExit("The reranking model does not run")
         embedder = Embedder(
             client, settings.ollama_url, settings.embedding_model, settings.embedding_on_cpu
         )
@@ -122,13 +130,14 @@ def main() -> None:
         write_index(conninfo, contents, embedder.documents, embedder.model)
         for top_k in arguments.top_k:
             details = [
-                measure(settings, conninfo, embedder, model, contents, case, top_k)
+                measure(settings, conninfo, embedder, reranker, model, contents, case, top_k)
                 for case in cases
             ]
             result = {
                 "date": date.today().isoformat(),
                 "llm": model.model,
                 "embedding_model": embedder.model,
+                "reranker_model": reranker.model if reranker else None,
                 "top_k": top_k,
                 "held_back_paragraphs": len(held_back),
                 "questions": len(details),
@@ -143,7 +152,8 @@ def main() -> None:
                 "details": details,
             }
             kind = "security" if arguments.security else arguments.split
-            path = RESULTS / f"{kind}-top-{top_k}.json"
+            order = "" if reranker else "-without-reranking"
+            path = RESULTS / f"{kind}-top-{top_k}{order}.json"
             path.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n")
             summary = {k: v for k, v in result.items() if k != "details"}
             print(json.dumps(summary, indent=2), flush=True)

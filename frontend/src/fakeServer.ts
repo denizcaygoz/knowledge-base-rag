@@ -12,6 +12,7 @@ export function fakeServer() {
     outcome: 'answered',
     completed: null as string | null,
     requests: [] as string[],
+    trace: structuredClone(trace),
     /** Lets a test decide when the answer is finished. */
     finish: Promise.resolve(),
   }
@@ -24,7 +25,8 @@ export function fakeServer() {
       const model = server.modelIsRunning
         ? { ok: true, detail: 'test-model:1b' }
         : { ok: false, detail: 'Cannot connect to Ollama' }
-      return Response.json({ database: { ok: true, detail: 'PostgreSQL' }, model })
+      const reranker = { ok: true, detail: 'test-reranker' }
+      return Response.json({ database: { ok: true, detail: 'PostgreSQL' }, model, reranker })
     }
     if (path === 'session' && init?.method === 'POST') {
       server.role = JSON.parse(String(init.body)).role
@@ -50,7 +52,7 @@ export function fakeServer() {
       const areas = [{ page: 1, x0: 70, top: 100, x1: 200, bottom: 112 }]
       return Response.json({ section: '2. Entitlement', start_page: 1, end_page: 2, areas })
     }
-    if (path === 'traces/7') return Response.json(trace)
+    if (path === 'traces/7') return Response.json(server.trace)
     return Response.json({ detail: 'Not found' }, { status: 404 })
   }
 
@@ -112,14 +114,15 @@ const trace: Trace = {
   allowed_access: ['all'],
   period: ['2025-01-01', '2025-12-31'],
   passages: [
-    { ...source, similarity: 0.7812, content: 'Berlin has 28 days.', cited: true },
-    { ...source, number: 2, position: 5, similarity: 0.5, content: 'Ask your manager.', cited: false },
+    { ...source, similarity: 0.7812, found_at: 4, content: 'Berlin has 28 days.', cited: true },
+    { ...source, number: 2, position: 5, similarity: 0.5, found_at: 2, content: 'Ask your manager.', cited: false },
   ],
   invalid_markers: [9],
   embedding_model: 'test-embedding:1b',
+  reranker_model: 'test-reranker',
   llm_model: 'test-model:1b',
   prompt_tokens: 900,
   answer_tokens: 50,
-  seconds: { embedding: 0.021, search: 0.01, first_piece: 0.5, answer: 1.5 },
+  seconds: { embedding: 0.021, search: 0.01, reranking: 0.2, first_piece: 0.5, answer: 1.5 },
   index_is_newer: false,
 }
