@@ -10,7 +10,7 @@ Read these files in order before doing any work:
 ## Language
 
 - Write code, identifiers, commit messages, documentation and UI text in English.
-- `README.de.md` is the German version of `README.md`. Change both together.
+- `README.md` holds an English and a German version. Change both together.
 - The PDFs and the questions the system answers are English only.
 
 ## Phase workflow
