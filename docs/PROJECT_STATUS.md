@@ -6,13 +6,14 @@ Last updated: 2026-12-24
 
 | Item | Status |
 |---|---|
-| Current phase | Phase 7: Interface |
+| Current phase | Phase 8: Experiments, planning |
 | Phase 1 | Approved on 2026-12-20 |
 | Phase 2 | Approved on 2026-12-23 |
 | Phase 3 | Approved on 2026-12-23 |
 | Phase 4 | Approved on 2026-12-23 |
 | Phase 5 | Approved on 2026-12-23 |
 | Phase 6 | Approved on 2026-12-23, with two targets missed |
+| Phase 7 | Approved on 2026-12-24 |
 | Code | Health check, indexing, search with role filter, filter for old documents, answers with citations, follow-up questions, API, chat page with PDF viewer and Retrieval Inspector, measurements, tests, CI |
 | Documents | 28 PDFs with metadata, 3 separate PDFs for the security test |
 | Test questions | 30 questions and 4 security cases, reviewed by the project owner on 2026-12-23 |
@@ -66,7 +67,7 @@ internal company PDFs, shows the exact source page, and respects the user's role
 | 4 | PDF generation and the first 30 test questions | Done |
 | 5 | PDF processing, chunking, embeddings, role-filtered search, retrieval measurement | Done |
 | 6 | RAG answers, page citations, first end-to-end measurement | Done |
-| 7 | Interface: chat, PDF viewer, role switcher, Retrieval Inspector | In progress |
+| 7 | Interface: chat, PDF viewer, role switcher, Retrieval Inspector | Done |
 | 8 | Experiments: chunk size, hybrid search, reranking | Not started |
 | 9 | README and demo video | Not started |
 
@@ -120,6 +121,7 @@ The test set grows from 30 towards 100 questions. There is no deadline.
 | 2026-12-24 | Look of the chat page approved |
 | 2026-12-24 | The local model completes follow-up questions before the search, see `docs/decisions/0009-complete-follow-up-questions.md` |
 | 2026-12-24 | The embedding model runs with a context of 2,048 tokens, so that both models fit on the graphics card |
+| 2026-12-24 | Phase 7 approved; Phase 8 planning started |
 
 ## Technology stack
 
@@ -191,5 +193,5 @@ The estimate assumes 0.373 €/kWh, 75 W idle and 220 W extra while the model ru
 
 ## Next step
 
-The interface is complete and waits for approval. After that, the experiments are planned: chunk size, hybrid
-search and reranking.
+The plan for the experiments waits for approval: more test questions first, then chunk size, hybrid search and
+reranking.
