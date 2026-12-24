@@ -41,7 +41,9 @@ question -> search with role filter -> 30 passages -> reranking model -> best 10
 | With bge-reranker-v2-m3 | 71 of 74 | 72 of 74 | 53 of 70 |
 | With Qwen3-Reranker 0.6B | 68 of 74 | 71 of 74 | not graded |
 
-All results, the failed cases and the final measurement are in `eval/experiments/README.md`.
+In the final measurement with the 30 held-out questions, both orders found 27 of 28 passages among the first five. The
+gain does not show there, because the search alone was already that good. All results and the failed cases are in
+`eval/experiments/README.md`.
 
 ## Alternatives
 

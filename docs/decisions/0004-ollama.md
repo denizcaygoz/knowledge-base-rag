@@ -43,7 +43,8 @@ The three LLMs and Qwen3-Embedding are published under Apache 2.0.
   that way and set `OLLAMA_NO_CLOUD=1`, so no request can reach a cloud model.
 - With less than 24 GB of video memory, the [default context is 4K tokens](https://docs.ollama.com/context-length).
   We set the context explicitly and start with 8K.
-- We found no reranking endpoint. If Phase 8 needs a reranker, it runs in a separate library.
+- Ollama has no reranking endpoint. The reranking model runs in the `llama-server` that Ollama brings along, see
+  [0010](0010-rerank-the-passages.md).
 - Ollama keeps a loaded model on its device. After switching the embedding model between the graphics
   card and the processor, the change counts only when the model has been unloaded.
 - Ollama keeps processed prompts in main memory, up to 8 GB by default. On our computer with 15 GiB this

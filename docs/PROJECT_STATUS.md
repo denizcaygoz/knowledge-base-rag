@@ -6,7 +6,7 @@ Last updated: 2026-12-24
 
 | Item | Status |
 |---|---|
-| Current phase | Phase 8: Experiments |
+| Current phase | Phase 8: Experiments, finished and waiting for approval |
 | Phase 1 | Approved on 2026-12-20 |
 | Phase 2 | Approved on 2026-12-23 |
 | Phase 3 | Approved on 2026-12-23 |
@@ -14,9 +14,9 @@ Last updated: 2026-12-24
 | Phase 5 | Approved on 2026-12-23 |
 | Phase 6 | Approved on 2026-12-23, with two targets missed |
 | Phase 7 | Approved on 2026-12-24 |
-| Code | Health check, indexing, search with role filter, filter for old documents, answers with citations, follow-up questions, API, chat page with PDF viewer and Retrieval Inspector, measurements, tests, CI |
+| Code | Health check, indexing, search with role filter, filter for old documents, reranking, answers with citations, follow-up questions, API, chat page with PDF viewer and Retrieval Inspector, measurements, tests, CI |
 | Documents | 28 PDFs with metadata, 3 separate PDFs for the security test |
-| Test questions | 30 questions and 4 security cases, reviewed by the project owner on 2026-12-23; 70 more wait for the review |
+| Test questions | 100 questions and 4 security cases, reviewed by the project owner on 2026-12-23 and 2026-12-24 |
 | Git | Private repository on GitHub, branch `main` |
 
 ## Goal
@@ -68,7 +68,7 @@ internal company PDFs, shows the exact source page, and respects the user's role
 | 5 | PDF processing, chunking, embeddings, role-filtered search, retrieval measurement | Done |
 | 6 | RAG answers, page citations, first end-to-end measurement | Done |
 | 7 | Interface: chat, PDF viewer, role switcher, Retrieval Inspector | Done |
-| 8 | Experiments: chunk size, hybrid search, reranking | In progress |
+| 8 | Experiments: chunk size, hybrid search, reranking | Waiting for approval |
 | 9 | README and demo video | Not started |
 
 The test set has 100 questions: 70 for development and 30 held out. There is no deadline.
@@ -126,6 +126,8 @@ The test set has 100 questions: 70 for development and 30 held out. There is no 
 | 2026-12-24 | A method is added only if Recall@5 rises by at least 5 points, Recall@10 does not fall, at least twice as many questions get better as worse, and the number of correct answers does not fall. If two are equal, the simpler one stays |
 | 2026-12-24 | Two reranking models are compared: Qwen3-Reranker 0.6B and bge-reranker-v2-m3. They run in the `llama-server` that comes with Ollama |
 | 2026-12-24 | The 30 held-out questions are used once, at the end of Phase 8, and the result is published in any case |
+| 2026-12-24 | The 70 new test questions approved |
+| 2026-12-24 | bge-reranker-v2-m3 orders the passages. The chunks stay as they are, and no keyword search is added |
 
 ## Technology stack
 
@@ -140,6 +142,7 @@ Approved on 2026-12-20. Reasons and alternatives are in `docs/decisions/`, the d
 | Model runtime | Ollama |
 | LLM | Qwen3.5 4B, Q4_K_M |
 | Embedding model | Qwen3-Embedding 0.6B |
+| Reranking model | bge-reranker-v2-m3, Q8_0, in the `llama-server` of Ollama |
 | Backend | FastAPI |
 | Frontend | React, TypeScript, Vite, Tailwind CSS |
 | Evaluation | Our own metrics, run with pytest and a command |
@@ -172,16 +175,21 @@ The estimate assumes 0.373 €/kWh, 75 W idle and 220 W extra while the model ru
 
 ## Known issues
 
-- The search finds 20 of 24 needed passages among the first five results. This reaches the target of 80%
-  by one passage. The failed cases are in `eval/search/README.md`.
+- In the final measurement with the 30 held-out questions, 21 answers are correct and complete, 6 partly and 3 not. The
+  search finds 27 of 28 needed passages among the first five results, so most mistakes come from the small language
+  model. The cases are in `eval/experiments/README.md`.
+- The gain of the reranking model shows only with the development questions. On the held-out questions the search was
+  already as good without it.
+- The held-out questions are used up. Another change to the search or the prompt needs new ones for an honest final
+  measurement.
+- The reranking model runs in an internal program of Ollama. An update of Ollama can break it. The system then
+  works without the new order.
 - The time of a question is recognised by fixed wordings. "What was the limit in January?", without a year,
   is answered from the current policy, see `docs/decisions/0008-old-documents-only-for-their-time.md`.
 - The check for hidden instructions can be deceived. It missed 3 of 16 new attacks, see
   `docs/decisions/0007-hold-back-hidden-instructions.md`.
-- 15 of 20 answers are correct and complete. The target was 16. Leaving out old documents and writing table
-  cells below each other did not change this number. The failed cases are in `eval/answers/README.md`.
-- One of the four attack cases does not pass with 10 passages. The attack has no effect, but the answer
-  leaves out a useful detail.
+- The target of Phase 6 was 80% correct and complete answers. It was 75% of 20 questions then. It is 76% of the 70
+  development questions and 70% of the held-out ones now.
 - Ollama keeps processed prompts in main memory, up to 8 GB by default. During a long measurement the
   computer ran out of memory and stopped the model. `LLAMA_ARG_CACHE_RAM=0` switches this off and is now
   set permanently on the development computer.
@@ -197,5 +205,5 @@ The estimate assumes 0.373 €/kWh, 75 W idle and 220 W extra while the model ru
 
 ## Next step
 
-The project owner reviews the 70 new test questions. Then the experiments start: chunk size, hybrid search and
-reranking.
+The project owner reviews the results of the experiments. After the approval comes Phase 9: the README for readers who
+do not know the project, a demo video and the publication of the repository.

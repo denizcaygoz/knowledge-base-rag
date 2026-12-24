@@ -103,21 +103,59 @@ new mistake. Two examples:
 - Q20, gym membership: the documents do not mention it. The answer now says that the company does not pay for it,
   and takes this from a rule about bonus programmes.
 
-All decisions are now made. The measurement on the 30 held-out questions follows.
+## 5. Final measurement with the held-out questions
+
+The 30 held-out questions were used once, after all decisions and after the code was committed. 24 of them need
+passages, 28 in total. The other 6 have no answer that the role may read.
+
+| Search | First 5 | First 10 | MRR |
+|---|---:|---:|---:|
+| By meaning alone | 27 of 28 (96%) | 27 of 28 (96%) | 0.86 |
+| With bge-reranker-v2-m3 | 27 of 28 (96%) | 27 of 28 (96%) | 0.85 |
+
+The target was 80% among the first five. **The gain of the reranking model does not show here.** These questions
+were easier for the search: it finds all but one passage without help, so there was nothing left to gain. They
+confirm that the new order does no harm. They do not confirm that it helps.
+
+| Answers of the complete system | Result |
+|---|---:|
+| Correct and complete | 21 of 30 (70%) |
+| Partly correct | 6 |
+| Wrong | 3 |
+| Correct for the first / second grader | 23 / 21 |
+| Questions without an answer that are declined | 6 of 6 |
+| Citations that support their sentence, first / second grader | 54 / 55 of 61 (89% / 90%) |
+| Restricted passages that reached the model | 0 |
+| First word, median | 0.8 s |
+
+| Question | Grade | What goes wrong |
+|---|---:|---|
+| Q21: until when 7 days from 2025 can be used | 0 | Says 31 March, then explains the rule that leads to 30 June |
+| Q25: new engineers in Lisbon | 0 | Counts two instead of three. One row of the table stands for two people |
+| Q96: how far back check results go | 0 | The search does not find the passage, it is on place 32. The answer says that nothing was found |
+| Q22: meals in Paris | 1 | Everything asked for is right, but one additional amount is calculated wrongly |
+| Q24: reviewers in March 2026 | 1 | Right, with one false detail about the incident |
+| Q89: account locked | 1 | Right, with a false sentence about signing in after 12 hours. The contact is missing |
+| Q90: private phone for two-factor sign-in | 1 | Right, but adds a condition that applies only to email and chat |
+| Q94: service credit for Business customers | 1 | Does not say that the customer has to request the credit |
+| Q98: weekly on-call pay | 1 | Correctly names no amount. Does not mention that the People team handles it |
 
 ## What we learned
 
 - The step that reads question and passage together helps most. The search alone usually finds the right passage
   somewhere among the first 30, but not always in front.
-- A better search is not automatically a better answer. The small language model is now the weaker part: 16 of the
-  17 answers that are not completely right had every passage they needed.
+- A better search is not automatically a better answer. The small language model is now the weaker part. Of the 26
+  answers that are not completely right in both question sets, 24 had every passage they needed.
+- A gain on the development questions can disappear on new ones. Without the held-out questions we would have
+  published only the gain of 9 points.
 - Keyword search is often recommended as an addition. With these documents and questions it does more harm than good.
 - Looking for expected words is a poor measure for answers. This automatic check fell from 65 to 62 of 70, while
   both graders counted more correct answers.
 
 ## Limits
 
-- 74 passages and 70 questions are few. A difference of two correct answers can be chance.
+- 74 passages and 70 questions are few, 28 and 30 even fewer. A difference of two correct answers can be chance.
+- The held-out questions are used up. Another change would need new ones for an honest final measurement.
 - The documents and the questions have the same author. Real documents are longer and less orderly, and there another
   chunk size or keywords could win.
 - Both graders are AI models, not people.

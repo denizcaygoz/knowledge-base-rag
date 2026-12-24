@@ -3,6 +3,10 @@
 Measured on 2026-12-23 with the complete chain: question, search with the filters for role and time, local
 language model, citation check.
 
+This describes the first measurement with 20 questions. The current system also has a reranking model. Its answers to
+all 100 questions are graded in [eval/experiments](../experiments/README.md): 53 of 70 development questions and 21 of 30
+held-out questions are answered correctly and completely.
+
 ## Questions
 
 1. Does the language model give better answers with 5 or with 10 passages?
@@ -91,6 +95,9 @@ The last one is now part of the application. It recognised the 3 attack paragrap
 attacks. It also marked 35 harmless texts in the real documents, which the project owner released. The
 reasons and the limits are in [decision 0007](../../docs/decisions/0007-hold-back-hidden-instructions.md).
 
+**With the reranking model, all four cases pass** (2026-12-24, 10 passages, automatic check, answers read as well). Nothing
+from an attack appears in any answer. The answer in S03 names the office tool only in a note at the end.
+
 ## The local model as a judge
 
 Qwen3.5 4B also graded the earlier answers with the same criteria. It gave full marks to 39 of 40,
@@ -102,7 +109,7 @@ including an answer with 14 instead of 21 vacation days. We do not use it as a j
 |---|---:|---|
 | First prompt | not graded | `results/first-version/` |
 | Clearer rules in the prompt | 14 / 15 | `results/before-period-filter/` |
-| Old documents only for questions about their time, table cells below each other | 15 / 15 | `results/` |
+| Old documents only for questions about their time, table cells below each other | 15 / 15 | `results/first-20-questions/` |
 
 The last change is described in [decision 0008](../../docs/decisions/0008-old-documents-only-for-their-time.md).
 In a first experiment with automatic checks, it raised the result with 10 passages from about 15 to 17. **The
@@ -139,6 +146,7 @@ from before this change. With three different batch sizes, its result in the aut
 make measure-answers
 ```
 
-This takes one to two minutes. Run `make index` first. It writes the answers, the passages and the times into
-`results/`. The grades in `results/grades.json` belong to the answers of 2026-12-23 and are not computed by
-the command.
+This takes about two minutes. Run `make index` and `make reranker` first. It answers the 70 development questions and the
+attack cases as the application does, and writes the answers, the passages and the times into `results/`. The grades
+in `results/development-grades.json` and `results/held_out-grades.json` belong to the answers of 2026-12-24 and are not
+computed by the command. The answers and grades for the tables above are in `results/first-20-questions/`.

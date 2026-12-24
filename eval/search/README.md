@@ -2,6 +2,9 @@
 
 Measured on 2026-12-23. The search returns passages. No language model writes an answer yet.
 
+This is how the embedding model was chosen, with the first 20 questions. Newer results with 70 and with the 30 held-out
+questions are in [eval/experiments](../experiments/README.md).
+
 ## Question
 
 Which embedding model finds the passages that a question needs, and should it run on the graphics card
@@ -121,4 +124,5 @@ this in `backend/`:
 uv run python -m tools.measure_search qwen3-embedding:0.6b nomic-embed-text:v1.5
 ```
 
-The place of every passage and the first five results of every question are in `results/`.
+The command uses the development questions, which are 70 by now, and writes to `results/`. The place of every passage
+and the first five results for the tables above are in `results/first-20-questions/`.

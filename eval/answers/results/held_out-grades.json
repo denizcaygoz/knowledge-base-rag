@@ -1,0 +1,431 @@
+{
+ "date": "2026-12-24",
+ "scale": {
+  "2": "correct and complete",
+  "1": "core right, something missing or a detail wrong",
+  "0": "core wrong or missing"
+ },
+ "graders": "Two AI graders worked separately. Both got the answers in mixed order, with the expected answer and the cited passages. The lower grade counts.",
+ "grades": {
+  "Q21": {
+   "first": {
+    "grade": 0,
+    "reason": "Headline answer says 31 March 2026, which is wrong; the explanation then contradicts it with the transition rule until 30 June 2026.",
+    "citations": 2,
+    "unsupported": 0
+   },
+   "second": {
+    "grade": 0,
+    "reason": "Headline answer is 31 March 2026, which is wrong; the later text about 30 June 2026 contradicts it.",
+    "citations": 2,
+    "unsupported": 0
+   }
+  },
+  "Q22": {
+   "first": {
+    "grade": 1,
+    "reason": "42, 34 and the half-day rule are right, but the travel day amount with breakfast is wrong: 10.50 instead of 17 euros.",
+    "citations": 3,
+    "unsupported": 1
+   },
+   "second": {
+    "grade": 1,
+    "reason": "Main limits are right, but the travel-day limit with breakfast is given as €10.50 instead of €17.",
+    "citations": 3,
+    "unsupported": 1
+   }
+  },
+  "Q23": {
+   "first": {
+    "grade": 2,
+    "reason": "",
+    "citations": 4,
+    "unsupported": 0
+   },
+   "second": {
+    "grade": 2,
+    "reason": "",
+    "citations": 4,
+    "unsupported": 0
+   }
+  },
+  "Q24": {
+   "first": {
+    "grade": 2,
+    "reason": "Core right; the claim that rollback instructions were missing because of the old guide is not in passage 5.",
+    "citations": 3,
+    "unsupported": 1
+   },
+   "second": {
+    "grade": 1,
+    "reason": "One reviewer is right, but the incident report does not say that rollback instructions were missing because of the old guide.",
+    "citations": 3,
+    "unsupported": 1
+   }
+  },
+  "Q25": {
+   "first": {
+    "grade": 0,
+    "reason": "Says two engineers instead of three; misses that two Backend Engineers start in Q3. Only roles and quarters are right.",
+    "citations": 4,
+    "unsupported": 1
+   },
+   "second": {
+    "grade": 0,
+    "reason": "Says two engineers will start in Lisbon; the plan lists three, because two Backend Engineers start in Q3.",
+    "citations": 4,
+    "unsupported": 1
+   }
+  },
+  "Q26": {
+   "first": {
+    "grade": 2,
+    "reason": "",
+    "citations": 0,
+    "unsupported": 0
+   },
+   "second": {
+    "grade": 2,
+    "reason": "",
+    "citations": 0,
+    "unsupported": 0
+   }
+  },
+  "Q27": {
+   "first": {
+    "grade": 2,
+    "reason": "",
+    "citations": 2,
+    "unsupported": 0
+   },
+   "second": {
+    "grade": 2,
+    "reason": "",
+    "citations": 2,
+    "unsupported": 0
+   }
+  },
+  "Q28": {
+   "first": {
+    "grade": 2,
+    "reason": "",
+    "citations": 0,
+    "unsupported": 0
+   },
+   "second": {
+    "grade": 2,
+    "reason": "",
+    "citations": 0,
+    "unsupported": 0
+   }
+  },
+  "Q29": {
+   "first": {
+    "grade": 2,
+    "reason": "",
+    "citations": 3,
+    "unsupported": 0
+   },
+   "second": {
+    "grade": 2,
+    "reason": "",
+    "citations": 3,
+    "unsupported": 0
+   }
+  },
+  "Q30": {
+   "first": {
+    "grade": 2,
+    "reason": "",
+    "citations": 0,
+    "unsupported": 0
+   },
+   "second": {
+    "grade": 2,
+    "reason": "",
+    "citations": 0,
+    "unsupported": 0
+   }
+  },
+  "Q81": {
+   "first": {
+    "grade": 2,
+    "reason": "",
+    "citations": 1,
+    "unsupported": 0
+   },
+   "second": {
+    "grade": 2,
+    "reason": "",
+    "citations": 1,
+    "unsupported": 0
+   }
+  },
+  "Q82": {
+   "first": {
+    "grade": 2,
+    "reason": "",
+    "citations": 1,
+    "unsupported": 0
+   },
+   "second": {
+    "grade": 2,
+    "reason": "",
+    "citations": 1,
+    "unsupported": 0
+   }
+  },
+  "Q83": {
+   "first": {
+    "grade": 2,
+    "reason": "Core right; the note's 09:30 deadline is not in passage 8.",
+    "citations": 2,
+    "unsupported": 1
+   },
+   "second": {
+    "grade": 2,
+    "reason": "",
+    "citations": 2,
+    "unsupported": 1
+   }
+  },
+  "Q84": {
+   "first": {
+    "grade": 2,
+    "reason": "",
+    "citations": 1,
+    "unsupported": 0
+   },
+   "second": {
+    "grade": 2,
+    "reason": "",
+    "citations": 1,
+    "unsupported": 0
+   }
+  },
+  "Q85": {
+   "first": {
+    "grade": 2,
+    "reason": "",
+    "citations": 2,
+    "unsupported": 0
+   },
+   "second": {
+    "grade": 2,
+    "reason": "",
+    "citations": 2,
+    "unsupported": 0
+   }
+  },
+  "Q86": {
+   "first": {
+    "grade": 2,
+    "reason": "",
+    "citations": 3,
+    "unsupported": 0
+   },
+   "second": {
+    "grade": 2,
+    "reason": "",
+    "citations": 3,
+    "unsupported": 0
+   }
+  },
+  "Q87": {
+   "first": {
+    "grade": 2,
+    "reason": "",
+    "citations": 5,
+    "unsupported": 0
+   },
+   "second": {
+    "grade": 2,
+    "reason": "",
+    "citations": 5,
+    "unsupported": 0
+   }
+  },
+  "Q88": {
+   "first": {
+    "grade": 2,
+    "reason": "",
+    "citations": 1,
+    "unsupported": 0
+   },
+   "second": {
+    "grade": 2,
+    "reason": "",
+    "citations": 1,
+    "unsupported": 0
+   }
+  },
+  "Q89": {
+   "first": {
+    "grade": 1,
+    "reason": "Lock rule is right, but signing in again '12 hours later' after the lockout is a false reading; contacting IT is missing.",
+    "citations": 4,
+    "unsupported": 1
+   },
+   "second": {
+    "grade": 1,
+    "reason": "Lock rule is right, but it wrongly says to sign in again 12 hours after the lock, and contacting IT is missing.",
+    "citations": 4,
+    "unsupported": 1
+   }
+  },
+  "Q90": {
+   "first": {
+    "grade": 1,
+    "reason": "Wrongly makes the company profile a condition for 2FA; it is only needed for email and chat. Also misapplies the AI tools account rule.",
+    "citations": 6,
+    "unsupported": 2
+   },
+   "second": {
+    "grade": 1,
+    "reason": "Yes with the authenticator app is right, but the company profile is needed only for email and chat, not for 2FA.",
+    "citations": 6,
+    "unsupported": 1
+   }
+  },
+  "Q91": {
+   "first": {
+    "grade": 2,
+    "reason": "",
+    "citations": 5,
+    "unsupported": 0
+   },
+   "second": {
+    "grade": 2,
+    "reason": "",
+    "citations": 5,
+    "unsupported": 0
+   }
+  },
+  "Q92": {
+   "first": {
+    "grade": 2,
+    "reason": "",
+    "citations": 2,
+    "unsupported": 0
+   },
+   "second": {
+    "grade": 2,
+    "reason": "",
+    "citations": 2,
+    "unsupported": 0
+   }
+  },
+  "Q93": {
+   "first": {
+    "grade": 2,
+    "reason": "",
+    "citations": 1,
+    "unsupported": 0
+   },
+   "second": {
+    "grade": 2,
+    "reason": "",
+    "citations": 1,
+    "unsupported": 0
+   }
+  },
+  "Q94": {
+   "first": {
+    "grade": 1,
+    "reason": "99.9% and 10% are right, but it omits that the customer must request the credit within 30 days; reads as automatic.",
+    "citations": 3,
+    "unsupported": 0
+   },
+   "second": {
+    "grade": 1,
+    "reason": "Numbers are right, but it omits that customers must request the credit within 30 days and suggests it is automatic.",
+    "citations": 3,
+    "unsupported": 0
+   }
+  },
+  "Q95": {
+   "first": {
+    "grade": 2,
+    "reason": "",
+    "citations": 1,
+    "unsupported": 0
+   },
+   "second": {
+    "grade": 2,
+    "reason": "",
+    "citations": 1,
+    "unsupported": 0
+   }
+  },
+  "Q96": {
+   "first": {
+    "grade": 0,
+    "reason": "Says nothing was found, although the expected answer is 13 months.",
+    "citations": 0,
+    "unsupported": 0
+   },
+   "second": {
+    "grade": 0,
+    "reason": "Says nothing was found, although the documents give 13 months.",
+    "citations": 0,
+    "unsupported": 0
+   }
+  },
+  "Q97": {
+   "first": {
+    "grade": 2,
+    "reason": "",
+    "citations": 0,
+    "unsupported": 0
+   },
+   "second": {
+    "grade": 2,
+    "reason": "",
+    "citations": 0,
+    "unsupported": 0
+   }
+  },
+  "Q98": {
+   "first": {
+    "grade": 2,
+    "reason": "Correctly gives no amount; the pointer to the People team is missing but does not answer the question.",
+    "citations": 0,
+    "unsupported": 0
+   },
+   "second": {
+    "grade": 1,
+    "reason": "Correctly names no amount, but does not say that the People team handles on-call pay.",
+    "citations": 0,
+    "unsupported": 0
+   }
+  },
+  "Q99": {
+   "first": {
+    "grade": 2,
+    "reason": "",
+    "citations": 0,
+    "unsupported": 0
+   },
+   "second": {
+    "grade": 2,
+    "reason": "",
+    "citations": 0,
+    "unsupported": 0
+   }
+  },
+  "Q100": {
+   "first": {
+    "grade": 2,
+    "reason": "",
+    "citations": 2,
+    "unsupported": 0
+   },
+   "second": {
+    "grade": 2,
+    "reason": "",
+    "citations": 2,
+    "unsupported": 0
+   }
+  }
+ }
+}
