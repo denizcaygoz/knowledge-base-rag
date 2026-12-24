@@ -6,7 +6,7 @@ Last updated: 2026-12-24
 
 | Item | Status |
 |---|---|
-| Current phase | Phase 9: README, demo video and publication |
+| Current phase | None. All phases are done, and the repository is published |
 | Code | Indexing, search with role and time filter, reranking, answers with checked citations, follow-up questions, API, chat page with PDF viewer and Retrieval Inspector, measurements, tests, CI |
 | Documents | 28 PDFs with metadata, 3 separate PDFs for the security test |
 | Test questions | 100 questions and 4 security cases, reviewed by the project owner on 2026-12-23 and 2026-12-24 |
@@ -61,7 +61,7 @@ internal company PDFs, shows the exact source page, and respects the user's role
 | 6 | RAG answers, page citations, first end-to-end measurement | Done |
 | 7 | Interface: chat, PDF viewer, role switcher, Retrieval Inspector | Done |
 | 8 | Experiments: chunk size, hybrid search, reranking | Done |
-| 9 | README, demo video, publication | In progress |
+| 9 | README, demo video, publication | Done |
 
 The test set has 100 questions: 70 for development and 30 held out.
 
