@@ -1,14 +1,17 @@
 """The HTTP interface. Run it with `make backend`."""
 
 import json
+import logging
 from collections.abc import AsyncIterator, Iterator
 from contextlib import asynccontextmanager, suppress
 from dataclasses import dataclass
+from hashlib import sha256
 from typing import Annotated
 
 import httpx2 as httpx
 import psycopg
 from fastapi import Cookie, Depends, FastAPI, HTTPException, Request, Response
+from fastapi.middleware.trustedhost import TrustedHostMiddleware
 from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
 from pydantic import BaseModel, StringConstraints
 
@@ -42,7 +45,10 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
         yield
 
 
+log = logging.getLogger("uvicorn.error")
 app = FastAPI(title="Brackenlane Knowledge Base", lifespan=lifespan)
+# A foreign website could let its own name point to this computer. Its requests carry that name.
+app.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost"])
 
 
 @app.middleware("http")
@@ -131,7 +137,13 @@ def choose_role(session: Session, response: Response, settings: SettingsNeeded) 
 @app.get("/api/session")
 def current_session(settings: SettingsNeeded, reader: ReaderNeeded) -> dict:
     messages = read_messages(settings.database_conninfo, reader.conversation, reader.role)
-    return {"role": reader.role, "today": settings.reference_date, "messages": messages}
+    return {
+        # Lets a tab notice a new conversation. The identifier itself is a secret of the cookie.
+        "conversation": sha256(reader.conversation.encode()).hexdigest()[:16],
+        "role": reader.role,
+        "today": settings.reference_date,
+        "messages": messages,
+    }
 
 
 @app.post("/api/models/load", status_code=204)
@@ -237,6 +249,7 @@ def chat(
             reranker_of(settings, client),
         )
     except (psycopg.OperationalError, httpx.HTTPError, ModelError, LookupError) as error:
+        log.exception("The search failed")
         raise HTTPException(503, "The search is not available") from error
 
     def events() -> Iterator[str]:
@@ -258,6 +271,7 @@ def chat(
                 model.model,
             )
         except (httpx.HTTPError, ModelError, psycopg.Error):
+            log.exception("The answer failed")
             yield as_line({"type": "error", "text": "The answer could not be completed"})
             return
         yield as_line(describe_answer(body.question, understood, answer, retrieval, message_id))

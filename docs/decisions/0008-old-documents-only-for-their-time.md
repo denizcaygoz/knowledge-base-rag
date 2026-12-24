@@ -30,7 +30,8 @@ model mixed up values and column names.
 ## Measured on 2026-12-23
 
 20 development questions, 10 passages, three runs each with different batch sizes of the model. The numbers
-come from automatic checks, not from grades.
+come from automatic checks, not from grades. The checks of this experiment had three stricter rules than the
+published result files, so its counts are lower than the 18 and 19 there.
 
 | Setting | Answers that pass, per run |
 |---|---|
@@ -54,6 +55,9 @@ see `eval/answers/README.md`.
 
 ## Consequences
 
-- The rules know years, months with a year, "last year" and words like "previous" or "old". For "What was
+- The rules know years, months with a year, "last year" and wordings like "the previous policy". For "What was
   the limit in January?", without a year, the answer comes from the current policy.
+- Until 2026-12-24 the word "old" alone was enough, so "a three weeks old receipt" also opened old documents. A
+  review of the code found this after the final measurement. Of the 133 questions in all measurements, the
+  correction changes one, see `eval/experiments/README.md`.
 - A question that compares old and new without one of these words gets only the current document.

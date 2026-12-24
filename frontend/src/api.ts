@@ -29,7 +29,8 @@ export type Message = {
   completed_question: string | null
 }
 
-export type Session = { role: Role; today: string; messages: Message[] }
+/** `conversation` differs for every conversation, but does not open it. */
+export type Session = { conversation: string; role: Role; today: string; messages: Message[] }
 
 export type Example = { id: string; shows: string; question: string; follow_up: string | null }
 

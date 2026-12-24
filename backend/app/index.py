@@ -129,7 +129,7 @@ def main() -> None:
     settings = get_settings()
     apply_schema(settings.database_conninfo)
     with httpx.Client() as client:
-        print("Checking the paragraphs. The first time takes about four minutes.", flush=True)
+        print("Checking the paragraphs. The first time takes two to four minutes.", flush=True)
         contents, held_back = read_checked_folder(client, settings)
         embedder = Embedder(
             client, settings.ollama_url, settings.embedding_model, settings.embedding_on_cpu

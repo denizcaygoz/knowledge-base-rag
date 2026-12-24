@@ -16,7 +16,13 @@ MONTH_AND_YEAR = re.compile(
     rf"\b({MONTH})\.?\s+(?:\d{{1,2}}(?:st|nd|rd|th)?,?\s+)?(20\d\d)\b", re.I
 )
 LAST_YEAR = re.compile(r"\blast year\b", re.I)
-OLD_VERSION = re.compile(r"\b(previous|former|old|older|superseded|used to)\b", re.I)
+# "old" alone is not enough: "a three weeks old receipt" and "former employees" are about today.
+RULE = r"(?:polic(?:y|ies)|guides?|rules?|versions?|documents?|process|procedure|limits?|budgets?)"
+OLD_VERSION = re.compile(
+    rf"\b(?:previous|former|old|older|superseded)\s+(?:[\w&-]+\s+){{0,3}}{RULE}\b"
+    r"|(?<!\bam )(?<!\bare )(?<!\bis )(?<!\bget )(?<!\bgot )(?<!\bbe )\bused to\b",
+    re.I,
+)
 
 
 def end_of_month(year: int, month: int) -> date:

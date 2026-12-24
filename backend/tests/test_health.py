@@ -65,7 +65,7 @@ def test_endpoint_answers_even_when_all_services_are_down(settings):
     app.dependency_overrides[get_settings] = lambda: settings
     app.dependency_overrides[get_http_client] = lambda: ollama_client(refuse)
     try:
-        response = TestClient(app).get("/api/health")
+        response = TestClient(app, base_url="http://localhost").get("/api/health")
     finally:
         app.dependency_overrides.clear()
     assert response.status_code == 200

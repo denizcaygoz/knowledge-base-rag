@@ -24,7 +24,7 @@ shows = "The documents do not contain the answer"
 
 [[examples]]
 id = "Q13"
-shows = "The answer exists, but not for this role"
+shows = "The documents of this role do not answer it"
 
 [[examples]]
 id = "Q12"

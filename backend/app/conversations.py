@@ -127,7 +127,8 @@ def save_answer(
 
 def read_messages(conninfo: str, conversation_id: str, role: Role) -> list[dict]:
     """The conversation so far. An answer is shown only while the role may read every document that
-    the model saw for it, because a document can become restricted later."""
+    the model saw for it, because a document can become restricted later. A hidden answer may have
+    gone into the completed questions after it, so these are hidden too."""
     with psycopg.connect(conninfo, row_factory=dict_row) as connection:
         messages = connection.execute(
             """
@@ -146,9 +147,13 @@ def read_messages(conninfo: str, conversation_id: str, role: Role) -> list[dict]
             """,
             {"conversation": conversation_id, "allowed": ALLOWED_ACCESS[role]},
         ).fetchall()
+    something_is_withheld = False
     for message in messages:
         if message["withheld"]:
-            message |= {"text": "", "citations": [], "completed_question": None}
+            message |= {"text": "", "citations": []}
+            something_is_withheld = True
+        if something_is_withheld:
+            message["completed_question"] = None
     return messages
 
 
@@ -164,12 +169,16 @@ def read_turns(conninfo: str, conversation_id: str, role: Role) -> list[Turn]:
 
 
 def read_trace(conninfo: str, conversation_id: str, role: Role, message_id: int) -> dict | None:
-    """How an answer of this conversation came about. The text of the passages is read again with
-    the current permissions, so a passage that became restricted is missing here."""
+    """How an answer of this conversation came about, or None if the history hides this answer. The
+    text of the passages is read again with the current permissions."""
+    messages = read_messages(conninfo, conversation_id, role)
+    message = next((m for m in messages if m["id"] == message_id), None)
+    if message is None or message["withheld"]:
+        return None
     with psycopg.connect(conninfo, row_factory=dict_row) as connection:
         trace = connection.execute(
             """
-            SELECT t.completed_question, t.allowed_access, t.period, t.passages,
+            SELECT t.allowed_access, t.period, t.passages,
                 t.invalid_markers, t.embedding_model, t.reranker_model, t.llm_model,
                 t.prompt_tokens, t.answer_tokens, t.seconds, m.citations,
                 (
@@ -197,6 +206,7 @@ def read_trace(conninfo: str, conversation_id: str, role: Role, message_id: int)
             """,
             ([p["document_id"] for p in trace["passages"]], ALLOWED_ACCESS[role]),
         ).fetchall()
+    trace["completed_question"] = message["completed_question"]
     found = {(text.pop("id"), text.pop("position")): text for text in texts}
     cited = {source["number"] for source in trace.pop("citations")}
     trace["passages"] = [

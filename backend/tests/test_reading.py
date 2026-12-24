@@ -31,7 +31,7 @@ def api(real_index):
 
     settings = TemporarySettings(_env_file=None, postgres_password="unused")
     app.dependency_overrides[get_settings] = lambda: settings
-    yield TestClient(app)
+    yield TestClient(app, base_url="http://localhost")
     app.dependency_overrides.clear()
 
 

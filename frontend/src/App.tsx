@@ -57,16 +57,17 @@ export default function App() {
   useEffect(() => open(loadSession()), [open])
 
   const role = conversation?.session.role
+  const shown = conversation?.session.conversation
   useEffect(() => {
-    // Another tab may have changed the role, because all tabs share one session.
-    async function compareRole() {
-      if (document.visibilityState !== 'visible' || !role) return
+    // Another tab may have started a new conversation, because all tabs share one session.
+    async function compareConversation() {
+      if (document.visibilityState !== 'visible' || !shown) return
       const session = await get<Session>('session').catch(() => null)
-      if (session && session.role !== role) replace(Promise.resolve(session))
+      if (session && session.conversation !== shown) replace(Promise.resolve(session))
     }
-    document.addEventListener('visibilitychange', compareRole)
-    return () => document.removeEventListener('visibilitychange', compareRole)
-  }, [role, replace])
+    document.addEventListener('visibilitychange', compareConversation)
+    return () => document.removeEventListener('visibilitychange', compareConversation)
+  }, [shown, replace])
 
   return (
     <div className="flex h-dvh flex-col">

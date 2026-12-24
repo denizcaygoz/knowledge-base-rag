@@ -93,7 +93,7 @@ def api(database, ollama):
     app.dependency_overrides[get_http_client] = lambda: httpx.Client(
         transport=httpx.MockTransport(ollama.handle)
     )
-    yield TestClient(app)
+    yield TestClient(app, base_url="http://localhost")
     app.dependency_overrides.clear()
 
 
@@ -220,6 +220,19 @@ def restrict(database, document_id):
         connection.execute("UPDATE documents SET access = 'hr' WHERE id = %s", (document_id,))
 
 
+def test_a_request_for_a_foreign_host_name_is_refused(api):
+    assert api.get("/api/session", headers={"host": "attacker.example"}).status_code == 400
+
+
+def test_every_conversation_has_its_own_marker(api):
+    markers = set()
+    for _ in range(2):
+        api.post("/api/session", json={"role": "hr"})
+        markers.add(api.get("/api/session").json()["conversation"])
+        assert api.cookies["conversation"] not in api.get("/api/session").text
+    assert len(markers) == 2
+
+
 def test_the_conversation_is_still_there_after_a_reload(api):
     api.post("/api/session", json={"role": "hr"})
     answer = ask(api, "What is the salary?")[-1]
@@ -299,9 +312,33 @@ def test_a_document_that_becomes_restricted_disappears_from_the_history(api, dat
 
     [_, answer] = api.get("/api/session").json()["messages"]
     assert (answer["withheld"], answer["text"], answer["citations"]) == (True, "", [])
-    trace = api.get(f"/api/traces/{message_id}")
-    assert trace.json()["passages"] == []
-    assert "Lunch" not in trace.text and "EAT" not in trace.text
+    assert api.get(f"/api/traces/{message_id}").status_code == 404
+
+
+def test_a_completed_question_tells_nothing_about_a_hidden_answer(api, database, ollama):
+    api.post("/api/session", json={"role": "hr"})
+    ask(api, "When is lunch?")
+    ollama.completed = "What is the salary of the person who eats at noon?"
+    second = ask(api, "And what do they earn?")[-1]["message_id"]
+    assert "noon" in api.get(f"/api/traces/{second}").text
+    with psycopg.connect(database) as connection:
+        # The second answer was written without the document that becomes restricted.
+        connection.execute(
+            """
+            UPDATE traces SET passages = (
+                SELECT jsonb_agg(p) FROM jsonb_array_elements(passages) p
+                WHERE p ->> 'document_id' <> 'EAT'
+            ) WHERE message_id = %s
+            """,
+            (second,),
+        )
+        connection.execute("UPDATE documents SET access = 'engineering' WHERE id = 'EAT'")
+
+    answers = api.get("/api/session").json()["messages"][1::2]
+    assert [answer["withheld"] for answer in answers] == [True, False]
+    assert "noon" not in api.get("/api/session").text
+    trace = api.get(f"/api/traces/{second}")
+    assert trace.status_code == 200 and "noon" not in trace.text
 
 
 def test_a_follow_up_is_completed_from_the_conversation(api, ollama):
@@ -378,7 +415,9 @@ def test_a_stopped_ollama_is_reported(api, ollama):
 def test_a_stopped_database_is_reported(settings):
     app.dependency_overrides[get_settings] = lambda: settings
     try:
-        response = TestClient(app).post("/api/session", json={"role": "hr"})
+        response = TestClient(app, base_url="http://localhost").post(
+            "/api/session", json={"role": "hr"}
+        )
     finally:
         app.dependency_overrides.clear()
 

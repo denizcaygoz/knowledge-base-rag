@@ -151,8 +151,23 @@ test('notices that another tab changed the role', async () => {
   render(<App />)
   await screen.findByText(/You are asking as Employee/)
   server.role = 'engineer'
+  server.conversation++
   document.dispatchEvent(new Event('visibilitychange'))
   expect(await screen.findByText(/You are asking as Software Engineer/)).toBeTruthy()
+})
+
+test('notices that another tab started a new conversation with the same role', async () => {
+  render(<App />)
+  fireEvent.click(await screen.findByRole('button', { name: /How many vacation days/ }))
+  await screen.findByText('How this answer was found')
+  document.dispatchEvent(new Event('visibilitychange'))
+  await new Promise((resolve) => setTimeout(resolve, 20))
+  expect(screen.queryByText('How this answer was found')).toBeTruthy()
+
+  server.conversation++
+  document.dispatchEvent(new Event('visibilitychange'))
+  await screen.findByText(/You are asking as Employee/)
+  expect(screen.queryByText('How this answer was found')).toBeNull()
 })
 
 test('explains that the backend is not running and recovers', async () => {

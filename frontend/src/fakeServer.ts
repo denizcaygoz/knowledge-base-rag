@@ -5,6 +5,8 @@ import type { Citation, Role, Trace } from './api'
 export function fakeServer() {
   const server = {
     role: null as Role | null,
+    /** Grows with every new conversation. */
+    conversation: 0,
     isRunning: true,
     modelIsRunning: true,
     /** What the model writes. A test can replace it. */
@@ -30,11 +32,13 @@ export function fakeServer() {
     }
     if (path === 'session' && init?.method === 'POST') {
       server.role = JSON.parse(String(init.body)).role
+      server.conversation++
       return Response.json({ role: server.role })
     }
     if (!server.role) return Response.json({ detail: 'Choose a role first' }, { status: 401 })
     if (path === 'session') {
-      return Response.json({ role: server.role, today: '2026-06-30', messages: [] })
+      const { conversation, role } = server
+      return Response.json({ conversation: `c${conversation}`, role, today: '2026-06-30', messages: [] })
     }
     if (path === 'documents') return Response.json(server.role === 'hr' ? [policy, bands] : [policy])
     if (path === 'examples') {
