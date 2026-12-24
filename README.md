@@ -10,7 +10,7 @@ computer: the language model, the search and the database. No text leaves it.
 Brackenlane is a fictional software company with 180 employees. Its 28 PDFs were written for this project: policies,
 deployment guides, an incident report, salary bands.
 
-![An engineer asks whether a rollback needs approval. The cited section is marked in the PDF.](docs/images/answer-with-source.png)
+![An employee asks whether 24 December costs a vacation day. The cited section is marked in the PDF.](docs/images/answer-with-source.png)
 
 ## What it does
 
@@ -19,7 +19,7 @@ deployment guides, an incident report, salary bands.
   query, so restricted text never reaches the language model.
 - **Knows old from new.** A replaced policy is used only for questions about its time.
 - **Says when it finds nothing** instead of guessing.
-- **Understands follow-up questions** such as "What did we change after that?".
+- **Understands follow-up questions** such as "How much time do I have for that?".
 - **Explains itself.** The Inspector shows every passage the model received, its place in the search and all times.
 
 ![The Inspector shows how a follow-up question was understood and which passages the model received.](docs/images/how-an-answer-was-found.png)
@@ -152,7 +152,7 @@ Brackenlane ist eine erfundene Softwarefirma mit 180 Beschäftigten. Die 28 PDFs
 Richtlinien, Anleitungen für Deployments, ein Bericht über einen Vorfall und Gehaltsbänder. Dokumente, Fragen und
 Oberfläche sind auf Englisch.
 
-![Ein Entwickler fragt, ob ein Rollback eine Genehmigung braucht. Der zitierte Abschnitt ist im PDF markiert.](docs/images/answer-with-source.png)
+![Eine Frage aus der Belegschaft: Kostet der 24. Dezember einen Urlaubstag? Der zitierte Abschnitt ist im PDF markiert.](docs/images/answer-with-source.png)
 
 ## Was es kann
 
@@ -161,7 +161,7 @@ Oberfläche sind auf Englisch.
   der SQL-Abfrage, deshalb erreicht gesperrter Text das Sprachmodell nie.
 - **Unterscheidet Alt und Neu.** Eine ersetzte Richtlinie wird nur für Fragen zu ihrer Zeit benutzt.
 - **Sagt, wenn es nichts findet**, statt zu raten.
-- **Versteht Anschlussfragen** wie „What did we change after that?“.
+- **Versteht Anschlussfragen** wie „How much time do I have for that?“.
 - **Macht den Weg sichtbar.** Der Inspector zeigt jeden Abschnitt, den das Modell bekommen hat, seinen Platz in der Suche und
   alle Zeiten.
 
