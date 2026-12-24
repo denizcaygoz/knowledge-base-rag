@@ -180,4 +180,4 @@ Nothing was bought for the project, and it uses no paid service.
 
 ## Next step
 
-Make the repository public.
+The repository is published. Ideas for later are listed under "Possible later".
