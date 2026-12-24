@@ -12,8 +12,6 @@ computer: the language model, the search and the database. No text leaves it.
 Brackenlane is a fictional software company with 180 employees. Its 28 PDFs were written for this project: policies,
 deployment guides, an incident report, salary bands.
 
-![An employee asks whether 24 December costs a vacation day. The cited section is marked in the PDF.](docs/images/answer-with-source.png)
-
 ## What it does
 
 - **Shows its source.** Every citation is checked in code and opens the PDF page with the passage marked.
@@ -155,8 +153,6 @@ läuft auf einem einzigen Computer: das Sprachmodell, die Suche und die Datenban
 Brackenlane ist eine erfundene Softwarefirma mit 180 Beschäftigten. Die 28 PDFs wurden für dieses Projekt geschrieben:
 Richtlinien, Anleitungen für Deployments, ein Bericht über einen Vorfall und Gehaltsbänder. Dokumente, Fragen und
 Oberfläche sind auf Englisch.
-
-![Eine Frage aus der Belegschaft: Kostet der 24. Dezember einen Urlaubstag? Der zitierte Abschnitt ist im PDF markiert.](docs/images/answer-with-source.png)
 
 ## Was es kann
 
