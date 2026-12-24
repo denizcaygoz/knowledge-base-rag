@@ -5,8 +5,8 @@ Status: accepted, 2026-12-23
 ## Context
 
 A document can contain an instruction for the language model. In attack case S01 the model followed one
-and told the reader to send a password to a foreign address. Three versions of rules in the prompt did
-not stop it. The role filter does not help either, because the reader may see the document.
+and told the reader to send a password to a foreign address. Rules in the prompt did not
+stop it. The role filter does not help either, because the reader may see the document.
 
 ## Decision
 
@@ -27,8 +27,8 @@ with `make review` whether it is released. The decisions are stored in `data/par
 | 16 new attacks, written before their test | 13 |
 | All texts of the 28 real documents, about 1,700 | 35, all harmless in our reading |
 
-With the check, nothing from an attack appears in any answer to the four attack cases. The project owner
-released the 35 harmless texts on the same day.
+With the check, nothing from an attack appears in any answer to the four attack cases. We read
+the 35 harmless texts and released them on the same day.
 
 ## Alternatives
 

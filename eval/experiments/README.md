@@ -114,8 +114,9 @@ passages, 28 in total. The other 6 have no answer that the role may read.
 | With bge-reranker-v2-m3 | 27 of 28 (96%) | 27 of 28 (96%) | 0.85 |
 
 The target was 80% among the first five. **The gain of the reranking model does not show here.** These questions
-were easier for the search: it finds all but one passage without help, so there was nothing left to gain. They
-confirm that the new order does no harm. They do not confirm that it helps.
+were easier for the search: it finds all but one passage without help, so there was nothing left to gain. The new
+order finds the same passages: 20 instead of 22 are on the first place, and 27 instead of 25 among the first three.
+This result does not confirm that it helps.
 
 | Answers of the complete system | Result |
 |---|---:|
@@ -147,8 +148,9 @@ confirm that the new order does no harm. They do not confirm that it helps.
 - A better search is not automatically a better answer. The small language model is now the weaker part. Of the 26
   answers that are not completely right in both question sets, 24 had every passage they needed.
 - A gain on the development questions can disappear on new ones. Without the held-out questions we would have
-  published only the gain of 9 points.
-- Keyword search is often recommended as an addition. With these documents and questions it does more harm than good.
+  published only the gain of 7 passages.
+- Keyword search is often recommended as an addition. With these documents and questions it
+  brought no gain. We did not test it in front of the reranking model.
 - Looking for expected words is a poor measure for answers. This automatic check fell from 65 to 62 of 70, while
   both graders counted more correct answers.
 
@@ -161,6 +163,14 @@ confirm that the new order does no harm. They do not confirm that it helps.
 - Both graders are AI models, not people.
 - Only the settings above were tested. BM25, the merging and the number of 30 candidates use common values and
   were not tuned.
+
+## After the final measurement
+
+A review of the code found a mistake in the rule for old documents: the word "old" alone opened them, see
+[decision 0008](../../docs/decisions/0008-old-documents-only-for-their-time.md). We corrected it. Of all 133 measured
+questions, this changes only Q96, "How far back can we look at old check results?". The system now finds the passage
+and answers 13 months, with a wrong remark about backups next to it. **The numbers above stay as they were measured
+once, before the correction.**
 
 ## Run it again
 

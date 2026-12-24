@@ -1,7 +1,8 @@
 # Dataset Design
 
 Everything in this dataset is fictional. Brackenlane, its people, its products and its policies were
-invented for this project. The policies are not legal or HR advice.
+invented for this project. The policies are not legal or HR advice. They are simplified, and some rules, for example
+special leave in Portugal, can be below the legal minimum. The database comparison in ENG-107 is invented too.
 
 Status: the 28 PDFs are in `data/pdfs/`.
 
@@ -174,8 +175,7 @@ data/pdfs/*.pdf        the only folder that is indexed
 ## Separation from evaluation data
 
 Test questions, reference answers and the list of deliberate difficulties live under `eval/`. They
-are never indexed. The ingestion code will read PDFs from one explicit folder only, and a test will
-check that nothing from `eval/` is in the index.
+are never indexed. The indexing command reads PDFs from one folder only.
 
 `eval/security/` contains three more PDFs with hidden instructions. They are used only by the security
 test, in a separate database.

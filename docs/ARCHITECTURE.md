@@ -80,7 +80,7 @@ flowchart TD
    never shown as a source. An answer without any valid marker is shown with a warning that its source
    could not be verified.
 8. The interface links each valid marker to the PDF page and highlights the passage. It never shows images or
-   links from an answer, and the browser may only load content from the app itself.
+   links from an answer, and the browser may load images and data only from the app itself.
 
 All three models fit into the video memory together, about 4.8 GB. They free it after five minutes without a question.
 The page asks the backend to load them when it opens, because loading takes some seconds.
@@ -138,8 +138,8 @@ model from `index_runs`, so a question is always embedded with the model of the 
 
 ## API
 
-The session is a cookie that scripts in the browser cannot
-read. The chat sends one JSON object per line: pieces of the text first, then the checked answer.
+The session is a cookie that scripts in the browser cannot read. The backend answers only requests for `localhost` and
+`127.0.0.1`. The chat sends one JSON object per line: pieces of the text first, then the checked answer.
 
 | Method and path | Purpose |
 |---|---|
@@ -174,7 +174,7 @@ read. The chat sends one JSON object per line: pieces of the text first, then th
 | Unit tests for chunking, citation checks and metrics | No | Yes |
 | Database tests, including one permission test per role and endpoint | No, uses fixed vectors | Yes |
 | Retrieval and answer evaluation | Yes | No, runs locally |
-| Offline test with the network disabled | Yes | No, runs locally |
+| Connections of the backend, Ollama and the reranking model while they answer: only inside the computer | Yes | No, checked by hand on 2026-12-24 |
 
 ## Repository layout
 

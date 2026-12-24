@@ -23,11 +23,10 @@ video will mostly show this interface.
 ## Consequences
 
 - Two languages and two sets of tools to maintain.
-- FastAPI supports [server-sent events](https://fastapi.tiangolo.com/tutorial/server-sent-events/),
-  which we use to stream answers.
+- The backend streams an answer as one JSON object per line. The browser reads it with `fetch`.
 - [react-pdf](https://github.com/wojtekmaj/react-pdf) is MIT licensed, needs React 19 and has a text
   layer, which highlighting builds on.
-- [Vite needs Node.js 20.19+ or 22.12+](https://vite.dev/guide/). The computer has Node.js 18, so
-  Phase 3 installs a newer version.
+- [Vite needs Node.js 20.19+ or 22.12+](https://vite.dev/guide/). Ubuntu 24.04 ships an
+  older version.
 
 Sources checked on 2026-12-20.

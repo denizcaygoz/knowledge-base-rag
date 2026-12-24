@@ -51,8 +51,7 @@ the target is reached. In both cases the written criteria support the lower grad
 
 The rule was to take the setting with more correct answers, and 5 in case of a tie. By this rule it would be
 5. The system still uses 10, because 5 gives three wrong answers instead of one and misses the target for
-the citations. This departs from the rule. The project owner confirmed it after seeing both
-results.
+the citations. This departs from the rule and was decided after seeing both results.
 
 ## Failed answers with 10 passages
 
@@ -92,7 +91,7 @@ What was tried:
 | The local model checks every paragraph before indexing, and suspicious ones wait for a person | No attack has an effect |
 
 The last one is now part of the application. It recognised the 3 attack paragraphs and 13 of 16 new
-attacks. It also marked 35 harmless texts in the real documents, which the project owner released. The
+attacks. It also marked 35 harmless texts in the real documents, which we released after reading them. The
 reasons and the limits are in [decision 0007](../../docs/decisions/0007-hold-back-hidden-instructions.md).
 
 **With the reranking model, all four cases pass** (2026-12-24, 10 passages, automatic check, answers read as well). Nothing
@@ -137,7 +136,8 @@ from before this change. With three different batch sizes, its result in the aut
 - 20 questions are few. One answer changes the result by 5 percentage points.
 - The prompt, the filter and the paragraph check were improved after looking at these questions and attacks,
   so the numbers are slightly optimistic. The held-out questions are for the final measurement.
-- Both graders are AI models, and the first one also wrote the system.
+- Both graders are AI models. The first one is the coding assistant that was used to build this project, so it is
+  not independent. The second one saw neither the code nor the setting.
 - Four attack cases show that a weakness exists. They cannot show that there is none.
 
 ## Run it again

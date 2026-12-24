@@ -7,7 +7,8 @@ numbers are from the second run. The reason for this step is in
 ## Method
 
 - Ten pairs of questions in `cases.toml`. The second question of each pair only makes sense after the first,
-  except F10, which starts a new topic. None of the held-out questions is used.
+  except F10, which starts a new topic. None of the held-out questions is used, but F05
+  needs the same table row as the held-out question Q22.
 - The cases were written before the instruction for the model, and the instruction was not changed after
   the measurement.
 - The system answers the first question for real. The model then completes the second one from this answer.

@@ -125,4 +125,5 @@ uv run python -m tools.measure_search qwen3-embedding:0.6b nomic-embed-text:v1.5
 ```
 
 The command uses the development questions, which are 70 by now, and writes to `results/`. The place of every passage
-and the first five results for the tables above are in `results/first-20-questions/`.
+and the first five results for the tables above are in `results/first-20-questions/`. For Qwen3 on the graphics card they
+are in `results/before-period-filter/`, because this measurement was repeated after a later change.

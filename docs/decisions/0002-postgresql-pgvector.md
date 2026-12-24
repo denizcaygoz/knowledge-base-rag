@@ -27,7 +27,8 @@ without an approximate index.
   missed. With far more data we would need an approximate index, and filtering would then need
   extra care.
 - PostgreSQL's [built-in ranking functions](https://www.postgresql.org/docs/current/textsearch-controls.html)
-  are `ts_rank` and `ts_rank_cd`, not BM25. We check in Phase 8 whether that matters.
+  are `ts_rank` and `ts_rank_cd`, not BM25. We measured both, and neither
+  improved the search, see `eval/experiments/README.md`.
 - A test calculates one cosine similarity by hand in Python and compares it with the database.
 
-Sources checked on 2026-12-20. The exact versions are pinned in Phase 3.
+Sources checked on 2026-12-20.

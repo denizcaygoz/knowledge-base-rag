@@ -22,5 +22,5 @@ Write the pipeline in plain Python, without a RAG framework.
 
 - We write and test more code ourselves.
 - Every step can be measured and replaced separately.
-- Phase 9 documents how our steps map to framework concepts.
+- Someone who knows a framework has to read our code once. It is small, about 2,000 lines.
 - We reconsider if the flow needs branching or several tools.
