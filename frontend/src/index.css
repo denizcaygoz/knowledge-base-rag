@@ -52,6 +52,18 @@
     font-variant-numeric: tabular-nums;
   }
 
+  .source-unused {
+    background: var(--color-line);
+    color: var(--color-ink);
+  }
+
+  .marking {
+    position: absolute;
+    background: var(--color-marker);
+    mix-blend-mode: multiply;
+    pointer-events: none;
+  }
+
   .answer {
     line-height: 1.6;
     overflow-wrap: anywhere;

@@ -45,6 +45,30 @@ export type DocumentRecord = {
   effective_to: string | null
 }
 
+export type DocumentDetails = DocumentRecord & {
+  related: { id: string; title: string; kind: 'related' | 'supersedes' | 'superseded_by' }[]
+}
+
+/** A part of a PDF page in points, measured from the top left corner. */
+export type Area = { page: number; x0: number; top: number; x1: number; bottom: number }
+
+export type Passage = { section: string; start_page: number; end_page: number; areas: Area[] }
+
+/** How an answer came about. */
+export type Trace = {
+  question: string
+  allowed_access: DocumentRecord['access'][]
+  period: [string, string] | null
+  passages: (Citation & { similarity: number; content: string; cited: boolean })[]
+  invalid_markers: number[]
+  embedding_model: string
+  llm_model: string
+  prompt_tokens: number
+  answer_tokens: number
+  seconds: { embedding: number; search: number; first_piece: number; answer: number }
+  index_is_newer: boolean
+}
+
 export type AnswerEvent = {
   type: 'answer'
   message_id: number

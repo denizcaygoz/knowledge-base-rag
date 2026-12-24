@@ -1,5 +1,5 @@
 import { vi } from 'vitest'
-import type { Role } from './api'
+import type { Citation, Role, Trace } from './api'
 
 /** Plays the backend in tests. Every role has its own documents and answers. */
 export function fakeServer() {
@@ -40,6 +40,15 @@ export function fakeServer() {
     }
     if (path === 'examples/Q01/expected') return Response.json({ expected: '28 days in Berlin.' })
     if (path === 'chat') return new Response(stream(init?.signal), { status: 200 })
+    if (path === 'documents/HR-003') {
+      const old = { id: 'HR-002', title: 'Vacation Policy 2024', kind: 'supersedes' }
+      return Response.json({ ...policy, related: [old] })
+    }
+    if (path === 'documents/HR-003/passages/2') {
+      const areas = [{ page: 1, x0: 70, top: 100, x1: 200, bottom: 112 }]
+      return Response.json({ section: '2. Entitlement', start_page: 1, end_page: 2, areas })
+    }
+    if (path === 'traces/7') return Response.json(trace)
     return Response.json({ detail: 'Not found' }, { status: 404 })
   }
 
@@ -81,7 +90,7 @@ const policy = {
 }
 const bands = { ...policy, id: 'HR-101', title: 'Salary Bands', access: 'hr' }
 
-const source = {
+const source: Citation = {
   number: 1,
   document_id: 'HR-003',
   position: 2,
@@ -91,4 +100,21 @@ const source = {
   section: '2. Entitlement',
   start_page: 1,
   end_page: 2,
+}
+
+const trace: Trace = {
+  question: 'How many days?',
+  allowed_access: ['all'],
+  period: ['2025-01-01', '2025-12-31'],
+  passages: [
+    { ...source, similarity: 0.7812, content: 'Berlin has 28 days.', cited: true },
+    { ...source, number: 2, position: 5, similarity: 0.5, content: 'Ask your manager.', cited: false },
+  ],
+  invalid_markers: [9],
+  embedding_model: 'test-embedding:1b',
+  llm_model: 'test-model:1b',
+  prompt_tokens: 900,
+  answer_tokens: 50,
+  seconds: { embedding: 0.021, search: 0.01, first_piece: 0.5, answer: 1.5 },
+  index_is_newer: false,
 }

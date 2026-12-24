@@ -8,21 +8,22 @@ import {
   type Role,
   type Session,
 } from './api'
-import { Chat } from './Chat'
 import { ROLE_NAMES } from './format'
+import { Workspace, type View } from './Workspace'
 
 /** Everything that belongs to one conversation. It is replaced as a whole when the role changes. */
-type Workspace = { id: number; session: Session; documents: DocumentRecord[] }
+type Conversation = { id: number; session: Session; documents: DocumentRecord[] }
 
 let lastId = 0
 
-async function openWorkspace(session: Promise<Session>): Promise<Workspace> {
+async function openConversation(session: Promise<Session>): Promise<Conversation> {
   const loaded = await session
   return { id: ++lastId, session: loaded, documents: await get<DocumentRecord[]>('documents') }
 }
 
 export default function App() {
-  const [workspace, setWorkspace] = useState<Workspace | null>(null)
+  const [conversation, setConversation] = useState<Conversation | null>(null)
+  const [view, setView] = useState<View>('chat')
   const [problem, setProblem] = useState<string | null>(null)
   const [health, setHealth] = useState<Health | null>(null)
   const latest = useRef(0)
@@ -35,8 +36,8 @@ export default function App() {
     (session: Promise<Session>) => {
       const attempt = ++latest.current
       checkHealth()
-      openWorkspace(session).then(
-        (opened) => attempt === latest.current && setWorkspace(opened),
+      openConversation(session).then(
+        (opened) => attempt === latest.current && setConversation(opened),
         (error: Error) => attempt === latest.current && setProblem(error.message),
       )
     },
@@ -46,7 +47,7 @@ export default function App() {
   /** Nothing of the previous conversation stays on the screen while the next one is loading. */
   const replace = useCallback(
     (session: Promise<Session>) => {
-      setWorkspace(null)
+      setConversation(null)
       setProblem(null)
       open(session)
     },
@@ -55,7 +56,7 @@ export default function App() {
 
   useEffect(() => open(loadSession()), [open])
 
-  const role = workspace?.session.role
+  const role = conversation?.session.role
   useEffect(() => {
     // Another tab may have changed the role, because all tabs share one session.
     async function compareRole() {
@@ -71,6 +72,19 @@ export default function App() {
     <div className="flex h-dvh flex-col">
       <header className="flex flex-wrap items-center gap-x-6 gap-y-2 border-b border-line px-5 py-2.5">
         <p className="font-semibold">Brackenlane Knowledge Base</p>
+        <nav aria-label="Pages" className="flex gap-4">
+          {(['chat', 'documents'] as const).map((page) => (
+            <button
+              key={page}
+              type="button"
+              aria-current={view === page ? 'page' : undefined}
+              className="border-b-2 border-transparent py-1 text-sm text-muted hover:text-ink aria-[current]:border-ink aria-[current]:text-ink"
+              onClick={() => setView(page)}
+            >
+              {page === 'chat' ? 'Chat' : 'Documents'}
+            </button>
+          ))}
+        </nav>
         <div className="ml-auto flex flex-wrap items-center gap-x-6 gap-y-2">
           <ModelStatus health={health} />
           <RoleSwitch role={role} onChange={(next) => replace(startSession(next))} />
@@ -78,25 +92,27 @@ export default function App() {
             type="button"
             className="rounded-md border border-line px-3 py-1.5 text-sm hover:border-ink disabled:opacity-50"
             disabled={!role}
-            onClick={() => role && replace(startSession(role))}
+            onClick={() => {
+              if (role) replace(startSession(role))
+              setView('chat')
+            }}
           >
             New conversation
           </button>
         </div>
       </header>
       <main className="min-h-0 flex-1">
-        {workspace && (
-          <Chat
-            key={workspace.id}
-            session={workspace.session}
-            documents={workspace.documents}
+        {conversation && (
+          <Workspace
+            key={conversation.id}
+            session={conversation.session}
+            documents={conversation.documents}
+            view={view}
             blocked={blockedReason(health)}
-            onOpenSource={() => {}}
-            onInspect={() => {}}
             onFailure={checkHealth}
           />
         )}
-        {!workspace && !problem && <p className="p-8 text-muted">Loading…</p>}
+        {!conversation && !problem && <p className="p-8 text-muted">Loading…</p>}
         {problem && (
           <div role="alert" className="mx-auto max-w-3xl px-5 py-8">
             <p className="font-medium">{problem}.</p>
@@ -125,7 +141,10 @@ function blockedReason(health: Health | null): string | null {
 function ModelStatus({ health }: { health: Health | null }) {
   if (!health) return null
   return (
-    <p className="text-sm text-muted" title={health.model.detail}>
+    <p
+      className={`text-sm text-muted ${health.model.ok ? 'max-sm:hidden' : ''}`}
+      title={health.model.detail}
+    >
       Local model{' '}
       {health.model.ok ? (
         <span className="text-good">running</span>

@@ -3,6 +3,15 @@ import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 import App from './App'
 import { fakeServer } from './fakeServer'
 
+// jsdom cannot draw a PDF. The real viewer is checked in the browser.
+vi.mock('./PdfViewer', () => ({
+  default: ({ documentId, areas }: { documentId: string; areas: unknown[] }) => (
+    <p>
+      PDF {documentId} with {areas.length} marked areas
+    </p>
+  ),
+}))
+
 let server: ReturnType<typeof fakeServer>
 
 beforeEach(() => {
@@ -71,6 +80,53 @@ test('another role starts with an empty page, even while an answer is written', 
   finish()
   expect(await screen.findByText(/You are asking as Employee/)).toBeTruthy()
   expect(screen.queryByText(/Berlin ha/)).toBeNull()
+})
+
+test('opens the cited page and marks the passage', async () => {
+  render(<App />)
+  await askQuestion('How many days?')
+  fireEvent.click(await screen.findByRole('button', { name: /Open source 1/ }))
+  expect(await screen.findByText('PDF HR-003 with 1 marked areas')).toBeTruthy()
+  expect(screen.getByRole('complementary', { name: 'Details' }).textContent).toContain(
+    'Marked 2. Entitlement, pages 1–2',
+  )
+})
+
+test('shows how an answer was found', async () => {
+  render(<App />)
+  await askQuestion('How many days?')
+  fireEvent.click(await screen.findByRole('button', { name: 'How this answer was found' }))
+  await screen.findByRole('heading', { name: 'How this answer was found' })
+  const text = screen.getByRole('complementary').textContent
+  expect(text).toContain('valid between 1 January 2025 and 31 December 2025')
+  expect(text).toContain('0.78')
+  expect(text).toContain('50 tokens written, 50 per second')
+  expect(text).toContain('sources that do not exist (9)')
+})
+
+test('lists the documents of the role and opens one without a marking', async () => {
+  render(<App />)
+  await screen.findByText(/You are asking as Employee/)
+  fireEvent.click(screen.getByRole('button', { name: 'Documents' }))
+  expect(screen.queryByText('Salary Bands')).toBeNull()
+  fireEvent.click(screen.getByRole('button', { name: /^Vacation Policy 2026/ }))
+  expect(await screen.findByText('PDF HR-003 with 0 marked areas')).toBeTruthy()
+})
+
+test('another role closes the open document', async () => {
+  render(<App />)
+  fireEvent.click(await screen.findByRole('radio', { name: 'HR' }))
+  await screen.findByText(/You are asking as HR/)
+  fireEvent.click(screen.getByRole('button', { name: 'Documents' }))
+  expect(await screen.findByRole('button', { name: /^Salary Bands/ })).toBeTruthy()
+  fireEvent.click(screen.getByRole('button', { name: /^Vacation Policy 2026/ }))
+  await screen.findByText(/PDF HR-003/)
+
+  fireEvent.click(screen.getByRole('radio', { name: 'Employee' }))
+  expect(screen.queryByText(/PDF HR-003/)).toBeNull()
+  await screen.findByText(/can read these 1 documents/)
+  expect(screen.queryByText('Salary Bands')).toBeNull()
+  expect(screen.queryByRole('complementary')).toBeNull()
 })
 
 test('notices that another tab changed the role', async () => {

@@ -1,9 +1,15 @@
-import type { Role } from './api'
+import type { DocumentRecord, Role } from './api'
 
 export const ROLE_NAMES: Record<Role, string> = {
   employee: 'Employee',
   hr: 'HR',
   engineer: 'Software Engineer',
+}
+
+export const ACCESS_NAMES: Record<DocumentRecord['access'], string> = {
+  all: 'for all employees',
+  hr: 'for HR only',
+  engineering: 'for engineers only',
 }
 
 const dateFormat = new Intl.DateTimeFormat('en-GB', { dateStyle: 'long', timeZone: 'UTC' })
