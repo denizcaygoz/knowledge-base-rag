@@ -6,7 +6,7 @@ Last updated: 2026-12-24
 
 | Item | Status |
 |---|---|
-| Current phase | Phase 8: Experiments, finished and waiting for approval |
+| Current phase | Phase 9: README and demo video, planning |
 | Phase 1 | Approved on 2026-12-20 |
 | Phase 2 | Approved on 2026-12-23 |
 | Phase 3 | Approved on 2026-12-23 |
@@ -14,6 +14,7 @@ Last updated: 2026-12-24
 | Phase 5 | Approved on 2026-12-23 |
 | Phase 6 | Approved on 2026-12-23, with two targets missed |
 | Phase 7 | Approved on 2026-12-24 |
+| Phase 8 | Approved on 2026-12-24 |
 | Code | Health check, indexing, search with role filter, filter for old documents, reranking, answers with citations, follow-up questions, API, chat page with PDF viewer and Retrieval Inspector, measurements, tests, CI |
 | Documents | 28 PDFs with metadata, 3 separate PDFs for the security test |
 | Test questions | 100 questions and 4 security cases, reviewed by the project owner on 2026-12-23 and 2026-12-24 |
@@ -68,7 +69,7 @@ internal company PDFs, shows the exact source page, and respects the user's role
 | 5 | PDF processing, chunking, embeddings, role-filtered search, retrieval measurement | Done |
 | 6 | RAG answers, page citations, first end-to-end measurement | Done |
 | 7 | Interface: chat, PDF viewer, role switcher, Retrieval Inspector | Done |
-| 8 | Experiments: chunk size, hybrid search, reranking | Waiting for approval |
+| 8 | Experiments: chunk size, hybrid search, reranking | Done |
 | 9 | README and demo video | Not started |
 
 The test set has 100 questions: 70 for development and 30 held out. There is no deadline.
@@ -128,6 +129,7 @@ The test set has 100 questions: 70 for development and 30 held out. There is no 
 | 2026-12-24 | The 30 held-out questions are used once, at the end of Phase 8, and the result is published in any case |
 | 2026-12-24 | The 70 new test questions approved |
 | 2026-12-24 | bge-reranker-v2-m3 orders the passages. The chunks stay as they are, and no keyword search is added |
+| 2026-12-24 | Phase 8 approved, the reranking model stays; Phase 9 planning started |
 
 ## Technology stack
 
@@ -205,5 +207,5 @@ The estimate assumes 0.373 €/kWh, 75 W idle and 220 W extra while the model ru
 
 ## Next step
 
-The project owner reviews the results of the experiments. After the approval comes Phase 9: the README for readers who
-do not know the project, a demo video and the publication of the repository.
+The plan for Phase 9 waits for approval: the README for readers who do not know the project, a demo video and the
+publication of the repository.
