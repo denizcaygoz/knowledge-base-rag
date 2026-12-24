@@ -4,6 +4,8 @@
 
 # Brackenlane Knowledge Base <a href="#user-content-deutsch"><img align="right" src="docs/images/button-deutsch.svg" alt="Deutsch"></a> <a href="#user-content-english"><img align="right" src="docs/images/button-english-active.svg" alt="English"></a>
 
+![Demo: an employee asks whether 24 December costs a vacation day, reads the answer and opens the cited section in the PDF.](docs/images/demo.webp)
+
 Ask internal company documents a question and get an answer with the exact page it comes from. Everything runs on one
 computer: the language model, the search and the database. No text leaves it.
 
@@ -144,6 +146,8 @@ advice.
 <a id="deutsch"></a>
 
 # Brackenlane Knowledge Base <a href="#user-content-deutsch"><img align="right" src="docs/images/button-deutsch-active.svg" alt="Deutsch"></a> <a href="#user-content-english"><img align="right" src="docs/images/button-english.svg" alt="English"></a>
+
+![Demo: Jemand aus der Belegschaft fragt, ob der 24. Dezember einen Urlaubstag kostet, liest die Antwort und öffnet den zitierten Abschnitt im PDF.](docs/images/demo.webp)
 
 Eine Frage an interne Firmendokumente stellen und die Antwort mit der genauen Seite bekommen, von der sie stammt. Alles
 läuft auf einem einzigen Computer: das Sprachmodell, die Suche und die Datenbank. Kein Text verlässt ihn.

@@ -180,4 +180,4 @@ Nothing was bought for the project, and it uses no paid service.
 
 ## Next step
 
-Record the demo video, then make the repository public.
+Make the repository public.
